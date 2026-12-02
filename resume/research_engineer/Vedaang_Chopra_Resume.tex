@@ -1,0 +1,103 @@
+\documentclass[letterpaper,11pt]{article}
+\usepackage{resume_style}
+\begin{document}
+
+%---- HEADER ----
+\begin{center}
+  {\Huge \scshape Vedaang Chopra} \\ \vspace{2pt}
+  \small
+  \href{mailto:vedaangchopra@gatech.edu}{\underline{vedaangchopra@gatech.edu}} \;\textbar\;
+  \underline{+1 (404) 740-9905} \;\textbar\;
+  Atlanta, GA \;\textbar\;
+  \href{https://linkedin.com/in/vedaang-chopra}{\underline{LinkedIn}} \;\textbar\;
+  \href{https://github.com/Vedaang-Chopra}{\underline{GitHub}} \;\textbar\;
+  \href{https://vedaangchopra.live/}{\underline{Website}}
+  \\ \vspace{3pt}
+\end{center}
+\vspace{-4pt}
+\textbf{SUMMARY:}
+{\small \textbf{Research Engineer.} 5 years at \textbf{Fortinet} putting ML into network products, from an LLM root-cause agent to models on CPU-only edge appliances. Now at \textbf{Georgia Tech}, working on why LLM-written CAD code runs but builds the wrong shape, and on agents that reuse past work instead of planning again.}
+\vspace{-3pt}
+
+%---- EXPERIENCE ----
+
+\section{Work Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Georgia Institute of Technology -- \href{https://github.com/Vedaang-Chopra/CAD_Code_Generation}{\underline{CORE Robotics Lab @ Siemens}}}{Atlanta, GA}
+{Graduate Research Assistant \;\textbar\; Advisor: \textbf{Dr.\ Matthew Gombolay}}{Jan 2026 -- Present}
+\resumeItemListStart
+  \resumeItem{LLMs often write CadQuery programs that run but build the wrong part. Built a \textbf{LangGraph} repair loop that runs each program in a sandbox, scores the shape against the target (IoU, Chamfer, topology checks) and feeds the errors back.}
+  \resumeItem{Mean \textbf{3D IoU rose from 0.823 to 0.916} on expert prompts and \textbf{0.569 to 0.699} on non-expert prompts vs.\ one-shot generation (200 prompts each). Repair is scored against the ground-truth shape; a version without it is next.}
+  \resumeItem{Designed a \textbf{feature-tree + B-Rep} trace of each construction step, so a failure points to one operation. Ambiguous cases fell from \textbf{22.9\% to 3.2\%} over 507 events.}
+  \resumeItem{\textbf{Ongoing:} a 36-run A/B/C test showed richer feedback alone did not raise repair success (4/12 in every arm). Now building a step-level \textbf{process verifier} to find which operation broke the geometry.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Fortinet Technologies Inc.\ (AIOps R\&D)}{Bengaluru, India}
+{Machine Learning Engineer I \& II}{Feb 2021 -- Jul 2025}
+\resumeItemListStart
+  \resumeItem{Took a Fortinet Global Hackathon 2023 entry (5th place) to production in FortiAIOps: an \textbf{LLM agent} that queries device telemetry, tests root-cause guesses through \textbf{function calls} and reports the cause. Mean resolution time fell by about 70\% (team estimate).}
+  \resumeItem{Rewrote the OpenSearch ingestion pipeline in \textbf{Go} with async I/O: \textbf{50 to 2,000 events/sec}.}
+  \resumeItem{Moved models onto CPU-only edge appliances with \textbf{ONNX Runtime}, for about 40\% lower latency.}
+  \resumeItem{Built SLA forecasting and anomaly-detection pipelines: \textbf{60+ classifiers} across performance, capacity, availability and connectivity.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%---- RESEARCH PROJECTS & PUBLICATIONS ----
+\section{Research Projects, Publications \& Patent}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\href{https://github.com/Vedaang-Chopra/CERBERUS}{\textbf{CERBERUS}} -- Vision-Language Architecture \& Model Training}{Aug -- Dec 2025}
+\resumeItemListStart
+  \resumeItem{Trained a \textbf{vision-language alignment} model on frozen CLIP and MPNet encoders with attention pooling, \textbf{Matryoshka embeddings} and InfoNCE loss: \textbf{77.7\% Recall@5} on PixMo; 512-d prefixes kept $\sim$74\%.}
+  \resumeItem{A Perceiver compression ablation gave near-random retrieval, so attention pooling stayed. Fine-tuned \textbf{Qwen2.5-7B with LoRA} (rank 64); held-out evaluation is pending.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/gatech-sysml/shastra}{\textbf{SHASTRA}} -- Agent Memory \& Workflow Reuse $|$ Prof.\ Alexey Tumanov}{Jan 2026 -- Present}
+\resumeItemListStart
+  \resumeItem{\textbf{Ongoing:} agents re-plan every long task from scratch; we study \textbf{agent memory} that reuses past workflows instead.}
+  \resumeItem{Built a \textbf{trace-to-graph pipeline} over \textbf{365K agent trajectories and 656K events} that extracts task-decomposition structure and compares workflows with embeddings and graph matching. Retrieval and adaptation are not built yet.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\href{https://github.com/Vedaang-Chopra/ARTEMIS}{\textbf{ARTEMIS}} -- Cost-Aware Vision-Language Model Routing}{Aug -- Dec 2025}
+\resumeItemListStart
+  \resumeItem{Trained a \textbf{PyTorch outcome predictor} for routing across 5 VLMs. Audited a \textbf{67.7K-query} evaluation corpus and measured \textbf{+16.33 points} of offline oracle headroom over the best single model.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{2pt}
+\resumeItemListStart
+  \resumeItem{\textbf{Publication:} ML + Memory Forensics for IoT Cybersecurity -- IEEE ICAIA, 2026.}
+  \resumeItem{\href{https://patents.google.com/patent/US20240121629A1/en}{\textbf{Patent (Filed): US20240121629A1}} -- Unsupervised anomaly detection for wireless SLA optimization.}
+\resumeItemListEnd
+
+%---- EDUCATION ----
+\section{Education}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Georgia Institute of Technology}{Atlanta, GA}
+{\textbf{M.S.\ in Computer Science} (Machine Learning), \textbf{GPA: 3.8/4.0}}{Aug 2024 -- Dec 2026}
+\vspace{-1pt}
+\resumeSubheading
+{Maharaja Surajmal Institute of Technology}{New Delhi, India}
+{B.Tech.\ in Information Technology, CGPA: 8.8/10.0}{Aug 2016 -- Aug 2020}
+
+\resumeSubHeadingListEnd
+
+%---- SKILLS ----
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+\textbf{Training:} PyTorch, Hugging Face (Transformers, PEFT/LoRA), contrastive learning, DDP, W\&B \\
+\textbf{LLM systems:} LangGraph, function calling, RAG, vLLM, ONNX Runtime, CadQuery \\
+\textbf{Engineering:} Python, Go, C/C++, SQL/PostgreSQL, Docker, Linux, Slurm, OpenSearch
+}}
+\end{itemize}
+
+\end{document}
