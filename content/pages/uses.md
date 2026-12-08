@@ -73,7 +73,7 @@ Skills are grouped by how well I can back them. Strong skills are used in a syst
 
 | Skill | Where I used it |
 |---|---|
-| **Python** | Every system above · 4.5 years in production at Fortinet |
+| **Python** | Every system above · 5 years in production at Fortinet |
 | **Go** | Fortinet — OpenSearch scaling, backend services |
 | **PyTorch** | CERBERUS training · ARTEMIS router · RL Soccer · Neural-Malware-Shield |
 | **scikit-learn** | Fortinet classifiers · Malware_Analysis |

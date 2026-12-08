@@ -8,7 +8,7 @@
 This repo is the source of my personal site and blog, built with Pelican. Resume, projects and skills live at [vedaangchopra.live](https://vedaangchopra.live).
 
 ## About
-4.5 years of production ML at Fortinet (SDE I to II, patent filed), now doing graduate research at Georgia Tech on agentic AI systems, execution-grounded evaluation and vision-language models. Graduating Dec 2026. Paper accepted at IEEE ICAIA 2026.
+5 years of production ML at Fortinet (SDE I to II, patent filed), now doing graduate research at Georgia Tech on agentic AI systems, execution-grounded evaluation and vision-language models. Graduating Dec 2026. Paper accepted at IEEE ICAIA 2026.
 
 ## Selected work
 | Project | Description |
