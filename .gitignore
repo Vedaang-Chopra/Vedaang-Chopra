@@ -12,3 +12,4 @@ resume/*.fls
 resume/*.fdb_latexmk
 resume/*.bak*
 .superpowers/
+jobhunt-data/
