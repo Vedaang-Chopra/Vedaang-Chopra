@@ -1,13 +1,15 @@
 """Build content/data/resume.yml from the job-hunt fact bank.
 
 Usage:
-    JOBHUNT_DATA=/path/to/jobhunt-data python scripts/sync_resume.py
-    python scripts/sync_resume.py --jobhunt-data /path/to/jobhunt-data
+    python scripts/sync_resume.py
+    python scripts/sync_resume.py --jobhunt-data /other/path   (or set JOBHUNT_DATA)
+
+The default data folder is the repo's own jobhunt-data/ (private, gitignored).
 
 Reads profile_info/resume_fact_bank.yaml and profile_info/profile.md, takes the display
 content in scripts/resume_curation.yml, and fails if any number or phrase it lists
 is missing from the sources. Writes the committed data file, the banned-pattern list
-used by check_claims.py, and copies the three resume PDFs into content/resume/.
+used by check_claims.py, and copies the resume PDF (path relative to the repo root) into content/resume/.
 """
 from __future__ import annotations
 
@@ -145,11 +147,11 @@ def attach_figures(data: dict, errors: list[str]) -> None:
     logger.info("attached %d figures, %d bytes", len(assets), total)
 
 
-def copy_pdfs(data_dir: Path, pdfs: list[dict]) -> None:
-    """Copy the resume PDFs to content/resume/ under stable names."""
+def copy_pdfs(pdfs: list[dict]) -> None:
+    """Copy the resume PDF from its repo path to content/resume/."""
     PDF_OUT.mkdir(parents=True, exist_ok=True)
     for pdf in pdfs:
-        src = data_dir / pdf["src"]
+        src = REPO / pdf["src"]
         if not src.exists():
             raise FileNotFoundError(f"missing PDF: {src}")
         shutil.copyfile(src, PDF_OUT / pdf["file"])
@@ -172,11 +174,8 @@ def main() -> int:
     """Entry point."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--jobhunt-data", default=os.environ.get("JOBHUNT_DATA"))
+    parser.add_argument("--jobhunt-data", default=os.environ.get("JOBHUNT_DATA", str(REPO / "jobhunt-data")))
     args = parser.parse_args()
-    if not args.jobhunt_data:
-        logger.error("set JOBHUNT_DATA or pass --jobhunt-data")
-        return 2
     data_dir = Path(args.jobhunt_data).expanduser()
     data, errors = build(data_dir)
     if errors:
@@ -186,7 +185,7 @@ def main() -> int:
         return 1
     bank = load_yaml(data_dir / "profile_info" / "resume_fact_bank.yaml")
     write_outputs(data, collect_banned(bank))
-    copy_pdfs(data_dir, data["pdfs"])
+    copy_pdfs(data["pdfs"])
     logger.info("wrote %s", DATA_OUT.relative_to(REPO))
     return 0
 
