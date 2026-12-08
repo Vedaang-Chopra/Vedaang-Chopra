@@ -27,9 +27,9 @@
     var pdfLabel = document.getElementById('rs-pdf-label');
     var lensNote = document.getElementById('rs-lens-note');
     var PDF_TEXT = {
-        full: 'Master Extended, 2 pages',
-        research: 'Research Engineer, 1 page',
-        agentic: 'Agentic Engineer, 1 page'
+        full: 'Resume, 1 page',
+        research: 'Resume, 1 page',
+        agentic: 'Resume, 1 page'
     };
 
     /* ---- hash state: #lens=research&open=cad-iou ---- */

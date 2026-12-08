@@ -157,7 +157,7 @@
     <p class="rs-pos">{{ M.positioning }}</p>
     <p class="rs-status">{{ M.status }}</p>
     <div class="rs-actions">
-        <a class="rs-btn" id="rs-pdf" href="{{ SITEURL }}/resume/{{ R.pdfs[2].file }}" data-base="{{ SITEURL }}/resume/">Download PDF <span id="rs-pdf-label">Master Extended, 2 pages</span></a>
+        <a class="rs-btn" id="rs-pdf" href="{{ SITEURL }}/resume/{{ R.pdfs[0].file }}" data-base="{{ SITEURL }}/resume/">Download PDF <span id="rs-pdf-label">Resume, 1 page</span></a>
         <a class="rs-btn alt" href="mailto:{{ M.email }}">Email me</a>
     </div>
     <h2 class="rs-h2s" id="h-threads">{{ M.threads_title }}</h2>
@@ -259,10 +259,10 @@
 </section>
 
 <section class="rs-sec rs-close noprint" id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">Take the resume for your role, or write to me</h2>
+    <h2 id="h-contact">Take the resume, or write to me</h2>
     <ul class="rs-pdfs">
     {% for p in R.pdfs %}
-        <li><a class="rs-btn {{ 'alt' if p.id != 'research' else '' }}" href="{{ SITEURL }}/resume/{{ p.file }}">{{ p.label }}, {{ p.pages }} page{{ 's' if p.pages > 1 else '' }}</a></li>
+        <li><a class="rs-btn " href="{{ SITEURL }}/resume/{{ p.file }}">{{ p.label }}, {{ p.pages }} page{{ 's' if p.pages > 1 else '' }}</a></li>
     {% endfor %}
     </ul>
     <ul class="rs-contact">

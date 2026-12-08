@@ -34,32 +34,22 @@ meta:
 lenses:
 - id: full
   label: Full
-  pdf: master
-  pdf_file: resume_master_extended.pdf
+  pdf: final
+  pdf_file: Vedaang_Chopra_CV_GA.pdf
 - id: research
   label: Research Engineer
-  pdf: research
-  pdf_file: resume_research_engineer.pdf
+  pdf: final
+  pdf_file: Vedaang_Chopra_CV_GA.pdf
 - id: agentic
   label: Agentic Engineer
-  pdf: agentic
-  pdf_file: resume_agentic_engineer.pdf
+  pdf: final
+  pdf_file: Vedaang_Chopra_CV_GA.pdf
 pdfs:
-- id: research
-  label: Research Engineer
+- id: final
+  label: Resume
   pages: 1
-  src: resumes/latest/resume_research_engineer.pdf
-  file: resume_research_engineer.pdf
-- id: agentic
-  label: Agentic Engineer
-  pages: 1
-  src: resumes/latest/resume_agentic_engineer.pdf
-  file: resume_agentic_engineer.pdf
-- id: master
-  label: Master Extended
-  pages: 2
-  src: resumes/latest/resume_master_extended.pdf
-  file: resume_master_extended.pdf
+  src: resume/research_engineer/Vedaang_Chopra_CV_GA.pdf
+  file: Vedaang_Chopra_CV_GA.pdf
 cards:
 - id: cad-iou
   fact: cad_three_system_comparison
