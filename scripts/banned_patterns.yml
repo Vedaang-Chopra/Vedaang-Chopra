@@ -29,3 +29,15 @@ patterns:
 - 27/27
 - 0.07 to 0.66
 - 0.07->0.66
+- 16-module
+- 202 automated tests
+- MLflow
+- Airflow
+- Prefect
+- RabbitMQ
+- OpenVINO
+- Knowledge Distillation
+- Triton
+- 2× faster inference
+- Disease_Ontology
+- Anand Iyer

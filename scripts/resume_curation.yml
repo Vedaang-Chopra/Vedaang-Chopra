@@ -40,8 +40,8 @@ pdfs:
 - id: final
   label: Resume
   pages: 1
-  src: resume/research_engineer/Vedaang_Chopra_CV_GA.pdf
-  file: Vedaang_Chopra_CV_GA.pdf
+  src: resume/research_engineer/Vedaang_Chopra_Resume.pdf
+  file: Vedaang_Chopra_Resume.pdf
 cards:
 - id: cad-iou
   fact: cad_three_system_comparison

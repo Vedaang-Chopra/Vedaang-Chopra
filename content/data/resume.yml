@@ -35,21 +35,21 @@ lenses:
 - id: full
   label: Full
   pdf: final
-  pdf_file: Vedaang_Chopra_CV_GA.pdf
+  pdf_file: Vedaang_Chopra_Resume.pdf
 - id: research
   label: Research Engineer
   pdf: final
-  pdf_file: Vedaang_Chopra_CV_GA.pdf
+  pdf_file: Vedaang_Chopra_Resume.pdf
 - id: agentic
   label: Agentic Engineer
   pdf: final
-  pdf_file: Vedaang_Chopra_CV_GA.pdf
+  pdf_file: Vedaang_Chopra_Resume.pdf
 pdfs:
 - id: final
   label: Resume
   pages: 1
-  src: resume/research_engineer/Vedaang_Chopra_CV_GA.pdf
-  file: Vedaang_Chopra_CV_GA.pdf
+  src: resume/research_engineer/Vedaang_Chopra_Resume.pdf
+  file: Vedaang_Chopra_Resume.pdf
 cards:
 - id: cad-iou
   fact: cad_three_system_comparison
