@@ -1,21 +1,81 @@
 {% extends "base.html" %}
+{% from "project_macros.html" import glyph %}
 
-{% block title %}Projects - {{ SITENAME }}{% endblock %}
+{% block title %}Work - {{ SITENAME }}{% endblock %}
+{% block description %}Research projects, tools and from-scratch training runs, each with what is built, what is not and what did not work.{% endblock %}
+{% block nav_active %}work{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ SITEURL }}/theme/css/work.css" />{% endblock %}
+{% block vendor_scripts %}{% endblock %}
 
 {% block content %}
-<h1>Projects</h1>
-<p class="blog-subtitle">Research systems and engineering projects — verified work, with code where public.</p>
-<div class="project-grid">
-    {% if PROJECTS %}
-        {% for project in PROJECTS %}
-        <div class="project-card">
-            <h2><a href="{{ project.url }}" target="_blank">{{ project.name }} ↗</a></h2>
-            <p class="project-desc">{{ project.description }}</p>
-            <p class="project-stack"><strong>Stack:</strong> {{ project.stack }}</p>
-        </div>
-        {% endfor %}
-    {% else %}
-        <p>No projects loaded.</p>
-    {% endif %}
+{% set HUE = {'cad': 'blue', 'shastra': 'teal', 'artemis': 'amber', 'cerberus': 'violet', 'athena': 'rose', 'ar': 'green', 'finance': 'amber', 'malware': 'slate', 'nms': 'violet', 'soccer': 'green'} %}
+<div class="wk">
+<header class="wk-head">
+    <p class="eyebrow">Work</p>
+    <h1>Projects, tools and training runs</h1>
+    <p class="lede">Every project says what is built, what is partial and what did not work. Open one for the mechanism and the numbers.</p>
+</header>
+
+<section class="wk-sec" aria-labelledby="w-feat">
+    <h2 id="w-feat">Featured</h2>
+    <ol class="wk-rows">
+    {% for p in RESUME.projects|selectattr('featured')|sort(attribute='feature_order') %}
+        <li><a class="wk-row reveal" data-hue="{{ HUE[p.id] }}" href="{{ SITEURL }}/projects/{{ p.id }}.html">
+            {{ glyph(p.id) }}
+            <span class="wk-body">
+                <span class="wk-name">{{ p.name }}</span>
+                <span class="wk-line">{{ p.tagline }}</span>
+                <span class="wk-meta"><span class="chip">{{ p.state }}</span> <span class="wk-credit">{{ p.credit }}</span></span>
+            </span>
+            <span class="wk-go">Read the story <span aria-hidden="true">&rarr;</span></span>
+        </a></li>
+    {% endfor %}
+    </ol>
+</section>
+
+<section class="wk-sec" aria-labelledby="w-more">
+    <h2 id="w-more">Other projects</h2>
+    <ul class="wk-list">
+    {% for p in RESUME.projects|rejectattr('featured')|list %}
+        <li data-hue="{{ HUE[p.id] }}">
+            <a class="wk-item" href="{{ SITEURL }}/projects/{{ p.id }}.html">
+                <strong>{{ p.name }}</strong>
+                <span class="wk-line">{{ p.tagline }}</span>
+                <span class="wk-credit">{{ p.state }}. {{ p.credit }}</span>
+            </a>
+        </li>
+    {% endfor %}
+    </ul>
+</section>
+
+<section class="wk-sec" aria-labelledby="w-train">
+    <h2 id="w-train">Model training, from scratch</h2>
+    <p class="sec-note">Small runs, each labelled at its true scale. No pre-training at scale and no multi-GPU claim. <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Code on GitHub</a>.</p>
+    <ul class="wk-train">
+    {% for t in RESUME.training %}
+        <li class="wk-tr{{ ' is-neg' if t.negative }}">
+            <h3>{{ t.title }}</h3>
+            <p>{{ t.what }}</p>
+            <p><span class="k">Scale</span> {{ t.scale }}</p>
+            <p><span class="k">Result</span> {{ 'Code only, no result claimed.' if t.result == 'code' else t.result }}</p>
+            {% if t.note %}<p class="note">{{ t.note }}</p>{% endif %}
+            <a href="{{ t.repo }}">Repo</a>
+        </li>
+    {% endfor %}
+    </ul>
+</section>
+
+<section class="wk-sec" aria-labelledby="w-tools">
+    <h2 id="w-tools">Tools I built along the way</h2>
+    <ul class="wk-tools">
+    {% for t in RESUME.tools %}
+        <li>
+            <strong>{% if t.url %}<a href="{{ t.url }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</strong>
+            <span class="chip">{{ t.state }}</span>
+            <span class="wk-line">{{ t.what }}</span>
+        </li>
+    {% endfor %}
+    </ul>
+</section>
 </div>
 {% endblock %}

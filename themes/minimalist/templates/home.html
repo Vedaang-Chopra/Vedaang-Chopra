@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "project_macros.html" import glyph %}
 
 {% block title %}Vedaang Chopra: applied AI / ML research engineer{% endblock %}
 {% block description %}{{ RESUME.meta.headline }} {{ RESUME.meta.pitch }}{% endblock %}
@@ -13,35 +14,7 @@
 {% set HUE = {'cad': 'blue', 'shastra': 'teal', 'artemis': 'amber', 'cerberus': 'violet', 'athena': 'rose', 'ar': 'green', 'finance': 'amber', 'malware': 'slate', 'nms': 'violet', 'soccer': 'green'} %}
 
 {# One small line drawing per project. Paths use pathLength=1 so the shared .draw rule animates them. #}
-{% macro glyph(id) %}
-<svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-{% if id == 'cad' %}
-    <path class="draw" pathLength="1" d="M44 20A18 18 0 1 0 46 30"/><path class="draw" pathLength="1" style="--i:1" d="M45 12v9h-9"/>
-    <path class="draw" pathLength="1" style="--i:2" d="M21 21h14v14H21z"/>
-{% elif id == 'shastra' %}
-    <path class="draw" pathLength="1" d="M6 28h14"/><path class="draw" pathLength="1" style="--i:1" d="M20 28l10-12h18M20 28l10 12h18"/>
-    <circle class="draw" pathLength="1" style="--i:2" cx="48" cy="16" r="3"/><circle class="draw" pathLength="1" style="--i:2" cx="48" cy="40" r="3"/>
-{% elif id == 'artemis' %}
-    <path class="draw" pathLength="1" d="M6 28h12M18 28l16-14M18 28h16M18 28l16 14"/>
-    <circle class="draw" pathLength="1" style="--i:1" cx="40" cy="12" r="3"/><circle class="draw" pathLength="1" style="--i:2" cx="41" cy="28" r="5"/><circle class="draw" pathLength="1" style="--i:3" cx="42" cy="44" r="7"/>
-{% elif id == 'cerberus' %}
-    <path class="draw" pathLength="1" d="M8 10h40v36H8zM21 10v36M35 10v36M8 22h40M8 34h40"/>
-    <path class="draw" pathLength="1" style="--i:2" d="M22 23h13v11H22z"/>
-{% elif id == 'athena' %}
-    <path class="draw" pathLength="1" d="M4 18h14v20H4zM21 18h14v20H21zM38 18h14v20H38z"/><path class="draw" pathLength="1" style="--i:1" d="M18 28h3M35 28h3"/>
-{% elif id == 'ar' %}
-    <circle class="draw" pathLength="1" cx="16" cy="30" r="9"/><circle class="draw" pathLength="1" cx="40" cy="30" r="9"/><path class="draw" pathLength="1" style="--i:1" d="M25 30h6M7 30L4 22M49 30l3-8"/>
-{% elif id == 'finance' %}
-    <path class="draw" pathLength="1" d="M8 46V30M20 46V18M32 46V26M44 46V12M4 46h48"/>
-{% elif id == 'malware' %}
-    <path class="draw" pathLength="1" d="M8 12h40v10H8zM8 26h40v10H8zM8 40h40v8H8z"/>
-{% elif id == 'nms' %}
-    <path class="draw" pathLength="1" d="M14 14l28 10M14 14l8 28M42 24L22 42"/><circle class="draw" pathLength="1" style="--i:1" cx="14" cy="14" r="4"/><circle class="draw" pathLength="1" style="--i:1" cx="42" cy="24" r="4"/><circle class="draw" pathLength="1" style="--i:1" cx="22" cy="42" r="4"/>
-{% else %}
-    <circle class="draw" pathLength="1" cx="28" cy="28" r="16"/><path class="draw" pathLength="1" style="--i:1" d="M12 28h32"/>
-{% endif %}
-</svg>
-{% endmacro %}
+
 
 {% block content %}
 {% set gt = (R.experience|selectattr('id', 'equalto', 'gt-core')|list)[0] %}
@@ -65,7 +38,7 @@
     <li class="kpi"><span class="num"><span data-tick>5+</span></span><span class="label">years of production ML</span></li>
     <li class="kpi"><span class="num">Accepted</span><span class="label">Paper, IEEE ICAIA 2026</span></li>
     <li class="kpi"><span class="num">Filed</span><span class="label">Patent, anomaly detection</span></li>
-    <li class="kpi"><span class="num"><span data-tick>3.8</span>/4.0</span><span class="label">GPA, M.S. CS (ML), Georgia Tech</span></li>
+    <li class="kpi"><span class="num">3.8/4.0</span><span class="label">GPA, M.S. CS (ML), Georgia Tech</span></li>
 </ul>
 <p class="home-status"><span class="dot" aria-hidden="true"></span>{{ M.status }}</p>
 
@@ -103,7 +76,7 @@
 
 <section class="h-sec" id="train" aria-labelledby="h-train">
     <header><h2 id="h-train">I also train models from scratch</h2><a href="https://github.com/Vedaang-Chopra/Deep-Learning">Code on GitHub &rarr;</a></header>
-    <p class="sec-note">Small runs, each labelled at its true scale. No pre-training at scale and no multi-GPU claim.</p>
+    <p class="sec-note">I build my own trainer and re-implement the methods I read about. Each run is labelled at its true scale.</p>
     <ul class="train">
     {% for t in R.training %}
         <li class="train-item reveal{{ ' is-neg' if t.negative }}">

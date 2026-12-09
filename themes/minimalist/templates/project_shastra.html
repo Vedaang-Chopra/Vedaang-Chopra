@@ -8,10 +8,10 @@
 <figure class="figure pj-fig pj-sha" data-hero="shastra">
     <ol class="pj-pipe" aria-label="Trace to step map">
         <li class="sh-stage on">
-            <p class="eyebrow">1 Raw traces</p>
+            <p class="eyebrow">1 Trace corpus</p>
             <svg viewBox="0 0 160 40" aria-hidden="true" class="sh-mini"><g stroke="currentColor" stroke-width="2">{% for i in range(14) %}<line x1="{{ 8 + i * 11 }}" y1="{{ 10 + (i % 3) * 3 }}" x2="{{ 8 + i * 11 }}" y2="{{ 30 - (i % 4) * 2 }}"/>{% endfor %}</g></svg>
-            <p class="kpi"><span class="num mono">{{ n.trajectories }}</span><span class="label">agent trajectories from GAIA</span></p>
-            <p>Ordered events: prompts, messages, tool calls.</p>
+            <p class="kpi"><span class="num mono">{{ n.corpus_trajectories }}</span><span class="label">agent trajectories in PostgreSQL</span></p>
+            <p>{{ n.corpus_events }} ordered events: prompts, messages, tool calls. The {{ n.trajectories }} GAIA runs go on to the next steps.</p>
             {{ chip('built', 'Built') }}
         </li>
         <li class="sh-stage">

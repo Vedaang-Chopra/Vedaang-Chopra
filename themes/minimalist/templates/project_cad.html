@@ -12,6 +12,7 @@
             <title id="cad-t">The repair loop</title>
             <desc id="cad-d">A ring of four steps: generate code, execute it, compare the part with the target, repair. It repeats for at most three turns and keeps the best result.</desc>
             <circle class="ring draw" cx="130" cy="120" r="82" pathLength="1" fill="none" stroke="var(--p)" stroke-width="1.5"/>
+            {% for i in range(3) %}<circle class="flow-dot" r="3.5" fill="var(--p)" style="--path: path('{{ ring }}'); --i: {{ i }}"/>{% endfor %}
             <g class="cd-nodes" font-family="var(--font-ui)" font-size="11" text-anchor="middle">
                 <g class="cd-node on"><rect x="88" y="23" width="84" height="30" rx="6"/><text x="130" y="42">1 Generate</text></g>
                 <g class="cd-node"><rect x="170" y="105" width="84" height="30" rx="6"/><text x="212" y="124">2 Execute</text></g>
@@ -21,7 +22,6 @@
             <text class="cd-turn" x="130" y="112" text-anchor="middle" font-family="var(--font-ui)" font-size="13" font-weight="600" fill="currentColor">Turn 1</text>
             <text x="130" y="127" text-anchor="middle" font-family="var(--font-ui)" font-size="9.5" fill="var(--ink-3)">at most 3 turns</text>
             <text x="130" y="139" text-anchor="middle" font-family="var(--font-ui)" font-size="9.5" fill="var(--ink-3)">keeps the best</text>
-            {% for i in range(3) %}<circle class="flow-dot" r="3.5" fill="var(--p)" style="--path: path('{{ ring }}'); --i: {{ i }}"/>{% endfor %}
         </svg>
         <div class="pj-cad-iou">
             <p class="pj-glabel">{{ expert.label }}, {{ iou.unit }}</p>

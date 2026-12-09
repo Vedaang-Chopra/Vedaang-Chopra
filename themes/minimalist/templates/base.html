@@ -15,7 +15,7 @@
     <meta name="description" content="{% block description %}Vedaang Chopra: applied AI and ML research engineer. Projects, writing and resume.{% endblock %}" />
     <meta property="og:title" content="{% block og_title %}{{ SITENAME }}{% endblock %}" />
     <meta property="og:description" content="{{ self.description() }}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
     <meta property="og:url" content="{{ SITEURL }}/{{ output_file|default('') }}" />
     <meta property="og:image" content="{{ SITEURL }}/images/profile.png" />
     {% if FEED_ALL_ATOM %}<link rel="alternate" type="application/atom+xml" href="{{ SITEURL }}/feeds/all.atom.xml" title="{{ SITENAME }}" />{% endif %}

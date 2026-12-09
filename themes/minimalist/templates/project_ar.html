@@ -1,0 +1,40 @@
+{% extends "project_base.html" %}
+{% set project_id = 'ar' %}
+{% block layout_class %}pj--side{% endblock %}
+
+{% block figure %}
+{% set V = RESUME_VISUALS.ar %}
+<figure class="figure pj-fig pj-ar" data-hero="ar">
+    <div class="pj-ar-grid">
+        <div class="ar-lanes">
+        {% for lane in V.lanes %}
+            <div class="ar-lane" data-lane="{{ lane.id }}">
+                <p class="pj-glabel">{{ lane.name }} <span class="ar-st">{{ lane.status }}</span></p>
+                <ol>
+                {% for s in lane.steps %}
+                    {% if lane.id == 'new' and s.label == 'Vision-language model' %}<li class="is-gap"><span>No text-reading step</span></li>{% endif %}
+                    <li{% if lane.id == 'old' and 'OCR' in s.label %} class="is-cut"{% endif %}><span>{{ s.label }}</span>{% if lane.id == 'old' and 'OCR' in s.label %}<small>dropped from the live path</small>{% endif %}</li>
+                {% endfor %}
+                </ol>
+            </div>
+        {% endfor %}
+            <p class="ar-intent">The shorter lane is the design intent. I have not measured whether it helps.</p>
+        </div>
+        <div class="ar-phone" role="group" aria-label="{{ V.phoneLabel|e }}">
+            <div class="ar-screen">
+            {% for f in V.frames %}
+                <div class="ar-frame{{ ' on' if loop.first }}">
+                    <p class="ar-stage">{{ f.stage }}</p>
+                    {% if f.lines %}{% for l in f.lines %}<p>{{ l }}</p>{% endfor %}
+                    {% else %}<pre>{{ f.json|join('\n') }}</pre>{% endif %}
+                    {% if f.stage == 'Speech' %}<svg class="ar-wave" viewBox="0 0 80 20" aria-hidden="true"><g stroke="var(--p)" stroke-width="3" stroke-linecap="round">{% for i in range(12) %}<line x1="{{ 6 + i * 6 }}" y1="{{ 10 - (3 + (i * 5) % 7) }}" x2="{{ 6 + i * 6 }}" y2="{{ 10 + (3 + (i * 5) % 7) }}"/>{% endfor %}</g></svg>{% endif %}
+                </div>
+            {% endfor %}
+            </div>
+            <p class="ar-cap">{{ V.phoneLabel }}</p>
+        </div>
+    </div>
+    <p class="pj-ctl"><button type="button" class="btn-ghost ar-next">Next frame</button> <span class="ar-count" data-n="{{ V.frames|length }}">Frame 1 of {{ V.frames|length }}</span></p>
+    <figcaption>Top lane, the earlier pipeline. Bottom lane, the current one, with the text-reading step gone. {{ V.partial }}</figcaption>
+</figure>
+{% endblock %}

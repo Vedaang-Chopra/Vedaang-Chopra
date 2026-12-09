@@ -4,7 +4,7 @@ Status: published
 
 # Skills — Every Claim, Cited
 
-Skills are grouped by how well I can back them. Strong skills are used in a system I built or shipped; the qualified group is coursework or offline research and says so. Fortinet figures are my own reported numbers.
+Skills are grouped by how well I can back them. Strong skills are used in a system I built or shipped; the qualified group is academic or offline research and says so. Fortinet figures are my own reported numbers.
 
 ## 🤖 Agentic AI & LLM Systems
 
@@ -63,7 +63,7 @@ Skills are grouped by how well I can back them. Strong skills are used in a syst
 |---|---|
 | **Memory forensics (Volatility 2)** | [Malware_Analysis](https://github.com/Vedaang-Chopra/Malware_Analysis) — plugin orchestration for feature extraction |
 | **ML for security** | Malware_Analysis — nine scikit-learn classifiers over 976 memory windows (best 88.74%, exploratory); paper accepted at IEEE ICAIA 2026 · Neural-Malware-Shield GraphSAGE on MalNet-tiny |
-| **Adversarial ML (coursework)** | [AI-Security](https://github.com/Vedaang-Chopra/AI-Security) — PGD, embedding poisoning, membership inference |
+| **Adversarial ML (academic)** | [AI-Security](https://github.com/Vedaang-Chopra/AI-Security) — PGD, embedding poisoning, membership inference |
 | **Dataset curation** | Hugging Face Hub — 33 GB analysis outputs plus ~470 GB raw memory dumps |
 | **Security auditing** | [Audit_Script_Development](https://github.com/Vedaang-Chopra/Audit_Script_Development) |
 
@@ -73,7 +73,7 @@ Skills are grouped by how well I can back them. Strong skills are used in a syst
 
 | Skill | Where I used it |
 |---|---|
-| **Python** | Every system above · 5 years in production at Fortinet |
+| **Python** | Every system above · 5+ years in production, including Fortinet |
 | **Go** | Fortinet — OpenSearch scaling, backend services |
 | **PyTorch** | CERBERUS training · ARTEMIS router · RL Soccer · Neural-Malware-Shield |
 | **scikit-learn** | Fortinet classifiers · Malware_Analysis |
@@ -86,8 +86,8 @@ Skills are grouped by how well I can back them. Strong skills are used in a syst
 | Skill | Where I used it |
 |---|---|
 | **PPO / DQN, curriculum learning (Ray/RLlib)** | [RL_Soccer_project](https://github.com/Vedaang-Chopra/RL_Soccer_project) — academic team project, small-N evaluation |
-| **Distributed training (DDP, mixed precision)** | Coursework code paths only; no multi-node LLM training |
-| **Post-training literature (RLHF, DPO family, reward models)** | Coursework and self-study reading; no hands-on post-training of my own |
+| **Distributed training (DDP, mixed precision)** | Academic code paths only; no multi-node LLM training |
+| **Post-training literature (RLHF, DPO family, reward models)** | Academic and self-study reading; no hands-on post-training of my own |
 
 ---
 

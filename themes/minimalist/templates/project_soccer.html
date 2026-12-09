@@ -1,0 +1,29 @@
+{% extends "project_base.html" %}
+{% set project_id = 'soccer' %}
+{% block layout_class %}pj--score{% endblock %}
+{% block hero_script %}{% endblock %}
+
+{% block figure %}
+{% set c = RESUME_CARDS['soccer-eval'] %}
+{% set curve = P.figures[0] %}
+<figure class="figure pj-fig pj-soc">
+    <div class="sc-board" role="group" aria-label="Ten-episode evaluations of the v3 agent">
+    {% for g in c.chart.groups %}
+        {% set lost = g.bars[0].value %}{% set won = g.bars[1].value %}
+        <div class="sc-tile">
+            <p class="sc-vs">{{ g.label }}</p>
+            <p class="sc-score" aria-label="{{ won }} won, {{ lost }} lost"><span class="mono">{{ won }}</span><span aria-hidden="true"> - </span><span class="mono">{{ lost }}</span></p>
+            <p class="sc-pips" aria-hidden="true">{% for i in range(won) %}<i class="w"></i>{% endfor %}{% for i in range(lost) %}<i></i>{% endfor %}</p>
+            <p class="sc-sub">won - lost, {{ c.n }}</p>
+        </div>
+    {% endfor %}
+    </div>
+    <p class="sc-run"><b class="mono">{{ PG.steps }}</b> steps over <b class="mono">{{ PG.iterations }}</b> iterations, PPO curriculum v3.</p>
+    <img class="sc-curve" src="{{ SITEURL }}/images/resume/{{ curve.file }}" alt="{{ curve.alt|e }}" loading="lazy" decoding="async">
+    <figcaption>{{ curve.caption }} {{ c.caveat }}</figcaption>
+</figure>
+{% endblock %}
+
+{% block body %}
+{{ self.sec_problem() }}{{ self.sec_idea() }}{{ self.sec_limits() }}{{ self.sec_skills() }}
+{% endblock %}

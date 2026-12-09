@@ -33,7 +33,8 @@ INDEX_URL = 'writing.html'
 
 # Direct Templates
 DIRECT_TEMPLATES = ['index', 'categories', 'authors', 'archives', 'home', 'projects',
-                    'project_cad', 'project_artemis', 'project_cerberus', 'project_shastra', 'project_athena']
+                    'project_cad', 'project_artemis', 'project_cerberus', 'project_shastra', 'project_athena',
+                    'project_ar', 'project_finance', 'project_malware', 'project_nms', 'project_soccer']
 HOME_SAVE_AS = 'index.html'
 PROJECTS_SAVE_AS = 'projects.html'
 PROJECT_CAD_SAVE_AS = 'projects/cad.html'
@@ -41,6 +42,11 @@ PROJECT_ARTEMIS_SAVE_AS = 'projects/artemis.html'
 PROJECT_CERBERUS_SAVE_AS = 'projects/cerberus.html'
 PROJECT_SHASTRA_SAVE_AS = 'projects/shastra.html'
 PROJECT_ATHENA_SAVE_AS = 'projects/athena.html'
+PROJECT_AR_SAVE_AS = 'projects/ar.html'
+PROJECT_FINANCE_SAVE_AS = 'projects/finance.html'
+PROJECT_MALWARE_SAVE_AS = 'projects/malware.html'
+PROJECT_NMS_SAVE_AS = 'projects/nms.html'
+PROJECT_SOCCER_SAVE_AS = 'projects/soccer.html'
 
 # Pages
 PAGE_URL = '{slug}.html'
@@ -50,28 +56,17 @@ PAGE_PATHS = ['pages', 'resume']
 DISPLAY_PAGES_ON_MENU = False
 DISPLAY_CATEGORIES_ON_MENU = False
 
-# Menu
-MENUITEMS = (('Resume', '/resume.html'),
-             ('Writing', '/writing.html'),
-             ('Uses', '/uses.html'),)
+DEFAULT_PAGINATION = False
+# The writing index lists every post on one page (False turns pagination off; None would fall back to 10).
+PAGINATED_TEMPLATES = {'index': None, 'tag': None, 'category': None, 'author': None}
 
-DEFAULT_PAGINATION = 10
-
-# Load Projects Data
+# Load site data
 import yaml
 import os
 from datetime import datetime
 
 CURRENT_YEAR = datetime.now().year
-
-PROJECTS = []
-try:
-    projects_file = os.path.join(os.path.dirname(__file__), 'content', 'projects', 'projects.yml')
-    if os.path.exists(projects_file):
-        with open(projects_file, 'r') as f:
-            PROJECTS = yaml.safe_load(f)
-except Exception as e:
-    print(f"Error loading projects: {e}")
+BUILD_DATE = datetime.now().strftime('%B %Y')
 
 RESUME = {}
 try:

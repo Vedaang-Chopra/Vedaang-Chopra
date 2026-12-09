@@ -1,0 +1,56 @@
+{% extends "project_base.html" %}
+{% set project_id = 'nms' %}
+{% block layout_class %}pj--compact{% endblock %}
+{% block hero_script %}{% endblock %}
+
+{% block figure %}
+{% set c = RESUME_CARDS['nms-gnn'] %}
+{% set bars = c.chart.groups[0].bars %}
+{% set mf = [PG.macro_f1.gat|float, PG.macro_f1.sage|float] %}
+{% set base = 220 %}{% set k = 200 %}
+<figure class="figure pj-fig pj-nms">
+    <div class="pj-nms-grid">
+        <svg viewBox="0 0 360 270" role="img" aria-labelledby="nm-t nm-d" class="pj-svg">
+            <title id="nm-t">GraphSAGE against GAT on MalNet-tiny</title>
+            <desc id="nm-d">Two pairs of bars. GAT: accuracy {{ bars[0].shown }}, macro-F1 {{ PG.macro_f1.gat }}. GraphSAGE: accuracy {{ '%.4f'|format(bars[1].value) }}, macro-F1 {{ PG.macro_f1.sage }}.</desc>
+            <line x1="20" y1="{{ base }}" x2="340" y2="{{ base }}" stroke="var(--ink-3)"/>
+            {% for b in bars %}
+            {% set x = 50 + loop.index0 * 150 %}
+            {% set h = b.value * k %}
+            {% set h2 = mf[loop.index0] * k %}
+            <g class="nm-pair{{ ' win' if b.kind == 'win' }}">
+                <rect class="nm-acc" x="{{ x }}" y="{{ (base - h)|round(1) }}" width="62" height="{{ h|round(1) }}"/>
+                <rect class="nm-f1" x="{{ x + 68 }}" y="{{ (base - h2)|round(1) }}" width="18" height="{{ h2|round(1) }}"/>
+                <text x="{{ x + 31 }}" y="{{ (base - h - 8)|round(1) }}" text-anchor="middle" font-family="var(--font-ui)" font-size="15" font-weight="600">{{ '%.4f'|format(b.value) }}</text>
+                <text x="{{ x + 77 }}" y="{{ (base - h2 - 8)|round(1) }}" text-anchor="middle" font-family="var(--font-ui)" font-size="10">{{ PG.macro_f1.gat if loop.first else PG.macro_f1.sage }}</text>
+                <text x="{{ x + 43 }}" y="244" text-anchor="middle" font-family="var(--font-ui)" font-size="13" font-weight="600">{{ b.label }}</text>
+            </g>
+            {% endfor %}
+            <text x="20" y="264" font-family="var(--font-ui)" font-size="10" fill="var(--ink-3)">wide bar, accuracy. thin bar, macro-F1. Scale 0 to 1.</text>
+        </svg>
+        <svg viewBox="0 0 220 200" role="img" aria-labelledby="ng-t ng-d" class="pj-svg nm-graph">
+            <title id="ng-t">A graph sketch</title>
+            <desc id="ng-d">A generic sketch of a graph with seven nodes and edges. One node takes in messages from its neighbours. It is not a real malware sample.</desc>
+            <g stroke="var(--ink-3)" stroke-width="1.5" fill="none">
+                <path d="M40 50 L100 90 M100 90 L60 150 M100 90 L170 60 M100 90 L150 140 M150 140 L190 110 M60 150 L110 180 M150 140 L110 180"/>
+            </g>
+            <g class="nm-msgs" stroke="var(--p)" stroke-width="2" fill="none" marker-end="url(#nm-ar)">
+                <path d="M52 58 L84 82"/><path d="M72 142 L90 108"/><path d="M158 66 L116 86"/><path d="M142 130 L113 102"/>
+            </g>
+            <defs><marker id="nm-ar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="var(--p)"/></marker></defs>
+            <g fill="var(--bg)" stroke="var(--ink-2)" stroke-width="1.5">
+                <circle cx="40" cy="50" r="9"/><circle cx="60" cy="150" r="9"/><circle cx="170" cy="60" r="9"/><circle cx="150" cy="140" r="9"/><circle cx="190" cy="110" r="9"/><circle cx="110" cy="180" r="9"/>
+            </g>
+            <circle cx="100" cy="90" r="12" fill="var(--p)" fill-opacity=".25" stroke="var(--p)" stroke-width="2"/>
+        </svg>
+    </div>
+    <figcaption>Each node updates from its neighbours. The sketch is generic, not a real sample. GraphSAGE and GAT on the MalNet-tiny test set, support {{ PG.support }}. A team of four, and the graph-network work is mine.</figcaption>
+</figure>
+{% endblock %}
+
+{% block body %}
+<div class="pj-cols">
+{{ self.sec_problem() }}{{ self.sec_idea() }}
+</div>
+{{ self.sec_limits() }}{{ self.sec_skills() }}
+{% endblock %}

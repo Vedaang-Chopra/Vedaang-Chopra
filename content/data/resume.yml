@@ -507,7 +507,7 @@ cards:
   baseline: GAT, the other graph model
   n: not reported
   setting: Team of 4. The GNN work is mine.
-  caveat: Team result. Macro-F1 for GraphSAGE is 0.7770. Do not quote the autoencoder figure alone.
+  caveat: Team result. Macro-F1 for GraphSAGE is 0.7770.
   tier: VERIFIED
   chart:
     max: 1
@@ -549,7 +549,7 @@ cards:
   headline_note: wins and losses against two opponents
   baseline: The baseline agent and curriculum v1
   n: 10 episodes each
-  setting: PPO curriculum v3, 30,011,592 steps. Coursework, team project.
+  setting: PPO curriculum v3, 30,011,592 steps. Team project.
   caveat: Ten episodes is a small sample. Final training reward 1.969 is a training reward, not a win
     rate.
   tier: VERIFIED
@@ -968,7 +968,8 @@ projects:
   tagline: From a rough idea to an editable storyboard.
   why: Turning an idea into a storyboard usually takes many tools. ATHENA is one graph of eight steps
     that remembers what it has already made, so a change redoes only what it affects.
-  featured: false
+  featured: true
+  feature_order: 5
   page:
     hue: rose
     problem: Turning a rough idea into a storyboard takes many tools, and one change forces you to redo
@@ -1049,10 +1050,12 @@ projects:
     idea: We turn traces into step maps, which are dependency graphs of blocks with capability labels.
       Then we test whether solutions repeat, so one could be reused as a fixed workflow. This is a question
       under test, not a result. We also run agents in an environment harness, to measure memory directly.
-    tldr_result: No reuse finding exists. The one measured result is in the Gym chapter. Hermes with its
-      own memory scored .583 vs .503 pass^1 for stock on the test split, pooled, and memory and harness
-      are not separated as the cause.
+    tldr_result: No reuse finding exists yet. The measured result is in the Gym chapter. With its own
+      memory, the Hermes agent passed .583 vs .503 for the stock agent (pass^1, test split, pooled). Memory
+      and harness are not yet separated as the cause.
     counts:
+      corpus_trajectories: 365,828
+      corpus_events: 655,785
       trajectories: '94'
       blocks: 2,754
       graphs: '94'
@@ -1134,6 +1137,24 @@ projects:
   why: A blind or low-vision person needs signs read out as they walk. The prototype reads the sign first,
     and skips the slow text-reading step.
   featured: false
+  page:
+    hue: green
+    problem: A blind or low-vision person needs signs read out as they walk. A chain of separate steps,
+      read the text first and then work out what it means, is slow.
+    idea: Skip the slow text-reading step. One vision-language model reads the sign directly and answers
+      in a fixed structure, behind a cheap on-device check that skips blurry or unchanged frames. This
+      is the design intent. I have not measured whether it helps.
+    tldr_result: No measurements yet. The new pipeline runs as a prototype, and I have no latency or accuracy
+      figures. The Meta Ray-Ban hardware path is not validated.
+    results_note: There are no results to show. I do not quote latency or accuracy because I have not
+      measured them.
+    limits:
+    - The Meta Ray-Ban hardware path is not validated.
+    - There are no latency or accuracy figures, so dropping the text-reading step is a design choice,
+      not a measured gain.
+    - Team of two. A large share of the live code is my teammate's.
+    - The phone frames on this page illustrate the flow. They are not a recording.
+    confidence: Low. It is a working prototype with no evaluation.
 - id: finance
   name: Mutual-fund consensus platform
   credit: Independent
@@ -1168,6 +1189,25 @@ projects:
     many fund managers pick the same stock, does it tell us anything? So far, the answer is that they
     mostly do not agree.'
   featured: false
+  page:
+    hue: amber
+    dates: Oct 2025 to present
+    problem: Funds publish what they hold every month. I put the holdings in one place to ask a plain
+      question. When many fund managers pick the same stock, does that tell us anything? So far they mostly
+      do not agree.
+    idea: Count how many fund houses hold each stock, see when funds came into a stock against its price,
+      and then test with care whether fund picks predict later returns. The first prediction test is negative
+      and under review for bias.
+    tldr_result: About half of the stocks I looked at are held by a single fund house, and fund picks
+      have not predicted later returns so far. This is an early analysis from my own database, not an
+      audited result.
+    limits:
+    - Not audited. The numbers come from my own database of fund holdings.
+    - The sample is one slice of the market, small-cap funds only.
+    - Funds report monthly, so when a fund first bought a stock is only as exact as that.
+    - The prediction test is negative and under review for bias, so I quote no return figure from it.
+    confidence: Medium on the overlap counts, since they come straight from the holdings I gathered. None
+      on whether fund picks predict returns.
 - id: malware
   name: Malware detection from memory forensics
   credit: Paper with a co-author, B.Tech. Dataset and code are public.
@@ -1207,6 +1247,30 @@ projects:
   why: I ran ransomware in safe machines, captured memory, and trained classifiers on what showed up.
     The paper is accepted at IEEE ICAIA 2026.
   featured: false
+  page:
+    hue: slate
+    dates: B.Tech major project, 2018 to 2019
+    plugins:
+    - psscan
+    - pslist
+    - psxview
+    problem: Malware can hide from simple checks, but memory shows what is actually running. I ran ransomware
+      in safe machines, captured memory, and asked which classifiers can tell malicious memory windows
+      from benign ones.
+    idea: Build a labelled dataset of memory windows from real ransomware runs in an isolated lab, then
+      compare nine standard classifiers on it. The paper, written with a co-author, is accepted at IEEE
+      ICAIA 2026.
+    tldr_result: Gradient boosting scored 88.74 percent, 260 of 293 test windows, on 976 windows (521
+      ransomware, 455 benign). This is an exploratory row-level split with a leakage caveat, and it does
+      not match the paper's table.
+    limits:
+    - Windows from the same run can land in both train and test, and I scaled the features before splitting.
+      Treat the score as exploratory.
+    - The score does not match the paper's table, and I could not find the source of that table.
+    - Labels come from the folder each sample ran in.
+    - The analysis uses Volatility 2 and a public YARA rule set. I did not write the rules.
+    confidence: Low on the classifier ranking, because of the leakage. High that the lab pipeline exists,
+      since the code and dataset are public.
   figures:
   - id: malware_pipeline_flow
     file: malware_pipeline_flow.webp
@@ -1250,9 +1314,27 @@ projects:
   tagline: Graph networks that spot malware.
   why: A team project. My part was the graph neural networks.
   featured: false
+  page:
+    hue: violet
+    problem: Malware samples can be written as graphs. A graph model might tell them apart from their
+      structure alone.
+    idea: Compare two graph neural networks, GraphSAGE and GAT, on the MalNet-tiny graph set, and report
+      accuracy and macro-F1 side by side.
+    tldr_result: GraphSAGE reached 0.7813 accuracy (macro-F1 0.7770) and GAT 0.7080 (macro-F1 0.7048)
+      on the MalNet-tiny test set, support 750. This is a team result with no ablations.
+    macro_f1:
+      sage: '0.7770'
+      gat: '0.7048'
+    support: '750'
+    limits:
+    - Team of 4. The graph-network work is mine, the rest is not.
+    - One setup per model. There are no ablations or repeated runs in the data.
+    - A teammate's autoencoder reports a high accuracy with a low macro-F1, so I leave it out.
+    - The card does not record the training sample size.
+    confidence: Medium that GraphSAGE did better than GAT on this split. Low on why.
 - id: soccer
   name: RL Soccer
-  credit: Coursework, team project
+  credit: Team project
   credit_kind: coursework
   state: Finished
   lenses:
@@ -1276,6 +1358,21 @@ projects:
   tagline: A reinforcement-learning soccer team.
   why: A course project that trained two-on-two soccer agents with a PPO curriculum.
   featured: false
+  page:
+    hue: green
+    problem: Train two-on-two soccer agents that beat a baseline.
+    idea: A PPO curriculum. Train in stages, so the agent learns the game step by step.
+    tldr_result: The v3 agent won 8 of 10 episodes against the baseline agent and 6 of 10 against curriculum
+      v1, after 30,011,592 steps. Ten episodes is a small sample, and the final training reward of 1.969
+      is not a win rate.
+    steps: 30,011,592
+    iterations: '371'
+    limits:
+    - Each evaluation is ten episodes, which is small.
+    - Team project. I wrote the v3 agent, the curriculum config and the training tools.
+    - The curriculum config does not shape the reward.
+    - The curve on this page is training reward, not a win rate.
+    confidence: Low to medium. Ten episodes per opponent can swing by a few games.
   figures:
   - id: soccer_learning_curves
     file: soccer_learning_curves.webp
@@ -1331,22 +1428,22 @@ skills:
     label: OpenSearch
 - tier: B
   title: Qualified
-  note: Coursework or code paths only.
+  note: Academic or code paths only.
   items:
   - id: ppo
     label: PPO, DQN, Ray RLlib (academic)
   - id: ddp
     label: DDP and mixed precision (code paths only, no hardware counts)
 - tier: C
-  title: Coursework only
+  title: Studied only
   note: Studied, not used in my own results.
   items:
   - id: megatron
-    label: Megatron-LM (coursework)
+    label: Megatron-LM (studied only)
   - id: fsdp
-    label: FSDP (coursework)
+    label: FSDP (studied only)
   - id: pretraining
-    label: Pre-training (coursework)
+    label: Pre-training (studied only)
 education:
 - school: Georgia Institute of Technology
   detail: M.S. Computer Science, Machine Learning. GPA 3.8/4.0.
@@ -1403,9 +1500,10 @@ training:
   what: LoRA SFT of TinyLlama-1.1B-Chat to refuse hazardous-biology questions (WMDP-Bio), then attacked
     with jailbreaks.
   scale: 863 SFT examples, 96 held out
-  result: negative. Jailbreak non-refusal 44.8% aligned vs 45.8% base, so refusal training barely moved
-    it
-  note: Counter-prompt 97.9%. Many-shot 100%, with 35.4% utility left.
+  result: 'Negative result: jailbreak non-refusal was 44.8% after training vs 45.8% before, so the refusal
+    training barely moved it.'
+  note: 'Jailbreak success under stronger attacks: counter-prompt 97.9%, many-shot 100% (with 35.4% utility
+    left).'
   negative: true
   repo: https://github.com/Vedaang-Chopra/AI-Security
 tools:

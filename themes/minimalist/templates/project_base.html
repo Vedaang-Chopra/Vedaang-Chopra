@@ -4,7 +4,9 @@
 {% set P = RESUME_PROJECTS[project_id] %}
 {% set PG = P.page %}
 {% set SK = RESUME.meta.status_key %}
-{% set ORDER = ['cad', 'shastra', 'artemis', 'cerberus', 'athena'] %}
+{% set FEATURED = ['cad', 'shastra', 'artemis', 'cerberus', 'athena'] %}
+{% set OTHERS = ['ar', 'finance', 'malware', 'nms', 'soccer'] %}
+{% set ORDER = FEATURED if project_id in FEATURED else OTHERS %}
 {% set SKL = {} %}
 {% for t in RESUME.skills %}{% for s in t['items'] %}{% set _ = SKL.update({s.id: s.label}) %}{% endfor %}{% endfor %}
 {% set results = [] %}{% set negatives = [] %}
@@ -24,14 +26,14 @@
 <script src="{{ SITEURL }}/theme/js/hero/mount.js" defer></script>
 <script src="{{ SITEURL }}/theme/js/vis/{{ P.visual }}.js" defer></script>
 {% endif %}
-<script src="{{ SITEURL }}/theme/js/hero/{{ project_id }}.js" defer></script>
+{% block hero_script %}<script src="{{ SITEURL }}/theme/js/hero/{{ project_id }}.js" defer></script>{% endblock %}
 {% endblock %}
 
 {% block content %}
 {% set idx = ORDER.index(project_id) %}
 <article class="pj {% block layout_class %}{% endblock %}">
     <header class="pj-head">
-        <p class="eyebrow"><a href="{{ SITEURL }}/projects.html">Work</a> &middot; Project {{ idx + 1 }} of {{ ORDER|length }}</p>
+        <p class="eyebrow"><a href="{{ SITEURL }}/projects.html">Work</a> &middot; Project {{ (FEATURED + OTHERS).index(project_id) + 1 }} of 10</p>
         <h1>{{ P.name }}</h1>
         <p class="lede">{{ P.summary }}</p>
         <ul class="pj-meta">
