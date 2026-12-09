@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "writing_macros.html" as w with context %}
+
+{% block title %}Archive - Writing - {{ SITENAME }}{% endblock %}
+{% block description %}Every post, newest first.{% endblock %}
+{% block og_title %}Archive - Writing{% endblock %}
+{% block nav_active %}writing{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ SITEURL }}/theme/css/writing.css" />{% endblock %}
+
+{% block content %}
+<header class="w-header">
+    <p class="eyebrow"><a href="{{ SITEURL }}/writing.html">Writing</a></p>
+    <h1>Archive</h1>
+</header>
+{{ w.year_list(dates) }}
+{% endblock %}

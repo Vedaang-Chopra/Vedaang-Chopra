@@ -1,10 +1,9 @@
----
-title: "HybridFlow: A Flexible and Efficient RLHF Framework for Scalable Training"
-date: 2024-03-24
-slug: hybridflow
-layout: post
-tags: ["AI Systems", "RLHF", "Post-Training", "Systems", "Paper Review"]
----
+Title: HybridFlow: A Flexible and Efficient RLHF Framework for Scalable Training
+Date: 2026-03-11
+Slug: hybridflow
+Category: Paper Reviews
+Tags: rlhf, post-training, training systems
+Summary: HybridFlow lets RLHF training mix single-controller and multi-controller execution. How it schedules actor, critic and reward models.
 
 > **The Core Thesis**: Post-training LLMs via Reinforcement Learning from Human Feedback (RLHF) introduces severe system-level bottlenecks due to complex multi-model interactions. HybridFlow resolves these inefficiencies through a unified programming model, a 3D-HybridEngine for zero-copy actor transitions, and an auto-mapping algorithm, achieving 3×–20× higher throughput than existing frameworks while retaining programmability.
 

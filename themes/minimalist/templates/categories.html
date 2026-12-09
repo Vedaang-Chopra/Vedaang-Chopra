@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Categories - Writing - {{ SITENAME }}{% endblock %}
+{% block description %}Writing by category.{% endblock %}
+{% block og_title %}Categories - Writing{% endblock %}
+{% block nav_active %}writing{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ SITEURL }}/theme/css/writing.css" />{% endblock %}
+
+{% block content %}
+<header class="w-header">
+    <p class="eyebrow"><a href="{{ SITEURL }}/writing.html">Writing</a></p>
+    <h1>Categories</h1>
+</header>
+<ul class="w-terms">
+    {% for category, cat_articles in categories|sort %}
+    <li><a href="{{ SITEURL }}/{{ category.url }}">{{ category }}</a> <span class="w-count">{{ cat_articles|length }}</span></li>
+    {% endfor %}
+</ul>
+{% endblock %}

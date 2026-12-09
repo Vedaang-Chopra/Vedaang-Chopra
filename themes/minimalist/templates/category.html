@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "writing_macros.html" as w with context %}
+
+{% block title %}{{ category }} - Writing - {{ SITENAME }}{% endblock %}
+{% block description %}Writing filed under {{ category }}.{% endblock %}
+{% block og_title %}{{ category }} - Writing{% endblock %}
+{% block nav_active %}writing{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ SITEURL }}/theme/css/writing.css" />{% endblock %}
+
+{% block content %}
+<header class="w-header">
+    <p class="eyebrow"><a href="{{ SITEURL }}/writing.html">Writing</a> / Category</p>
+    <h1>{{ category }}</h1>
+</header>
+{{ w.year_list(articles) }}
+<p class="w-foot"><a href="{{ SITEURL }}/categories.html">All categories</a> &middot; <a href="{{ SITEURL }}/writing.html">All writing</a></p>
+{% endblock %}

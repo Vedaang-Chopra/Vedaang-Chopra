@@ -1,0 +1,60 @@
+{# Shared by the writing index, category, tag and archive pages. #}
+{% set SERIES_TITLES = {'molmo': 'MOLMO and the anatomy of vision-language models'} %}
+{% set SERIES_BLURBS = {'molmo': 'Four parts on where a vision-language model reasons, how it sees, how patches become tokens, and what MOLMO and PixMo teach about open design.'} %}
+
+{% macro minutes(article) -%}
+{{ [((article.content|striptags|wordcount / 220)|round(0, 'ceil')|int), 1]|max }}
+{%- endmacro %}
+
+{# One list row. parts is a list of series parts (first = lead) or none. #}
+{% macro row(article, parts=none) %}
+{% set lead = parts[0] if parts else article %}
+<li class="w-row" data-category="{{ lead.category.slug }}">
+    <time class="w-date" datetime="{{ lead.date.isoformat() }}">{{ lead.date|strftime('%b %Y') }}</time>
+    <div class="w-main">
+        <h3 class="w-title"><a href="{{ SITEURL }}/{{ lead.url }}">{% if parts %}{{ SERIES_TITLES.get(lead.series, lead.series|title) }}{% else %}{{ lead.title }}{% endif %}</a></h3>
+        <p class="w-meta">
+            <a href="{{ SITEURL }}/{{ lead.category.url }}">{{ lead.category }}</a>
+            {% if parts %}
+            <span>Series, {{ parts|length }} parts</span>
+            <span>{{ parts|map('attr', 'content')|map('striptags')|map('wordcount')|sum // 220 + 1 }} min total</span>
+            {% else %}
+            <span>{{ minutes(lead) }} min read</span>
+            {% endif %}
+        </p>
+        {% if parts %}
+        <p class="w-summary">{{ SERIES_BLURBS.get(lead.series, lead.summary|striptags) }}</p>
+        <details class="w-parts">
+            <summary>{{ parts|length }} parts</summary>
+            <ol>
+                {% for p in parts %}<li><a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a></li>{% endfor %}
+            </ol>
+        </details>
+        {% elif lead.summary %}
+        <p class="w-summary">{{ lead.summary|striptags }}</p>
+        {% endif %}
+    </div>
+</li>
+{% endmacro %}
+
+{# Full list grouped by year, newest first; each series collapses to one row. #}
+{% macro year_list(items) %}
+{% set ns = namespace(done=[]) %}
+{% for year, group in items|sort(attribute='date', reverse=true)|groupby('date.year')|reverse %}
+<section class="w-year">
+    <h2 class="w-year-h">{{ year }}</h2>
+    <ul class="w-list">
+        {% for a in group %}
+            {% if a.series %}
+                {% if a.series not in ns.done %}
+                    {% set _ = ns.done.append(a.series) %}
+                    {{ row(a, items|selectattr('series', 'equalto', a.series)|sort(attribute='series_index')|list) }}
+                {% endif %}
+            {% else %}
+                {{ row(a) }}
+            {% endif %}
+        {% endfor %}
+    </ul>
+</section>
+{% endfor %}
+{% endmacro %}

@@ -1,13 +1,10 @@
-Title: cs8803 VLM   MOLMO & PIXMO
+Title: MOLMO and PixMo: Full Talk Transcript
 Date: 2025-12-12
-Slug: cs8803-vlm---molmo-and-pixmo
-Summary: Detailed analysis and presentation notes for cs8803 VLM   MOLMO & PIXMO.
-
-<div class="download-box" style="margin-bottom: 2rem; padding: 1rem; background: var(--btn-bg); border-radius: 8px; display: inline-block;">
-    <a href="{attach}cs8803-VLM - MOLMO & PIXMO.pptx" style="text-decoration: none; font-weight: bold;">
-        📥 Download Original Slides (PPTX)
-    </a>
-</div>
+Slug: molmo-pixmo-talk-transcript
+Category: Vision-Language Models
+Tags: molmo, pixmo, vlm
+Status: draft
+Summary: Speaker-note transcript of my CS 8803 talk on MOLMO and PixMo. Hidden: the four-part MOLMO series covers the same paper.
 
 ## Molmo and PixMoOpen Weights and Open Data for State-of-the-Art Vision-Language Models(CVPR) 2025
 

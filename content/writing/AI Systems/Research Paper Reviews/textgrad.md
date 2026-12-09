@@ -1,10 +1,9 @@
----
-title: "TextGrad: Automatic “Differentiation” via Text"
-date: 2024-03-24
-slug: textgrad
-layout: post
-tags: ["AI Systems", "Optimization", "Agents", "Systems", "Paper Review"]
----
+Title: TextGrad: Automatic “Differentiation” via Text
+Date: 2026-03-11
+Slug: textgrad
+Category: Paper Reviews
+Tags: optimization, agents, prompting
+Summary: TextGrad passes LLM-written feedback back through a pipeline like gradients. How it optimizes prompts and code, and its limits.
 
 > **The Core Thesis**: Complex, multi-component AI systems built on LLMs are notoriously difficult to optimize because they are inherently non-differentiable. TextGrad solves this by abstracting the components into a computation graph and backpropagating natural language feedback—"textual gradients"—allowing automated, iterative, and component-wise refinement of prompts, code, and system inputs, analogous to PyTorch optimizations.
 

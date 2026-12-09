@@ -1,22 +1,87 @@
 {% extends "base.html" %}
+{% import "writing_macros.html" as w with context %}
 
 {% block title %}{{ article.title }} - {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary|striptags|truncate(160) }}{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block nav_active %}writing{% endblock %}
+{% block progress %}<div class="progress" aria-hidden="true"></div>{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="{{ SITEURL }}/theme/css/writing.css" />
+<script src="{{ SITEURL }}/theme/js/writing.js" defer></script>
+{% endblock %}
 
 {% block content %}
-<article>
-    <header>
+{% set nav = namespace(prev=article.prev_article, next=article.next_article, parts=[]) %}
+{% if article.series %}
+    {% set nav.parts = articles|selectattr('series', 'equalto', article.series)|sort(attribute='series_index')|list %}
+    {% set nav.prev = none %}
+    {% set nav.next = none %}
+    {% for p in nav.parts %}
+        {% if p.slug == article.slug %}
+            {% set nav.prev = nav.parts[loop.index0 - 1] if loop.index0 > 0 else none %}
+            {% set nav.next = nav.parts[loop.index0 + 1] if not loop.last else none %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+{% set related = [] %}
+{% for a in articles|sort(attribute='date', reverse=true) if a.category == article.category and a.slug != article.slug and not (article.series and a.series == article.series) %}
+    {% if related|length < 3 %}{% set _ = related.append(a) %}{% endif %}
+{% endfor %}
+<article class="a-layout">
+    <header class="article-header">
+        <p class="eyebrow"><a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a></p>
         <h1>{{ article.title }}</h1>
-        <div class="meta">
-            <span class="date">{{ article.date|strftime('%b %d, %Y') }}</span>
-            <span class="category-tag">{{ article.category }}</span>
-            {% if article.series %}
-            <span class="series-tag">Series: {{ article.series }}</span>
-            {% endif %}
+        {% if article.summary %}<p class="lede">{{ article.summary|striptags }}</p>{% endif %}
+        <div class="article-meta">
+            <time datetime="{{ article.date.isoformat() }}">{{ article.date|strftime('%b %d, %Y') }}</time>
+            <span>{{ w.minutes(article) }} min read</span>
         </div>
+        {% if article.tags %}
+        <ul class="a-tags" aria-label="Tags">
+            {% for tag in article.tags %}<li><a class="chip" href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if article.series %}
+        <aside class="a-series" aria-label="Series">
+            <p class="a-series-h"><strong>Part {{ article.series_index }} of {{ nav.parts|length }}</strong> &middot; {{ w.SERIES_TITLES.get(article.series, article.series|title) }}</p>
+            <ol>
+                {% for p in nav.parts %}
+                <li{% if p.slug == article.slug %} aria-current="page" class="is-current"{% endif %}>
+                    {% if p.slug == article.slug %}{{ p.title }}{% else %}<a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a>{% endif %}
+                </li>
+                {% endfor %}
+            </ol>
+        </aside>
+        {% endif %}
     </header>
-    
-    <div class="content">
+
+    <aside class="a-toc" hidden>
+        <details>
+            <summary>On this page</summary>
+            <nav class="toc" aria-label="On this page"></nav>
+        </details>
+    </aside>
+
+    <div class="prose a-prose">
         {{ article.content }}
+    </div>
+
+    <div class="a-foot">
+        {% if nav.prev or nav.next %}
+        <nav class="article-nav" aria-label="{% if article.series %}Series{% else %}More articles{% endif %}">
+            <span>{% if nav.prev %}<small>Previous{% if article.series %} part{% endif %}</small><a href="{{ SITEURL }}/{{ nav.prev.url }}">{{ nav.prev.title }}</a>{% endif %}</span>
+            <span>{% if nav.next %}<small>Next{% if article.series %} part{% endif %}</small><a href="{{ SITEURL }}/{{ nav.next.url }}">{{ nav.next.title }}</a>{% endif %}</span>
+        </nav>
+        {% endif %}
+        {% if related %}
+        <section class="a-related" aria-labelledby="related-h">
+            <h2 id="related-h" class="eyebrow">More in {{ article.category }}</h2>
+            <ul class="w-list">
+                {% for a in related %}{{ w.row(a) }}{% endfor %}
+            </ul>
+        </section>
+        {% endif %}
     </div>
 </article>
 {% endblock %}

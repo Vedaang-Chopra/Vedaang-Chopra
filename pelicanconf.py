@@ -32,9 +32,15 @@ INDEX_SAVE_AS = 'writing.html'
 INDEX_URL = 'writing.html'
 
 # Direct Templates
-DIRECT_TEMPLATES = ['index', 'categories', 'authors', 'archives', 'home', 'projects']
+DIRECT_TEMPLATES = ['index', 'categories', 'authors', 'archives', 'home', 'projects',
+                    'project_cad', 'project_artemis', 'project_cerberus', 'project_shastra', 'project_athena']
 HOME_SAVE_AS = 'index.html'
 PROJECTS_SAVE_AS = 'projects.html'
+PROJECT_CAD_SAVE_AS = 'projects/cad.html'
+PROJECT_ARTEMIS_SAVE_AS = 'projects/artemis.html'
+PROJECT_CERBERUS_SAVE_AS = 'projects/cerberus.html'
+PROJECT_SHASTRA_SAVE_AS = 'projects/shastra.html'
+PROJECT_ATHENA_SAVE_AS = 'projects/athena.html'
 
 # Pages
 PAGE_URL = '{slug}.html'
@@ -76,6 +82,9 @@ try:
 except Exception as e:
     print(f"Error loading resume data: {e}")
 
+RESUME_PROJECTS = {p['id']: p for p in RESUME.get('projects', [])}
+RESUME_CARDS = {c['id']: c for c in RESUME.get('cards', [])}
+
 RESUME_VISUALS = {}
 try:
     visuals_dir = os.path.join(os.path.dirname(__file__), 'content', 'data', 'visuals')
@@ -103,7 +112,7 @@ MARKDOWN = {
 }
 
 # Static Paths
-STATIC_PATHS = ['images', 'projects', 'resume', 'extra']
+STATIC_PATHS = ['images', 'resume', 'extra']
 
 EXTRA_PATH_METADATA = {
     'extra/CNAME': {'path': 'CNAME'},

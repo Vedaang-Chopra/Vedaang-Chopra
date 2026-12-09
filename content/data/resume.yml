@@ -3,8 +3,12 @@ meta:
   name: Vedaang Chopra
   headline: Research engineer. I build ways to check whether AI systems are right, and train them to be
     better.
-  positioning: 5 years shipping production ML at Fortinet. Georgia Tech M.S. in machine learning, finishing
-    Dec 2026. Moving into evals, post-training and RL.
+  role: Applied AI / ML research engineer
+  pitch: 5+ years shipping production ML, including at Fortinet. Now finishing a Georgia Tech M.S. in
+    machine learning (Dec 2026) and researching how to verify an agent step by step in the CORE Robotics
+    Lab.
+  positioning: 5+ years shipping production ML, including at Fortinet. Georgia Tech M.S. in machine learning,
+    finishing Dec 2026. Moving into evals, post-training and RL.
   status: Atlanta. F-1, OPT eligible Dec 2026. Open to full-time roles from January 2027.
   threads_title: What I am working on now
   threads:
@@ -642,7 +646,8 @@ experience:
     - agentic
     card: fortinet-ingest
   - text: 'Agentic RAG diagnostics: LLM tool-calling over telemetry for root-cause analysis. 2023 hackathon
-      top-5 finalist, then production. About 70% faster mean resolution (self-reported).'
+      top-5 finalist, then shipped in the FortiAIOps product to customers'' network admins, built on Azure
+      AI Foundry (Azure OpenAI models). About 70% faster resolution from before/after ticket times (self-reported).'
     skills:
     - agentic-rag
     - tool-calling
@@ -729,6 +734,25 @@ projects:
     it, with no retraining.
   featured: true
   feature_order: 1
+  page:
+    hue: blue
+    dates: Jan 2026 to present
+    problem: Language models often write CAD code that runs but builds the wrong part. A score says the
+      part is wrong. It does not say where. I never retrain the model. Only the feedback it reads changes.
+    idea: I show the model its part after every step. Then a checker can name the first wrong step, and
+      a repair note can say what to fix and what to keep. I report my failures too. A feedback test tied,
+      and a gate I set in advance failed.
+    tldr_result: With the target shape scoring each attempt, voxel IoU goes from 0.82 (one-shot) to 0.92
+      (repair) on expert prompts, 200 per group. Repair is ground-truth-assisted, and I have no result
+      without the target.
+    limits:
+    - Repair is ground-truth-assisted. The target shape scores each attempt.
+    - The process verifier was tested on hand-made faults, not on real model errors.
+    - Learned repair cards are not wired into the live loop yet.
+    - Repair without the target shape is only proposed, with one small pilot.
+    - One frozen model, and the three arms use different prompts. Failed runs score IoU 0.
+    confidence: Medium on the IoU gap, since the paired bootstrap interval sits above zero at 200 per
+      group. Low on anything about the verifier on real errors.
   figures:
   - id: cad_repair_turn4
     file: cad_repair_turn4.webp
@@ -791,6 +815,26 @@ projects:
     by question is the next step.
   featured: true
   feature_order: 4
+  page:
+    hue: violet
+    dates: Aug 2025 to present
+    problem: Most vision-language models cut every image into the same number of pieces, whatever you
+      ask. They read hundreds of tokens even when the question needs one small region. That is slow and
+      costly.
+    idea: Let the question decide how many pieces to read. The first step is a shared image-and-text space
+      whose vectors can shrink with little loss. That part is built. Choosing patches by question is the
+      next step. It is not built.
+    tldr_result: Image-to-text recall@5 goes from 62.9 at 128 dimensions to 77.7 at 4096, on a paired
+      PixMo validation set. This is vision-text only. No answer-accuracy result exists for looking at
+      fewer patches.
+    limits:
+    - Question-aware patch choice, the main idea, is not built.
+    - Vision-text only. The audio and fusion work was dropped.
+    - No held-out question-answering metric exists. Retrieval numbers are on the validation set, and the
+      sample size was not recorded.
+    - The shrink is in vector size, not in the number of patches.
+    - Compressing image tokens with a Perceiver gave near-random retrieval, and I do not know why.
+    confidence: Medium on the retrieval curve. None yet on the main idea, because it is untested.
   figures:
   - id: cerberus_retrieval_r5_by_dim
     file: cerberus_retrieval_r5_by_dim.webp
@@ -857,6 +901,32 @@ projects:
     not beaten a simple lookup.
   featured: true
   feature_order: 3
+  page:
+    hue: amber
+    dates: Aug 2025 to present
+    problem: Some vision-language models cost far more than others, and the biggest one is not always
+      the best. Sending everything to the strongest model wastes money. Cheap models fail hard requests.
+      I found no fair test of which model is good at which task.
+    idea: Build a leakage-corrected benchmark first, so no image is in both train and test. Measure how
+      much a perfect router could gain. Then test whether a learned router captures that gain. It did
+      not beat a per-task lookup table.
+    tldr_result: A perfect router would gain +16.33 points over the best single model (65.43% vs 49.10%,
+      10,198 test questions, offline). My learned router reached 50.9% and lost to a per-task lookup at
+      56.4%.
+    leaks:
+    - label: Ground-truth leak caught
+      text: A checker in my cascade could see the answer. It made one result look as good as the oracle.
+        I dropped that result.
+    - label: Duplicate images caught
+      text: 3,909 images sat in both train and test. I removed them. Earlier numbers do not count.
+    results_note: The result is the ladder above. The learned router is the card under What did not work.
+    limits:
+    - The learned router lost to a lookup table. Gate G3 failed.
+    - Offline research only. The serving layer was never validated on live backends.
+    - No cost saving is shown.
+    - The oracle uses the answers. It is a ceiling, not a system.
+    confidence: High on the headroom and on the leaks I caught (CI 15.62 to 17.05). Low on anything about
+      serving.
 - id: athena
   name: ATHENA, from idea to storyboard
   credit: Team project, Georgia Tech
@@ -899,6 +969,24 @@ projects:
   why: Turning an idea into a storyboard usually takes many tools. ATHENA is one graph of eight steps
     that remembers what it has already made, so a change redoes only what it affects.
   featured: false
+  page:
+    hue: rose
+    problem: Turning a rough idea into a storyboard takes many tools, and one change forces you to redo
+      everything.
+    idea: One graph of eight steps that remembers what it already made, so a change redoes only what it
+      affects. One language model reads the brief once and writes a plan. Ordinary code then follows the
+      plan, so no model steers the run. A failure in one scene does not stop the others.
+    tldr_result: I report no metrics. The eight steps, five research tools and resume are built. Image
+      generation and the text-only scene evaluator are partial, and some runs end with placeholders for
+      failed images.
+    limits:
+    - The image step is not re-verified end to end.
+    - The scene evaluator reads text only and has no repair loop.
+    - Some runs finish with marked placeholders where an image call failed.
+    - Video generation from the storyboard is only an idea.
+    - A manuscript is in preparation.
+    confidence: Medium. The graph, routing and resume work as described. I have no measurement of image
+      quality.
   figures:
   - id: athena_generated_shot
     file: athena_generated_shot.webp
@@ -953,6 +1041,57 @@ projects:
     solutions repeat, so one could be reused.
   featured: true
   feature_order: 2
+  page:
+    hue: teal
+    dates: Jan 2026 to present
+    problem: Agents solve the same task in very different ways, and the trace of each run is thrown away.
+      The next similar task starts from scratch, with the model planning again.
+    idea: We turn traces into step maps, which are dependency graphs of blocks with capability labels.
+      Then we test whether solutions repeat, so one could be reused as a fixed workflow. This is a question
+      under test, not a result. We also run agents in an environment harness, to measure memory directly.
+    tldr_result: No reuse finding exists. The one measured result is in the Gym chapter. Hermes with its
+      own memory scored .583 vs .503 pass^1 for stock on the test split, pooled, and memory and harness
+      are not separated as the cause.
+    counts:
+      trajectories: '94'
+      blocks: 2,754
+      graphs: '94'
+    gym:
+      title: Agent environments, tau2-bench on NVIDIA NeMo Gym
+      intro: We run tau2-bench (airline, retail and telecom) as agent environments on NVIDIA NeMo Gym.
+        I built a runner for the Hermes agent harness. Each rollout gets its own process. Memory is snapshotted.
+        Evaluation uses a frozen copy of the memory, and runs can resume. The context window is 64k with
+        compression.
+      metric: pass^1, test split
+      baseline: Stock Hermes
+      variant: Hermes with its own memory
+      max: 1
+      groups:
+      - label: All three domains, pooled
+        base: 0.503
+        variant: 0.583
+      - label: Telecom
+        base: 0.525
+        variant: 0.775
+      - label: Airline
+        note: Not better than stock. No number is shown here.
+      - label: Retail
+        note: Not better than stock. No number is shown here.
+      memory_note: Our own typed memory, written by an LLM with no write gate, roughly ties no memory.
+        On the train split, pass^3 is .354 for stock and .287 to .303 for memory. No McNemar test reached
+        p<.05.
+      caveat: Memory and harness are not separated, so I do not say which one caused the telecom gain.
+        No training ran on NeMo Gym. These are evaluation runs.
+    negatives:
+    - The planner's live evaluation matched 0 of 34 rows, so I make no accuracy claim.
+    - Our typed memory did not beat no memory.
+    limits:
+    - No reuse measurement exists, and no accuracy claim.
+    - Capability labels are not validated.
+    - Replay is partial. Pairwise reuse and workflow retrieval are only proposed.
+    - This is team work. Most of the orchestrator code is a teammate's.
+    confidence: Low on reuse, which is untested. Medium on the Gym comparison, because the cause is not
+      separated.
   figures:
   - id: shastra_workflow_dag
     file: shastra_workflow_dag.webp
@@ -1021,9 +1160,7 @@ projects:
   - sql
   cards: []
   lead: null
-  links:
-  - label: Code
-    url: https://github.com/Vedaang-Chopra/Financial-Analytics-Work
+  links: []
   summary: Do mutual funds agree on what to buy?
   blurb: ''
   tagline: Do mutual funds agree on what to buy?
@@ -1225,6 +1362,52 @@ publications:
 - title: Patent PCT/IN2022/058026, distributional-thresholding anomaly detection
   venue: Fortinet
   status: Filed, pending
+training:
+- title: Supervised fine-tuning of a 3.09B Qwen model
+  what: Instruction tuning of a Qwen model, bf16, one process.
+  scale: 115 steps, single process
+  result: loss 3.906 to 0.39
+  repo: https://github.com/Vedaang-Chopra/Deep-Learning
+- title: LoRA distillation into Qwen3.5-2B
+  what: A small student learns from a larger teacher through LoRA adapters.
+  scale: 300 samples, 417,792 trainable of 1.88B parameters
+  result: loss 0.41 to 0.163, no eval yet
+  repo: https://github.com/Vedaang-Chopra/Deep-Learning
+- title: Direct preference optimization, implemented from scratch
+  what: The preference loss written by hand, adapted from the LLMs-from-scratch notebook.
+  scale: tutorial scale, about 115 steps
+  result: val loss 0.693 to about 0.61, reward margin 0 to about 1.9
+  repo: https://github.com/Vedaang-Chopra/Deep-Learning
+- title: Group-relative policy optimization loss from scratch
+  what: The loss written by hand. A math smoke run computes group rewards, advantages and the policy loss.
+  scale: code and a smoke run
+  result: code
+  repo: https://github.com/Vedaang-Chopra/Deep-Learning
+- title: DeepSeek-V3-style mixture-of-experts layer
+  what: Shared and routed experts, group-limited top-k routing, aux-loss-free balancing.
+  scale: one layer, no result claimed
+  result: code
+  repo: https://github.com/Vedaang-Chopra/Deep-Learning
+- title: Transformer language model from scratch
+  what: Byte-level BPE, RoPE, RMSNorm and grouped-query attention, trained and decoded with a KV cache.
+  scale: 29.4M parameters, 3000 steps
+  result: eval perplexity 5.397, KV-cached decoding 1.669x faster at batch 32
+  repo: https://github.com/Vedaang-Chopra/Deep-Learning
+- title: Trainer and attention variants
+  what: Accelerate, bf16/fp16, gradient accumulation, cosine LR; MHA, GQA, MQA, MLA and sliding-window
+    attention.
+  scale: framework code
+  result: code
+  repo: https://github.com/Vedaang-Chopra/Deep-Learning
+- title: Refusal LoRA and a jailbreak test
+  what: LoRA SFT of TinyLlama-1.1B-Chat to refuse hazardous-biology questions (WMDP-Bio), then attacked
+    with jailbreaks.
+  scale: 863 SFT examples, 96 held out
+  result: negative. Jailbreak non-refusal 44.8% aligned vs 45.8% base, so refusal training barely moved
+    it
+  note: Counter-prompt 97.9%. Many-shot 100%, with 35.4% utility left.
+  negative: true
+  repo: https://github.com/Vedaang-Chopra/AI-Security
 tools:
 - name: ATHENA research server
   what: An MCP server with five research tools (web, page, image, YouTube search and transcripts) usable

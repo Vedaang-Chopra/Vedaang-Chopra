@@ -1,0 +1,175 @@
+{# One page per project. A child sets project_id, then overrides `figure` and optionally `layout_class`, `body`, `sec_*`. #}
+{% extends "base.html" %}
+{% from "project_macros.html" import chip, card %}
+{% set P = RESUME_PROJECTS[project_id] %}
+{% set PG = P.page %}
+{% set SK = RESUME.meta.status_key %}
+{% set ORDER = ['cad', 'shastra', 'artemis', 'cerberus', 'athena'] %}
+{% set SKL = {} %}
+{% for t in RESUME.skills %}{% for s in t['items'] %}{% set _ = SKL.update({s.id: s.label}) %}{% endfor %}{% endfor %}
+{% set results = [] %}{% set negatives = [] %}
+{% for cid in P.cards %}{% set c = RESUME_CARDS[cid] %}{% if c.kind == 'negative' %}{% set _ = negatives.append(c) %}{% else %}{% set _ = results.append(c) %}{% endif %}{% endfor %}
+
+{% block title %}{{ P.name }} - {{ SITENAME }}{% endblock %}
+{% block description %}{{ P.summary }}{% endblock %}
+{% block nav_active %}work{% endblock %}
+{% block body_attrs %}data-hue="{{ PG.hue }}" data-page="project"{% endblock %}
+{% block progress %}<div class="progress" aria-hidden="true"></div>{% endblock %}
+{% block vendor_scripts %}{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ SITEURL }}/theme/css/project.css" />
+{% if P.visual and RESUME_VISUALS.get(P.visual) %}
+<script src="{{ SITEURL }}/theme/js/vis/card.js" defer></script>
+<script src="{{ SITEURL }}/theme/js/hero/mount.js" defer></script>
+<script src="{{ SITEURL }}/theme/js/vis/{{ P.visual }}.js" defer></script>
+{% endif %}
+<script src="{{ SITEURL }}/theme/js/hero/{{ project_id }}.js" defer></script>
+{% endblock %}
+
+{% block content %}
+{% set idx = ORDER.index(project_id) %}
+<article class="pj {% block layout_class %}{% endblock %}">
+    <header class="pj-head">
+        <p class="eyebrow"><a href="{{ SITEURL }}/projects.html">Work</a> &middot; Project {{ idx + 1 }} of {{ ORDER|length }}</p>
+        <h1>{{ P.name }}</h1>
+        <p class="lede">{{ P.summary }}</p>
+        <ul class="pj-meta">
+            <li><span class="status" data-status="running">{{ P.state }}</span></li>
+            <li><span class="pj-k">Credit</span> {{ P.credit }}</li>
+            {% if PG.dates %}<li><span class="pj-k">Dates</span> {{ PG.dates }}</li>{% endif %}
+            {% if P.links %}
+            <li>{% for l in P.links %}<a class="btn-ghost" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</li>
+            {% else %}
+            <li><span class="pj-k">Code</span> private repository, not linked</li>
+            {% endif %}
+        </ul>
+    </header>
+
+    <aside class="tldr" aria-label="Summary">
+        <p><b>Problem.</b> {{ PG.problem.split('. ')[0]|trim('.') }}.</p>
+        <p><b>Idea.</b> {{ PG.idea.split('. ')[0]|trim('.') }}.</p>
+        <p><b>Result, with its caveat.</b> {{ PG.tldr_result }}</p>
+    </aside>
+
+    <div class="pj-flow">
+        {% block figure %}{% endblock %}
+
+        <div class="pj-body">
+        {% block body %}
+            {% block sec_problem %}
+            <section class="pj-sec" aria-labelledby="h-problem">
+                <h2 id="h-problem">The problem</h2>
+                <p>{{ PG.problem }}</p>
+            </section>
+            {% endblock %}
+
+            {% block sec_idea %}
+            <section class="pj-sec" aria-labelledby="h-idea">
+                <h2 id="h-idea">The idea</h2>
+                <p>{{ PG.idea }}</p>
+            </section>
+            {% endblock %}
+
+            {% block sec_mechanism %}
+            {% if P.mechanism %}
+            <section class="pj-sec" aria-labelledby="h-mech">
+                <h2 id="h-mech">How it works</h2>
+                <ol class="pj-steps">
+                {% for m in P.mechanism %}
+                    <li>{{ chip(m.status, SK[m.status]) }} <span class="pj-step">{{ m.label }}{% if m.note %} <small>{{ m.note }}</small>{% endif %}</span></li>
+                {% endfor %}
+                </ol>
+            </section>
+            {% endif %}
+            {% endblock %}
+
+            {% block sec_walkthrough %}
+            {% if P.visual and RESUME_VISUALS.get(P.visual) %}
+            <section class="pj-sec" aria-labelledby="h-walk">
+                <h2 id="h-walk">Walkthrough</h2>
+                <figure class="figure pj-walk">
+                    <div class="rs-vis" data-vis="{{ P.visual }}" role="group" aria-label="Interactive walkthrough: {{ P.name|e }}">
+                        <script type="application/json" class="rs-vis-data">{{ RESUME_VISUALS[P.visual]|tojson }}</script>
+                    </div>
+                    <figcaption>Interactive walkthrough of {{ P.name }}. Each part is marked built, partial, proposed or tried and did not work.</figcaption>
+                </figure>
+            </section>
+            {% endif %}
+            {% endblock %}
+
+            {% block sec_extra %}{% endblock %}
+
+            {% block sec_results %}
+            {% if results %}
+            <section class="pj-sec" aria-labelledby="h-results">
+                <h2 id="h-results">Results</h2>
+                {% for c in results %}{{ card(c) }}{% endfor %}
+            </section>
+            {% elif PG.results_note %}
+            <section class="pj-sec" aria-labelledby="h-results">
+                <h2 id="h-results">Results</h2>
+                <p>{{ PG.results_note }}</p>
+            </section>
+            {% endif %}
+            {% endblock %}
+
+            {% block sec_negative %}
+            {% set mech_neg = P.mechanism|selectattr('status', 'equalto', 'negative')|list %}
+            {% if negatives or mech_neg or PG.negatives %}
+            <section class="pj-sec" aria-labelledby="h-neg">
+                <h2 id="h-neg">What did not work</h2>
+                {% if mech_neg or PG.negatives %}
+                <ul class="pj-neg">
+                {% for m in mech_neg %}<li>{{ m.label }}.{% if m.note %} {{ m.note }}{% endif %}</li>{% endfor %}
+                {% for t in PG.negatives %}<li>{{ t }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+                {% for c in negatives %}{{ card(c) }}{% endfor %}
+            </section>
+            {% endif %}
+            {% endblock %}
+
+            {% block sec_limits %}
+            <section class="pj-sec" aria-labelledby="h-limits">
+                <h2 id="h-limits">Limits and confidence</h2>
+                <ul>{% for l in PG.limits %}<li>{{ l }}</li>{% endfor %}</ul>
+                <p class="pj-conf"><b>Confidence.</b> {{ PG.confidence }}</p>
+            </section>
+            {% endblock %}
+
+            {% block sec_figures %}
+            {% if P.figures %}
+            <section class="pj-sec" aria-labelledby="h-figs">
+                <h2 id="h-figs">Figures from my notebooks</h2>
+                {% for f in P.figures %}
+                <figure class="figure pj-nbfig">
+                    <div class="pj-pair">
+                        <img src="{{ SITEURL }}/images/resume/{{ f.file }}" alt="{{ f.alt|e }}" loading="lazy" decoding="async">
+                        {% if f.compare_file %}<img src="{{ SITEURL }}/images/resume/{{ f.compare_file }}" alt="{{ f.compare_alt|e }}" loading="lazy" decoding="async">{% endif %}
+                    </div>
+                    <figcaption>{{ f.caption }}{% if f.tier == 'ILLUSTRATIVE' %} Illustration, not a measurement.{% endif %}</figcaption>
+                </figure>
+                {% endfor %}
+            </section>
+            {% endif %}
+            {% endblock %}
+
+            {% block sec_skills %}
+            <section class="pj-sec" aria-labelledby="h-skills">
+                <h2 id="h-skills">Skills used</h2>
+                <ul class="pj-chips">{% for s in P.skills %}<li class="chip">{{ SKL.get(s, s) }}</li>{% endfor %}</ul>
+            </section>
+            {% endblock %}
+        {% endblock %}
+        </div>
+    </div>
+
+    <nav class="pj-nav" aria-label="Other projects">
+        {% set prev = ORDER[(idx - 1) % ORDER|length] %}
+        {% set nxt = ORDER[(idx + 1) % ORDER|length] %}
+        <a href="{{ SITEURL }}/projects/{{ prev }}.html" rel="prev"><small>Previous</small>{{ RESUME_PROJECTS[prev].name }}</a>
+        <a href="{{ SITEURL }}/projects/{{ nxt }}.html" rel="next"><small>Next</small>{{ RESUME_PROJECTS[nxt].name }}</a>
+    </nav>
+</article>
+{% endblock %}

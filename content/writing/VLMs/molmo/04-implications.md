@@ -1,19 +1,15 @@
----
-layout: post
-title: Part 4 - When Architecture Meets Data - What MOLMO Teaches Us
-date: 2026-02-09 10:03
-tags: [MOLMO, PixMo, VLM]
-series: "MOLMO and the Anatomy of Modern Vision-Language Models"
-slug: molmo-part-4
-part: 4
----
+Title: When Architecture Meets Data: What MOLMO Teaches Us
+Date: 2026-02-09 10:03
+Slug: molmo-part-4
+Category: Vision-Language Models
+Tags: molmo, pixmo, vlm
+Series: molmo
+Series_index: 4
+Summary: Part 4 of 4. What MOLMO and its PixMo datasets show about open VLM design, and which architecture choices matter most.
 
 **Part 4 of a 4-part series on Vision-Language Model design.**  
-[← Previous](/writing/molmo-part-3) | Next →
 
 ---
-
-# When Architecture Meets Data: What MOLMO Teaches Us
 
 Up to this point, MOLMO has preserved visual information, compressed it without destroying structure, and aligned it with language in a spatially meaningful way. The final question is whether this information is actually *used* during reasoning.
 
@@ -148,11 +144,9 @@ MOLMO demonstrates that distinct architectural choices-not just scale-will defin
 This blog series was created with assistance from:
 
 * **[MOLMO Paper](https://arxiv.org/abs/2409.17146)** - Deitke et al., "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Multimodal Models" (2024)
-* **[Original Presentation Slides](/blog/cs8803-vlm---molmo-and-pixmo)** - CS8803 VLM course presentation with detailed speaker notes
 * **[ChatGPT](https://openai.com/chatgpt)** - OpenAI's language model, used for drafting and editing
 * **[Antigravity](https://deepmind.google/)** - Google DeepMind's agentic coding assistant, used for structuring and publishing
 
 ---
 
 **Part 4 of a 4-part series on Vision-Language Model design.**  
-[← Previous](/writing/molmo-part-3) | Next →

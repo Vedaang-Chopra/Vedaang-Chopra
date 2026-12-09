@@ -1,0 +1,53 @@
+{% extends "project_base.html" %}
+{% set project_id = 'artemis' %}
+{% block layout_class %}pj--margin{% endblock %}
+
+{% block figure %}
+{% set ladder = RESUME_VISUALS.artemis.ladder %}
+{% set xs = [100, 220, 340, 460] %}
+{% set base_y = 290 %}
+{% set best_y = base_y - ladder[0].v * 100 * 3.57 %}
+{% set orc_y = base_y - ladder[3].v * 100 * 3.57 %}
+<div class="pj-fig-wrap">
+<figure class="figure pj-fig pj-art" data-hero="artemis">
+    <svg viewBox="0 0 700 340" role="group" aria-labelledby="ar-t ar-d" class="pj-svg">
+        <title id="ar-t">Accuracy ladder for routing</title>
+        <desc id="ar-d">Four columns of test accuracy. Best single model {{ (ladder[0].v * 100)|round(1) }} percent, per-task lookup {{ (ladder[1].v * 100)|round(1) }}, learned router {{ (ladder[2].v * 100)|round(1) }}, oracle {{ (ladder[3].v * 100)|round(1) }}, which is a ceiling that uses the answers.</desc>
+        <defs>
+            <pattern id="ar-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink-3)" stroke-width="2"/></pattern>
+        </defs>
+        <line x1="80" y1="{{ base_y }}" x2="600" y2="{{ base_y }}" stroke="var(--ink-3)" stroke-width="1"/>
+        <line class="ar-ceiling" x1="80" y1="{{ orc_y|round(1) }}" x2="600" y2="{{ orc_y|round(1) }}" stroke="var(--p)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="84" y="{{ (orc_y - 6)|round(1) }}" font-family="var(--font-ui)" font-size="11" fill="var(--p)">oracle ceiling, uses the answers</text>
+        <line x1="180" y1="{{ best_y|round(1) }}" x2="568" y2="{{ best_y|round(1) }}" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="2 3"/>
+        {% for l in ladder %}
+        {% set v = l.v * 100 %}
+        {% set top = base_y - v * 3.57 %}
+        <g class="ar-rung" tabindex="0" role="img" aria-label="{{ l.label }}, {{ v|round(1) }} percent. {{ l.gloss }}" data-gloss="{{ l.label }}, {{ v|round(1) }}%: {{ l.gloss }}." style="--i: {{ loop.index0 }}">
+            <rect class="ar-bar" x="{{ xs[loop.index0] }}" y="{{ top|round(1) }}" width="80" height="{{ (base_y - top)|round(1) }}"
+                {% if l.kind == 'base' %}fill="var(--ink-3)" fill-opacity=".55"
+                {% elif l.kind == 'ok' %}fill="var(--p)"
+                {% elif l.kind == 'tried' %}fill="url(#ar-hatch)" stroke="var(--ink-3)"
+                {% else %}fill="none" stroke="var(--p)" stroke-width="1.5" stroke-dasharray="6 4"{% endif %}/>
+            <text x="{{ xs[loop.index0] + 40 }}" y="{{ (top - 7)|round(1) }}" text-anchor="middle" font-family="var(--font-ui)" font-size="14" font-weight="600" fill="currentColor">{{ v|round(1) }}%</text>
+            <text x="{{ xs[loop.index0] + 40 }}" y="310" text-anchor="middle" font-family="var(--font-ui)" font-size="11" fill="currentColor">{{ l.label }}</text>
+            {% if l.kind == 'tried' %}<text x="{{ xs[loop.index0] + 40 }}" y="326" text-anchor="middle" font-family="var(--font-ui)" font-size="10" fill="var(--ink-3)">tried, lost to lookup</text>{% endif %}
+        </g>
+        {% endfor %}
+        <g class="ar-bracket" stroke="var(--p)" stroke-width="1.5" fill="none">
+            <path d="M560 {{ orc_y|round(1) }} H568 V{{ best_y|round(1) }} H560"/>
+        </g>
+        <text x="576" y="{{ ((orc_y + best_y) / 2 - 2)|round(1) }}" font-family="var(--font-ui)" font-size="12" font-weight="600" fill="var(--p)">+16.33 pts</text>
+        <text x="576" y="{{ ((orc_y + best_y) / 2 + 13)|round(1) }}" font-family="var(--font-ui)" font-size="11" fill="currentColor">headroom</text>
+    </svg>
+    <p class="pj-read" aria-live="polite" data-default="Focus or hover a column for what it means."></p>
+    <figcaption>A perfect router would reach {{ (ladder[3].v * 100)|round(1) }}%, which is {{ ((ladder[3].v - ladder[0].v) * 100)|round(2) }} points above the best single model. A per-task lookup gets {{ (ladder[1].v * 100)|round(1) }}%. My learned router gets {{ (ladder[2].v * 100)|round(1) }}% and loses to the lookup. Test split, {{ RESUME_VISUALS.artemis.counts.test_questions }} questions, five-model pool, offline.</figcaption>
+</figure>
+<div class="pj-notes">
+{% for l in PG.leaks %}
+    <aside class="sidenote pj-leak"><span class="pj-tag">{{ l.label }}</span> {{ l.text }}</aside>
+{% endfor %}
+    <aside class="sidenote">The oracle picks the best model per question after seeing the answers. Read it as a ceiling, not as something I built.</aside>
+</div>
+</div>
+{% endblock %}

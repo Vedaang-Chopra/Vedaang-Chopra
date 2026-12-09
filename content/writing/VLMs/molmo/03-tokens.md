@@ -1,19 +1,15 @@
----
-layout: post
-title: Part 3 - From Patches to Reasoning - Tokens, Bandwidth, and Connectors
-date: 2026-02-09 10:02
-tags: [MOLMO, PixMo, VLM]
-series: "MOLMO and the Anatomy of Modern Vision-Language Models"
-slug: molmo-part-3
-part: 3
----
+Title: From Patches to Reasoning: Tokens, Bandwidth and Connectors
+Date: 2026-02-09 10:02
+Slug: molmo-part-3
+Category: Vision-Language Models
+Tags: molmo, pixmo, vlm
+Series: molmo
+Series_index: 3
+Summary: Part 3 of 4. How image patches become tokens, how many reach the language model, and what the connector does to that bandwidth.
 
 **Part 3 of a 4-part series on Vision-Language Model design.**  
-[← Previous](/writing/molmo-part-2) | [Next →](/writing/molmo-part-4)
 
 ---
-
-# From Patches to Reasoning: Tokens, Bandwidth, and Connectors
 
 Once MOLMO has preserved visual information through multi-scale preprocessing, it faces the next architectural bottleneck: **token explosion**.
 
@@ -149,4 +145,3 @@ Without layout-aware connectors, counting degenerates into guesswork and spatial
 ---
 
 **Part 3 of a 4-part series on Vision-Language Model design.**  
-[← Previous](/writing/molmo-part-2) | [Next →](/writing/molmo-part-4)

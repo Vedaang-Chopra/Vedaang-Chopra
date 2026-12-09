@@ -18,8 +18,10 @@
 {% macro tier(t) %}<span class="tier tier-{{ t|lower|replace('_','-')|replace(' ','-') }}">{{ t|lower|capitalize }}</span>{% endmacro %}
 {% macro chip(status, text) %}<span class="chip-st st-{{ status }}"><span class="glyph" aria-hidden="true"></span>{{ text }}</span>{% endmacro %}
 
-{% macro project(p, idx, R, SK, cards_by_id, SITEURL) %}
-<details class="rs-proj" id="proj-{{ p.id }}" data-lenses="{{ p.lenses|join(' ') }}" data-skills="{{ p.skills|join(' ') }}"
+{% set HUE = {'cad': 'blue', 'shastra': 'teal', 'artemis': 'amber', 'cerberus': 'violet', 'athena': 'rose', 'ar': 'green', 'finance': 'amber', 'malware': 'slate', 'nms': 'violet', 'soccer': 'green'} %}
+
+{% macro project(p, idx, R, SK, cards_by_id, SITEURL, HUE) %}
+<details class="rs-proj" id="proj-{{ p.id }}" data-hue="{{ HUE[p.id] }}" data-lenses="{{ p.lenses|join(' ') }}" data-skills="{{ p.skills|join(' ') }}"
      style="--o-full:{{ idx }};--o-research:{{ p.order.research }};--o-agentic:{{ p.order.agentic }}">
     <summary>
         <span class="rs-sum">
@@ -34,6 +36,7 @@
     </summary>
 
     <div class="rs-proj-body">
+        <p class="rs-story"><a href="{{ SITEURL }}/projects/{{ p.id }}.html">Full story &rarr;</a></p>
         {% if p.visual and RESUME_VISUALS.get(p.visual) %}
         <figure class="rs-visfig">
             <div class="rs-vis" data-vis="{{ p.visual }}" role="group" aria-label="Interactive walkthrough: {{ p.name|e }}">
@@ -152,6 +155,7 @@
 <div class="rs" id="rs-root">
 
 <section class="rs-hero" aria-labelledby="rs-name">
+    <p class="eyebrow rs-role">{{ M.role }}</p>
     <h1 id="rs-name">{{ M.name }}</h1>
     <p class="rs-headline">{{ M.headline }}</p>
     <p class="rs-pos">{{ M.positioning }}</p>
@@ -175,13 +179,29 @@
     <h2 id="h-proj">What I am building, and why</h2>
     <p class="rs-sub">Open any project for a short walkthrough. Each one says what works and what does not yet.</p>
     <div class="rs-projects">
-    {% for p in R.projects|selectattr('featured')|sort(attribute='feature_order') %}{{ project(p, loop.index, R, SK, cards_by_id, SITEURL) }}{% endfor %}
+    {% for p in R.projects|selectattr('featured')|sort(attribute='feature_order') %}{{ project(p, loop.index, R, SK, cards_by_id, SITEURL, HUE) }}{% endfor %}
     </div>
+
+    <details class="rs-group" id="model-training">
+        <summary><span class="rs-group-title">Model training</span><span class="rs-group-note">{{ R.training|length }} runs and code, each at its true scale</span><span class="rs-chev" aria-hidden="true"></span></summary>
+        <ul class="rs-train">
+        {% for t in R.training %}
+            <li{% if t.negative %} class="is-neg"{% endif %}>
+                <h3>{{ t.title }}</h3>
+                <p>{{ t.what }}</p>
+                <p><span class="k">Scale</span>{{ t.scale }}</p>
+                <p><span class="k">Result</span>{{ 'Code only, no result claimed.' if t.result == 'code' else t.result }}</p>
+                {% if t.note %}<p>{{ t.note }}</p>{% endif %}
+                <p><a href="{{ t.repo }}">Repo</a></p>
+            </li>
+        {% endfor %}
+        </ul>
+    </details>
 
     <details class="rs-group" id="more-projects">
         <summary><span class="rs-group-title">More projects</span><span class="rs-group-note">{{ R.projects|rejectattr('featured')|list|length }} smaller or older ones</span><span class="rs-chev" aria-hidden="true"></span></summary>
         <div class="rs-projects">
-        {% for p in R.projects if not p.featured %}{{ project(p, loop.index + 20, R, SK, cards_by_id, SITEURL) }}{% endfor %}
+        {% for p in R.projects if not p.featured %}{{ project(p, loop.index + 20, R, SK, cards_by_id, SITEURL, HUE) }}{% endfor %}
         </div>
     </details>
 </section>

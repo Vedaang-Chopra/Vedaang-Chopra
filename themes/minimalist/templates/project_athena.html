@@ -1,0 +1,49 @@
+{% extends "project_base.html" %}
+{% set project_id = 'athena' %}
+{% block layout_class %}pj--diagram{% endblock %}
+
+{% block figure %}
+{% set nodes = RESUME_VISUALS.athena.nodes %}
+{% set stops = [
+    {'x': 468, 'y': 280, 'tx': 480, 'ty': 277, 'a': 'start', 'l': 'Research', 'st': ''},
+    {'x': 534.6, 'y': 328.4, 'tx': 546, 'ty': 332, 'a': 'start', 'l': 'Script', 'st': ''},
+    {'x': 509.1, 'y': 406.6, 'tx': 519, 'ty': 421, 'a': 'start', 'l': 'Look, shots, images', 'st': 'images partial'},
+    {'x': 426.9, 'y': 406.6, 'tx': 417, 'ty': 421, 'a': 'end', 'l': 'Image prompts', 'st': ''},
+    {'x': 401.4, 'y': 328.4, 'tx': 390, 'ty': 332, 'a': 'end', 'l': 'Check scene', 'st': 'text only, partial'}] %}
+{% set loop_path = "M468 280 A70 70 0 0 1 468 420 A70 70 0 0 1 468 280" %}
+<figure class="figure pj-fig pj-ath" data-hero="athena">
+    <svg viewBox="0 0 760 450" role="group" aria-labelledby="at-t at-d" class="pj-svg">
+        <title id="at-t">From an idea to a storyboard</title>
+        <desc id="at-d">An idea enters a graph of eight steps. The seventh step, work on each scene, runs an inner loop of research, script, look, shots and a check, once per scene. The last step assembles the storyboard.</desc>
+        <text x="24" y="20" font-family="var(--font-ui)" font-size="12" font-weight="600" fill="var(--p)">Rough idea</text>
+        <path class="draw" pathLength="1" d="M60 28 V70" stroke="var(--p)" stroke-width="1.5" fill="none"/>
+        {% for i in range(3) %}<path class="draw" pathLength="1" style="--i: {{ i }}" d="M{{ 184 + i * 182 }} 96 H{{ 206 + i * 182 }}" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/>{% endfor %}
+        <path class="draw" pathLength="1" style="--i: 3" d="M650 122 V150 H104 V180" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/>
+        {% for i in range(3) %}<path class="draw" pathLength="1" style="--i: {{ 4 + i }}" d="M{{ 184 + i * 182 }} 206 H{{ 206 + i * 182 }}" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/>{% endfor %}
+        {% for n in nodes %}
+        {% set col = loop.index0 % 4 %}{% set row = loop.index0 // 4 %}
+        <g class="at-node on" tabindex="0" role="button" aria-pressed="false" data-i="{{ loop.index0 }}" data-info="{{ n.label }} ({{ n.status|lower }}). {{ n.what }} Makes: {{ n.makes }}">
+            <rect x="{{ 24 + col * 182 }}" y="{{ 70 + row * 110 }}" width="160" height="52" rx="6"/>
+            <text x="{{ 104 + col * 182 }}" y="{{ 101 + row * 110 }}" text-anchor="middle" font-family="var(--font-ui)" font-size="11.5" fill="currentColor">{{ loop.index }} {{ n.label }}</text>
+        </g>
+        {% endfor %}
+        <path d="M650 232 V244" stroke="var(--p)" stroke-width="1.5" fill="none"/>
+        <text x="650" y="262" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600" fill="var(--p)">Editable storyboard</text>
+        <path class="draw" pathLength="1" d="M468 232 V280" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+        <circle class="draw" pathLength="1" cx="468" cy="350" r="70" fill="none" stroke="var(--p)" stroke-width="1.5"/>
+        <text x="468" y="346" text-anchor="middle" font-family="var(--font-ui)" font-size="11" fill="currentColor">scene loop</text>
+        <text x="468" y="361" text-anchor="middle" font-family="var(--font-ui)" font-size="10" fill="var(--ink-3)">once per scene</text>
+        {% for s in stops %}
+        <g class="at-stop on">
+            <circle cx="{{ s.x }}" cy="{{ s.y }}" r="6"{% if s.st %} stroke-dasharray="2 2"{% endif %}/>
+            <text x="{{ s.tx }}" y="{{ s.ty }}" text-anchor="{{ s.a }}" font-family="var(--font-ui)" font-size="11" fill="currentColor">{{ s.l }}</text>
+            {% if s.st %}<text x="{{ s.tx }}" y="{{ s.ty + 12 }}" text-anchor="{{ s.a }}" font-family="var(--font-ui)" font-size="9.5" fill="var(--ink-3)">{{ s.st }}</text>{% endif %}
+        </g>
+        {% endfor %}
+        <circle class="flow-dot" r="3.5" fill="var(--p)" style="--path: path('{{ loop_path }}'); --i: 0"/>
+    </svg>
+    <p class="pj-read" aria-live="polite" data-default="Select a step to see what it does and makes."></p>
+    <p class="pj-ctl"><button type="button" class="btn-ghost at-replay">Replay</button></p>
+    <figcaption>One graph of eight steps turns an idea into a storyboard. The seventh step loops over scenes, and the dashed stops are partial. A change redoes only the steps it affects. No metrics are reported for this project.</figcaption>
+</figure>
+{% endblock %}

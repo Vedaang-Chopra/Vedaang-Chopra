@@ -1,10 +1,9 @@
----
-layout: post
-title: "AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery"
-date: 2025-11-15
-slug: alphaevolve-coding-agent-discovery
-tags: ["AI Agents", "Evolutionary Algorithms", "AlphaEvolve", "Scientific Discovery", "AI Systems", "Paper Review"]
----
+Title: AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery
+Date: 2025-11-15
+Slug: alphaevolve-coding-agent-discovery
+Category: Paper Reviews
+Tags: agents, evolutionary search, scientific discovery
+Summary: How AlphaEvolve wraps an LLM in an evolutionary loop to find better algorithms, and where the approach stops being practical.
 
 > **The Core Thesis**: AlphaEvolve solves the failure of LLMs to act as native scientific agents by placing them squarely inside a rigorous evolutionary algorithm. By leveraging LLMs for creative generation (mutation/crossover) while relying on external execution loops for validation and selection, the system can mechanically discover novel algorithmic optimizations—such as a 48-multiplication subset for sorting matrices—that were historically beyond both human engineering and pure neural generation.
 

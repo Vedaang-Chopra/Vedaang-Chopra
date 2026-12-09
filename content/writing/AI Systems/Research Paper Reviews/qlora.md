@@ -1,10 +1,9 @@
----
-title: "QLoRA: Efficient Finetuning of Quantized LLMs"
-date: 2024-03-24
-slug: qlora
-layout: post
-tags: ["AI Systems", "Quantization", "Fine-Tuning", "Systems", "Paper Review"]
----
+Title: QLoRA: Efficient Finetuning of Quantized LLMs
+Date: 2026-03-11
+Slug: qlora
+Category: Paper Reviews
+Tags: quantization, fine-tuning, llms
+Summary: QLoRA fine-tunes a 4-bit quantized model with low-rank adapters so a 65B model fits on one GPU. The tricks that make it work.
 
 > **The Core Thesis**: QLoRA democratizes the fine-tuning of massive Large Language Models by enabling 65B parameter models to be trained on a single GPU without performance degradation. It achieves this by combining a novel 4-bit NormalFloat (NF4) data type, Double Quantization, and Paged Optimizers, reducing memory usage while maintaining full 16-bit fine-tuning task performance.
 

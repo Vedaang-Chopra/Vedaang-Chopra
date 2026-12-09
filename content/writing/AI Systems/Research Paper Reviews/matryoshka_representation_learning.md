@@ -1,10 +1,9 @@
----
-layout: post
-title: Matryoshka Representation Learning - The Russian Doll of Embeddings
-date: 2026-03-11
-slug: matryoshka-representation-learning
-tags: [Embeddings, AI Systems, MRL, Computer Vision, NLP]
----
+Title: Matryoshka Representation Learning: The Russian Doll of Embeddings
+Date: 2026-03-11
+Slug: matryoshka-representation-learning
+Category: Paper Reviews
+Tags: embeddings, retrieval
+Summary: MRL trains one embedding whose prefixes also work as smaller embeddings. Why that cuts retrieval cost and where it fits.
 
 <p style="font-size: 0.9em; font-style: italic; color: #666; margin-bottom: 2rem;">
   <strong>Note:</strong> This article is an adapted review of the paper "Matryoshka Representation Learning" (Kusupati et al., 2022), originally evaluated for the GT SAI Fall 2025 cohort.

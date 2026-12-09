@@ -1,21 +1,17 @@
----
-layout: post
-title: Part 1 - Where Multimodal Reasoning Actually Lives
-date: 2026-02-09 10:00
-tags: [MOLMO, PixMo, VLM]
-series: "MOLMO and the Anatomy of Modern Vision-Language Models"
-slug: molmo-part-1
-part: 1
----
+Title: Where Multimodal Reasoning Actually Lives
+Date: 2026-02-09 10:00
+Slug: molmo-part-1
+Category: Vision-Language Models
+Tags: molmo, pixmo, vlm
+Series: molmo
+Series_index: 1
+Summary: Part 1 of 4. Where a vision-language model actually does its reasoning: the vision encoder, the connector and the language model, using MOLMO as the example.
 
 ![MOLMO Poster Presentation](/images/molmo/Molmo_poster.png)
 
 **Part 1 of a 4-part series on Vision-Language Model design.**  
-← Previous | [Next →](/writing/molmo-part-2)
 
 ---
-
-# Where Multimodal Reasoning Actually Lives
 
 <p style="font-size: 0.9em; font-style: italic; color: #666; margin-bottom: 2rem;">
   <strong>Note:</strong> This article is a researcher's interpretation of what MOLMO is actually saying about VLM design: which constraints it treats as fundamental, which failure modes it prioritizes, and where it chooses architectural clarity over convenience. The focus is on design reasoning, not performance deltas. It is not a benchmark comparison, reproduction, or implementation guide.
@@ -110,4 +106,3 @@ MOLMO's contribution lies in treating these transitions as first-class design pr
 ---
 
 **Part 1 of a 4-part series on Vision-Language Model design.**  
-← Previous | [Next →](/writing/molmo-part-2)

@@ -1,0 +1,36 @@
+{# Shared pieces for project pages. Pass everything in: macros here see no page variables. #}
+{% set KIND_TEXT = {'base': 'baseline', 'win': 'beat the baseline', 'loss': 'did not beat the baseline', 'ref': 'reference', 'plain': 'comparison'} %}
+
+{% macro chip(status, label) %}<span class="pj-chip" data-st="{{ status }}"><span class="pj-glyph" aria-hidden="true"></span>{{ label }}</span>{% endmacro %}
+
+{% macro bars(c) %}
+{% for g in c.chart.groups %}
+<div class="pj-group" role="group" aria-label="{{ c.title|e }}, {{ g.label|e }}">
+    <p class="pj-glabel">{{ g.label }}</p>
+    <ul class="pj-bars">
+    {% for b in g.bars %}
+        <li class="k-{{ b.kind }}">
+            <span class="bl">{{ b.label }}<span class="sr-only">, {{ KIND_TEXT[b.kind] }}</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:{{ (b.value / c.chart.max * 100)|round(1) }}%"></span></span>
+            <span class="bv mono">{{ b.shown }}</span>
+        </li>
+    {% endfor %}
+    </ul>
+</div>
+{% endfor %}
+<p class="pj-unit">Unit: {{ c.chart.unit }}.</p>
+{% endmacro %}
+
+{% macro card(c) %}
+<article class="pj-card{% if c.kind == 'negative' %} is-neg{% endif %} reveal" id="card-{{ c.id }}">
+    <h3>{{ c.title }}</h3>
+    <p class="pj-headline"><b class="mono">{{ c.headline }}</b> <span>{{ c.headline_note }}</span></p>
+    {{ bars(c) }}
+    <dl class="pj-facts">
+        <div><dt>Baseline</dt><dd>{{ c.baseline }}</dd></div>
+        <div><dt>Sample size</dt><dd>{{ c.n }}</dd></div>
+        <div><dt>Setting</dt><dd>{{ c.setting }}</dd></div>
+    </dl>
+    <p class="pj-caveat"><b>Caveat.</b> {{ c.caveat }}</p>
+</article>
+{% endmacro %}

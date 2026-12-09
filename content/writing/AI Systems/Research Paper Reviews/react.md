@@ -1,10 +1,9 @@
----
-title: "ReAct: Synergizing Reasoning and Acting in Language Models"
-date: 2024-03-24
-slug: react
-layout: post
-tags: ["AI Systems", "Agents", "Prompting", "Systems", "Paper Review"]
----
+Title: ReAct: Synergizing Reasoning and Acting in Language Models
+Date: 2026-03-11
+Slug: react
+Category: Paper Reviews
+Tags: agents, prompting, reasoning
+Summary: ReAct interleaves reasoning traces with tool actions in one prompt. Why that cuts hallucination, and where it falls short.
 
 > **The Core Thesis**: ReAct proposes a unified prompting framework that integrates internal reasoning (Chain-of-Thought) with external acting (interacting with environments). By teaching Large Language Models to "think before they act, and act to think better", ReAct creates a self-correcting loop that mitigates hallucinations, enhances explainability, and drastically improves agentic performance on complex tasks.
 

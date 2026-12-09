@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Tags - Writing - {{ SITENAME }}{% endblock %}
+{% block description %}Writing by tag.{% endblock %}
+{% block og_title %}Tags - Writing{% endblock %}
+{% block nav_active %}writing{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ SITEURL }}/theme/css/writing.css" />{% endblock %}
+
+{% block content %}
+<header class="w-header">
+    <p class="eyebrow"><a href="{{ SITEURL }}/writing.html">Writing</a></p>
+    <h1>Tags</h1>
+</header>
+<ul class="w-terms">
+    {% for tag, tag_articles in tags|sort %}
+    <li><a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a> <span class="w-count">{{ tag_articles|length }}</span></li>
+    {% endfor %}
+</ul>
+{% endblock %}

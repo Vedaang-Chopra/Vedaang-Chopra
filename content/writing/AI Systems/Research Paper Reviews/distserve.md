@@ -1,10 +1,9 @@
----
-title: "DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized LLM Serving"
-date: 2024-03-24
-slug: distserve
-layout: post
-tags: ["AI Systems", "LLM Serving", "Disaggregation", "Systems", "Paper Review"]
----
+Title: DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized LLM Serving
+Date: 2026-03-11
+Slug: distserve
+Category: Paper Reviews
+Tags: serving, llms
+Summary: DistServe splits prefill and decode onto separate GPUs to raise goodput. Why the two phases interfere and how placement is chosen.
 
 > **The Core Thesis**: DistServe significantly improves Large Language Model (LLM) serving efficiency by disaggregating the compute-bound prefill phase from the memory-bound decode phase. Through intelligent resource allocation, a bandwidth-aware placement algorithm, and optimized parallelism, it eliminates phase interference, achieving up to 7.4× higher throughput and 12.6× tighter latency Service-Level Objectives (SLOs) compared to existing state-of-the-art systems.
 

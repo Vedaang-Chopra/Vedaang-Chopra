@@ -1,10 +1,9 @@
----
-layout: post
-title: "Curie: Toward Rigorous and Automated Scientific Experimentation with AI Agents"
-date: 2026-03-11
-slug: curie-automated-scientific-experimentation
-tags: ["AI Agents", "Scientific Experimentation", "Multi-Agent Systems", "Curie", "AI Systems", "Paper Review"]
----
+Title: Curie: Toward Rigorous and Automated Scientific Experimentation with AI Agents
+Date: 2026-03-11
+Slug: curie-automated-scientific-experimentation
+Category: Paper Reviews
+Tags: agents, scientific experimentation, multi-agent
+Summary: Curie adds a rigor-checking agent layer to LLM experiment loops. What it fixes, what it measures, and open questions.
 
 > **The Core Thesis**: Autonomous scientific experimentation fails because generalized LLM agents cannot maintain the methodological rigor required across long exploratory horizons. Curie solves this by introducing a highly structured, multi-agent framework governed by "Rigor Modules" that actively intercept, validate, and enforce correct experimental control flows, enabling an AI to execute, document, and conclude reproducible science end-to-end.
 

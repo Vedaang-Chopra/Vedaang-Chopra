@@ -1,19 +1,15 @@
----
-layout: post
-title: Part 2 - Seeing Is the Bottleneck - MOLMO's Image Preprocessing
-date: 2026-02-09 10:01
-tags: [MOLMO, PixMo, VLM]
-series: "MOLMO and the Anatomy of Modern Vision-Language Models"
-slug: molmo-part-2
-part: 2
----
+Title: Seeing Is the Bottleneck: MOLMO's Image Preprocessing
+Date: 2026-02-09 10:01
+Slug: molmo-part-2
+Category: Vision-Language Models
+Tags: molmo, pixmo, vlm
+Series: molmo
+Series_index: 2
+Summary: Part 2 of 4. How MOLMO tiles a high-resolution image into overlapping crops, and why preprocessing limits what the model can see.
 
 **Part 2 of a 4-part series on Vision-Language Model design.**  
-[← Previous](/writing/molmo-part-1) | [Next →](/writing/molmo-part-3)
 
 ---
-
-# Seeing Is the Bottleneck: MOLMO's Image Preprocessing
 
 ## Why MOLMO's Architecture Is Quietly Radical
 
@@ -102,4 +98,3 @@ This is why MOLMO is better understood as an architectural *correction* rather t
 ---
 
 **Part 2 of a 4-part series on Vision-Language Model design.**  
-[← Previous](/writing/molmo-part-1) | [Next →](/writing/molmo-part-3)

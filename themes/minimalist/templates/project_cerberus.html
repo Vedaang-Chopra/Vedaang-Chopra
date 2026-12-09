@@ -1,0 +1,42 @@
+{% extends "project_base.html" %}
+{% set project_id = 'cerberus' %}
+{% block layout_class %}pj--sticky{% endblock %}
+
+{% block figure %}
+{% set grid = RESUME_VISUALS.cerberus.grid %}
+{% set cg = RESUME_CARDS['cerberus-r5'].chart.groups %}
+{% set r5 = [] %}
+{% for b in cg[0].bars %}{% set _ = r5.append({'dim': b.label|replace('-d', ''), 'i2t': b.value, 'i2t_shown': b.shown, 't2i': cg[1].bars[loop.index0].value, 't2i_shown': cg[1].bars[loop.index0].shown}) %}{% endfor %}
+{% set questions = [
+    {'q': 'What colour is the sign?', 'cells': grid.sign},
+    {'q': 'Is it raining?', 'cells': [[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7]]},
+    {'q': 'How many people are on the street?', 'cells': [[3,1],[3,2],[3,3],[3,4],[3,5],[4,1],[4,2],[4,3],[4,4],[4,5]]},
+    {'q': 'Describe the whole scene.', 'cells': 'all'}] %}
+<figure class="figure pj-fig pj-cer" data-hero="cerberus" data-r5='{{ r5|tojson|string|forceescape }}'>
+    <svg viewBox="0 0 406 308" role="img" aria-labelledby="ce-t ce-d" class="pj-svg">
+        <title id="ce-t">An image cut into 6 by 8 patches</title>
+        <desc id="ce-d">Forty-eight patches. Choosing a question lights the patches that question needs. This is an illustration, not model output.</desc>
+        {% for r in range(grid.rows) %}{% for c in range(grid.cols) %}
+        <rect class="ce-cell" data-rc="{{ r }},{{ c }}" x="{{ 8 + c * 49 }}" y="{{ 8 + r * 49 }}" width="46" height="46" rx="3"/>
+        {% endfor %}{% endfor %}
+    </svg>
+    <p class="pj-label">Illustration. Pick a question.</p>
+    <ul class="pj-chips ce-q" role="group" aria-label="Example questions">
+    {% for q in questions %}
+        <li><button type="button" class="chip" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-cells='{{ (q.cells if q.cells != "all" else "all")|tojson|string|forceescape }}'>{{ q.q }}</button></li>
+    {% endfor %}
+    </ul>
+    <p class="pj-read ce-patches" aria-live="polite"></p>
+    <hr class="hairline">
+    <p class="pj-label">Real result. Shrink the vector.</p>
+    <label class="ce-slider">Vector size: <output class="mono ce-dim">4096</output> dimensions
+        <input type="range" min="0" max="{{ r5|length - 1 }}" step="1" value="{{ r5|length - 1 }}" aria-describedby="ce-r5">
+    </label>
+    <ul class="pj-bars ce-r5-bars">
+        <li class="k-win"><span class="bl">Image to text</span><span class="track" aria-hidden="true"><span class="fill ce-i2t"></span></span><span class="bv mono ce-i2t-v"></span></li>
+        <li class="k-win"><span class="bl">Text to image</span><span class="track" aria-hidden="true"><span class="fill ce-t2i"></span></span><span class="bv mono ce-t2i-v"></span></li>
+    </ul>
+    <p class="pj-read" id="ce-r5" aria-live="polite"></p>
+    <figcaption>Patch lighting is an illustration of the idea. The question-aware patch step is not built. The recall bars are real: recall@5 on a paired PixMo validation set, vision-text only, sample size not recorded. The slider changes vector size, not the number of patches.</figcaption>
+</figure>
+{% endblock %}
