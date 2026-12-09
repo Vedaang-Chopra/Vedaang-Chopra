@@ -78,7 +78,7 @@
    "name": "Labelled blocks",
    "status": "Built",
    "count": "8 trajectories, 36 blocks, 17 labels",
-   "mean": "An LLM labels each block with capabilities, checked by code and kept in an append-only registry. Label quality is not validated.",
+   "mean": "An LLM assigns capabilities to a sample of 36 blocks, kept in an append-only registry. Labels are not validated.",
    "note": "Label quality not validated"
   },
   {

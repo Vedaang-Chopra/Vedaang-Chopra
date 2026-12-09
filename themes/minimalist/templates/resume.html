@@ -118,11 +118,8 @@
                             <div><dt>Baseline</dt><dd>{{ c.baseline }}</dd></div>
                             <div><dt>Sample size</dt><dd>{{ c.n }}</dd></div>
                             <div><dt>Setting</dt><dd>{{ c.setting }}</dd></div>
-                            <div><dt>Evidence tier</dt><dd>{{ c.tier|lower|capitalize }}.
-                                {% if c.tier == 'OWNER' %}My own report. No repo artifact backs it.{% else %}Re-read from a saved artifact{% if c.source_file %} ({{ c.source_file }}){% endif %}.{% endif %}</dd></div>
                         </dl>
                         {% if c.extra %}<ul>{% for e in c.extra %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
-                        {% if c.fact_caveats %}<p><b>Must-keep caveats</b></p><ul>{% for e in c.fact_caveats %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
                         <table>
                             <caption>{{ c.title }}, {{ c.chart.unit }}</caption>
                             <thead><tr><th scope="col">Group</th><th scope="col">Bar</th><th scope="col">Role</th><th scope="col">Value</th></tr></thead>
@@ -259,7 +256,7 @@
         <p class="rs-skill-status" id="rs-skill-status" aria-live="polite"></p>
         {% for t in R.skills %}
         <div class="rs-tier">
-            <h3>Tier {{ t.tier }}: {{ t.title }} <small>{{ t.note }}</small></h3>
+            <h3>{{ t.title }} <small>{{ t.note }}</small></h3>
             <ul class="rs-skills">
             {% for s in t['items'] %}
                 <li><button type="button" class="rs-skill" data-skill="{{ s.id }}" aria-pressed="false">{{ s.label }}</button></li>
@@ -290,7 +287,7 @@
         <li><a href="{{ M.linkedin }}">LinkedIn</a></li>
         <li><a href="{{ M.github }}">GitHub</a></li>
     </ul>
-    <p class="rs-note">Every number here traces to a saved notebook, log or CSV. Updated {{ BUILD_DATE }}.</p>
+    <p class="rs-note">Numbers come from saved notebooks, logs or CSVs, except Fortinet figures, which are self-reported. Updated {{ BUILD_DATE }}.</p>
 </section>
 
 </div>

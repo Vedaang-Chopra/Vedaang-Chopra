@@ -113,3 +113,7 @@ EXTRA_PATH_METADATA = {
     'extra/CNAME': {'path': 'CNAME'},
     'extra/.nojekyll': {'path': '.nojekyll'},
 }
+
+# Draft posts are not published at any URL.
+DRAFT_SAVE_AS = ''
+DRAFT_LANG_SAVE_AS = ''

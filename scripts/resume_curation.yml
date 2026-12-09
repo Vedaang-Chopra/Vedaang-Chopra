@@ -66,7 +66,7 @@ cards:
   baseline: One-shot generation, same model (gpt-5.4-mini)
   n: 200 per group
   setting: LLM writes CadQuery, runs it, compares to the target part, repairs in at most 3 turns. Model is frozen.
-  caveat: Repair is ground-truth-assisted. The target shape scores each attempt. No result without the target exists.
+  caveat: Repair is ground-truth-assisted. The target shape scores each attempt. No result without the target, beyond one 11-sample pilot.
   chart:
     max: 1
     unit: voxel IoU
@@ -103,8 +103,8 @@ cards:
         shown: '0.70'
         kind: win
   extra:
-  - 'Agentic minus self-debug, paired bootstrap: +0.053 [0.019, 0.092] expert, +0.051 [0.023, 0.082] beginner (notebook
-    output only).'
+  - 'Agentic minus self-debug, paired bootstrap: +0.053 [0.019, 0.092] expert, +0.051 [0.023, 0.082] beginner (from the
+    analysis notebook).'
   - The three arms use different prompts.
   proof:
   - '0.8227'
@@ -215,7 +215,7 @@ cards:
   baseline: Majority-class guess, 27.01%
   n: 411 pairs
   setting: Gate A asked whether structural distance predicts the error class. It needed a 10 point margin.
-  caveat: Gate failed (passed=False). Reported as failed. Result comes from notebook output.
+  caveat: Gate failed (passed=False). Reported as failed. Result comes from the analysis notebook.
   chart:
     max: 30
     unit: percent
@@ -370,7 +370,7 @@ cards:
   baseline: The earlier ingestion path
   n: not reported
   setting: Async I/O and Go redesign of the OpenSearch ingestion path at Fortinet AIOps.
-  caveat: Self-reported. No repo artifact exists. Tier is OWNER.
+  caveat: Self-reported. No repo artifact exists.
   tier: OWNER
   chart:
     max: 2000
@@ -766,7 +766,6 @@ projects:
     status: partial
     note: Code only, never validated on live backends.
   skills:
-  - evaluation
   - routing
   - bootstrap
   cards:
@@ -855,7 +854,7 @@ projects:
     - Some runs finish with marked placeholders where an image call failed.
     - Video generation from the storyboard is only an idea.
     - A manuscript is in preparation.
-    confidence: Medium. The graph, routing and resume work as described. I have no measurement of image quality.
+    confidence: Medium. The graph, routing and resume are read from the code; routing has not been checked in a live run.
 - id: shastra
   name: Reusing agent work (SHASTRA)
   credit: Team project, CS 8903, advisor Dr. Alexey Tumanov
@@ -872,7 +871,7 @@ projects:
     status: built
   - label: Group events into blocks
     status: built
-  - label: An LLM labels each block with capabilities, checked by code, in an append-only label registry
+  - label: An LLM labels a sample of blocks with capabilities, kept in an append-only label registry
     status: built
     note: Label quality is not validated.
   - label: Build a task-dependency graph from the trace
@@ -963,8 +962,7 @@ projects:
   - label: Meta Ray-Ban hardware path
     status: partial
     note: Not validated. No latency figures.
-  skills:
-  - pytorch
+  skills: []
   cards: []
   lead: null
   links: []
@@ -1005,8 +1003,8 @@ projects:
   - label: See when funds came into a stock, against its price
     status: built
   - label: Test whether fund picks predict later returns
-    status: negative
-    note: Not so far, and the test is under review for bias.
+    status: pending
+    note: No backtest result is reported. An early backtest is biased and not used.
   skills:
   - python
   - sql
@@ -1023,14 +1021,14 @@ projects:
     hue: amber
     dates: Oct 2025 to present
     problem: Funds publish what they hold every month. I put the holdings in one place to ask a plain question. When many fund managers pick the same stock, does that tell us anything? So far they mostly do not agree.
-    idea: Count how many fund houses hold each stock, see when funds came into a stock against its price, and then test with care whether fund picks predict later returns. The first prediction test is negative and under review for bias.
-    tldr_result: About half of the stocks I looked at are held by a single fund house, and fund picks have not predicted later returns so far. This is an early analysis from my own database, not an audited result.
+    idea: Count how many fund houses hold each stock, see when funds came into a stock against its price. A test of whether fund picks predict later returns is not reported.
+    tldr_result: About half of the stocks I looked at are held by a single fund house. This is an early analysis from my own database, not an audited result.
     limits:
     - Not audited. The numbers come from my own database of fund holdings.
     - The sample is one slice of the market, small-cap funds only.
     - Funds report monthly, so when a fund first bought a stock is only as exact as that.
-    - The prediction test is negative and under review for bias, so I quote no return figure from it.
-    confidence: Medium on the overlap counts, since they come straight from the holdings I gathered. None on whether fund picks predict returns.
+    - No backtest result is reported; an early backtest is biased and not used.
+    confidence: Medium on the overlap counts, since they come straight from the holdings I gathered. None on whether fund picks predict returns, since no backtest is reported.
 - id: malware
   name: Malware detection from memory forensics
   credit: Paper with a co-author, B.Tech. Dataset and code are public.
@@ -1067,7 +1065,7 @@ projects:
   summary: Can a computer's memory reveal malware?
   blurb: ''
   tagline: Can a computer's memory reveal malware?
-  why: I ran ransomware in safe machines, captured memory, and trained classifiers on what showed up. The paper
+  why: We ran ransomware in safe machines, captured memory, and trained classifiers on what showed up. The paper
     is accepted at IEEE ICAIA 2026.
   featured: false
   page:
@@ -1077,7 +1075,7 @@ projects:
     - psscan
     - pslist
     - psxview
-    problem: Malware can hide from simple checks, but memory shows what is actually running. I ran ransomware in safe machines, captured memory, and asked which classifiers can tell malicious memory windows from benign ones.
+    problem: Malware can hide from simple checks, but memory shows what is actually running. We ran ransomware in safe machines, captured memory, and asked which classifiers can tell malicious memory windows from benign ones.
     idea: Build a labelled dataset of memory windows from real ransomware runs in an isolated lab, then compare nine standard classifiers on it. The paper, written with a co-author, is accepted at IEEE ICAIA 2026.
     tldr_result: Gradient boosting scored 88.74 percent, 260 of 293 test windows, on 976 windows (521 ransomware, 455 benign). This is an exploratory row-level split with a leakage caveat, and it does not match the paper's table.
     limits:
@@ -1167,7 +1165,7 @@ projects:
     confidence: Low to medium. Ten episodes per opponent can swing by a few games.
 skills:
 - tier: A
-  title: Backed by work above
+  title: Used in my work
   note: Used in a result or project on this page.
   items:
   - id: langgraph
@@ -1209,8 +1207,8 @@ skills:
   - id: opensearch
     label: OpenSearch
 - tier: B
-  title: Qualified
-  note: Academic or code paths only.
+  title: Academic or code only
+  note: Academic work or code paths only.
   items:
   - id: ppo
     label: PPO, DQN, Ray RLlib (academic)
@@ -1236,7 +1234,7 @@ education:
 publications:
 - title: Integrating Machine Learning and Memory Forensics for Enhancing Cybersecurity in IoT-Enabled Energy Systems
   venue: IEEE ICAIA 2026
-  status: Accepted, presenting Nov 16, 2026
+  status: Accepted
 - title: Patent PCT/IN2022/058026, distributional-thresholding anomaly detection
   venue: Fortinet
   status: Filed, pending
@@ -1263,11 +1261,11 @@ training:
   repo: https://github.com/Vedaang-Chopra/Deep-Learning
 - title: DeepSeek-V3-style mixture-of-experts layer
   what: Shared and routed experts, group-limited top-k routing, aux-loss-free balancing.
-  scale: one layer, no result claimed
+  scale: code; training run not saved
   result: code
   repo: https://github.com/Vedaang-Chopra/Deep-Learning
 - title: Transformer language model from scratch
-  what: Byte-level BPE, RoPE, RMSNorm and grouped-query attention, trained and decoded with a KV cache.
+  what: I wrote the model, tokenizer, training loop and optimizer on a provided scaffold. Byte-level BPE, RoPE, RMSNorm and grouped-query attention, trained and decoded with a KV cache.
   scale: 29.4M parameters, 3000 steps
   result: eval perplexity 5.397, KV-cached decoding 1.669x faster at batch 32
   repo: https://github.com/Vedaang-Chopra/Deep-Learning

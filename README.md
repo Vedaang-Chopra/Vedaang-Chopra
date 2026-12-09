@@ -8,7 +8,7 @@
 This repo is the source of my personal site and blog, built with Pelican. Resume, projects and skills live at [vedaangchopra.live](https://vedaangchopra.live).
 
 ## About
-5 years of production ML at Fortinet (SDE I to II, patent filed), now doing graduate research at Georgia Tech on agentic AI systems, execution-grounded evaluation and vision-language models. Graduating Dec 2026. Paper accepted at IEEE ICAIA 2026.
+5+ years of production ML, including Fortinet (SDE I to II, patent filed), now doing graduate research at Georgia Tech on agentic AI systems, execution-grounded evaluation and vision-language models. Graduating Dec 2026. Paper accepted at IEEE ICAIA 2026.
 
 ## Selected work
 | Project | Description |
@@ -33,4 +33,18 @@ The page at `/resume.html` is generated from `content/data/resume.yml`, which is
 3. Build and check: `pelican content -s pelicanconf.py -o /tmp/site && python scripts/check_claims.py /tmp/site`. The check fails on any banned pattern from the fact bank plus extra rules (personal Gmail, "published" ICAIA, GPA other than 3.8, and so on).
 4. Commit `content/data/`, `content/resume/` and `scripts/`, then push to `main`.
 
-Each project's picture is a self-contained module in `themes/minimalist/static/js/vis/<id>.js` that reads `content/data/visuals/<id>.json` and draws inline SVG or HTML. A module registers with `RSVis.mods['<id>'] = function (el, data, ctx)`. Add a project by adding it to `scripts/resume_curation.yml`, adding its visual module and data, and listing the id in `themes/minimalist/templates/resume.html`.
+## Site structure
+
+| Page | Template | Data |
+|:---|:---|:---|
+| Home `/` | `home.html` | `RESUME.meta`, `threads`, featured `projects`, `training`, `experience` |
+| Work `/projects.html` | `projects.html` | `RESUME.projects`, `training`, `tools` |
+| Project `/projects/<id>.html` | `project_<id>.html` extends `project_base.html` | the project's `page:` block and its `cards` |
+| Resume `/resume.html` | `resume.html` | all of `RESUME` |
+| Writing `/writing.html`, posts | `index.html`, `article.html` | `content/writing/**` (Category, Tags, Summary, optional `Series` + `Series_index`) |
+
+Design tokens, layout and motion live in `themes/minimalist/static/css/style.css` and `static/js/site.js`. Every page sets a project hue with `data-hue` on `<body>`. Motion is off under `prefers-reduced-motion`.
+
+To add a project page: add a `page:` block (hue, problem, idea, tldr_result, limits, confidence) to the project in `scripts/resume_curation.yml`, add `project_<id>.html` with its own hero figure (inline SVG, optional script in `static/js/hero/<id>.js`), and register `project_<id>` in `DIRECT_TEMPLATES` with `PROJECT_<ID>_SAVE_AS` in `pelicanconf.py`. Any new number goes in `facts_check` so the sync proves it exists in the fact bank.
+
+The walkthrough on each project page is the older module in `themes/minimalist/static/js/vis/<id>.js`, which reads `content/data/visuals/<id>.json` and registers with `RSVis.mods['<id>'] = function (el, data, ctx)`; `static/js/hero/mount.js` mounts it.
