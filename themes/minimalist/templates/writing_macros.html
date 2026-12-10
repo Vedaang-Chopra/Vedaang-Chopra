@@ -1,60 +1,58 @@
-{# Shared by the writing index, category, tag and archive pages. #}
+{# Shared by the writing index, article, category, tag and archive pages. #}
+{% import "writing_glyphs.html" as g %}{% set post_glyph = g.post_glyph %}
+{# A post's "Topic:" metadata picks its group. Posts without one land in the last group. #}
+{% set TOPICS = [
+    ('agents', 'Agents', 'teal', 'How a model plans, acts, checks itself and improves.'),
+    ('training', 'Training and fine-tuning', 'amber', 'Getting new behaviour into a model, and making that affordable.'),
+    ('vision', 'Vision and video', 'violet', 'What a model sees, and how much of it reaches the language model.'),
+    ('serving', 'Serving', 'blue', 'Answering faster without answering worse.'),
+    ('security', 'Security and safety', 'rose', 'How models and machines get attacked, and how you can tell.')
+] %}
+{% set TOPIC_HUE = {'agents': 'teal', 'training': 'amber', 'vision': 'violet', 'serving': 'blue', 'security': 'rose'} %}
 {% set SERIES_TITLES = {'molmo': 'MOLMO and the anatomy of vision-language models'} %}
-{% set SERIES_BLURBS = {'molmo': 'Four parts on where a vision-language model reasons, how it sees, how patches become tokens, and what MOLMO and PixMo teach about open design.'} %}
 
 {% macro minutes(article) -%}
 {{ [((article.content|striptags|wordcount / 220)|round(0, 'ceil')|int), 1]|max }}
 {%- endmacro %}
 
-{# One list row. parts is a list of series parts (first = lead) or none. #}
-{% macro row(article, parts=none) %}
-{% set lead = parts[0] if parts else article %}
-<li class="w-row" data-category="{{ lead.category.slug }}">
-    <time class="w-date" datetime="{{ lead.date.isoformat() }}">{{ lead.date|strftime('%b %Y') }}</time>
-    <div class="w-main">
-        <h3 class="w-title"><a href="{{ SITEURL }}/{{ lead.url }}">{% if parts %}{{ SERIES_TITLES.get(lead.series, lead.series|title) }}{% else %}{{ lead.title }}{% endif %}</a></h3>
-        <p class="w-meta">
-            <a href="{{ SITEURL }}/{{ lead.category.url }}">{{ lead.category }}</a>
-            {% if parts %}
-            <span>Series, {{ parts|length }} parts</span>
-            <span>{{ parts|map('attr', 'content')|map('striptags')|map('wordcount')|sum // 220 + 1 }} min total</span>
-            {% else %}
-            <span>{{ minutes(lead) }} min read</span>
-            {% endif %}
-        </p>
-        {% if parts %}
-        <p class="w-summary">{{ SERIES_BLURBS.get(lead.series, lead.summary|striptags) }}</p>
-        <details class="w-parts">
-            <summary>{{ parts|length }} parts</summary>
-            <ol>
-                {% for p in parts %}<li><a href="{{ SITEURL }}/{{ p.url }}">{{ p.title }}</a></li>{% endfor %}
-            </ol>
-        </details>
-        {% elif lead.summary %}
-        <p class="w-summary">{{ lead.summary|striptags }}</p>
-        {% endif %}
+{# "QLoRA: Efficient Finetuning of ..." -> big name, quieter rest. #}
+{% macro split_title(t) %}{% set parts = t.split(': ', 1) %}<span class="t-name">{{ parts[0] }}</span>{% if parts|length > 1 %}<span class="sr-only">: </span><span class="t-rest">{{ parts[1] }}</span>{% endif %}{% endmacro %}
+
+{% macro entry(a, date=true) %}
+<li class="w-entry" data-hue="{{ TOPIC_HUE.get(a.topic, 'slate') }}">
+    {{ post_glyph(a) }}
+    <div>
+        <h3><a href="{{ SITEURL }}/{{ a.url }}">{{ split_title(a.title) }}</a></h3>
+        {% if a.summary %}<p>{{ a.summary|striptags }}</p>{% endif %}
+        <p class="w-meta">{{ minutes(a) }} min read{% if date %}, <time datetime="{{ a.date.isoformat() }}">{{ a.date|strftime('%B %Y') }}</time>{% endif %}</p>
     </div>
 </li>
 {% endmacro %}
 
-{# Full list grouped by year, newest first; each series collapses to one row. #}
-{% macro year_list(items) %}
-{% set ns = namespace(done=[]) %}
-{% for year, group in items|sort(attribute='date', reverse=true)|groupby('date.year')|reverse %}
-<section class="w-year">
-    <h2 class="w-year-h">{{ year }}</h2>
-    <ul class="w-list">
-        {% for a in group %}
-            {% if a.series %}
-                {% if a.series not in ns.done %}
-                    {% set _ = ns.done.append(a.series) %}
-                    {{ row(a, items|selectattr('series', 'equalto', a.series)|sort(attribute='series_index')|list) }}
-                {% endif %}
-            {% else %}
-                {{ row(a) }}
-            {% endif %}
-        {% endfor %}
-    </ul>
+{% macro post_list(items) %}
+<ul class="w-list">{% for a in items|sort(attribute='date', reverse=true) %}{{ entry(a) }}{% endfor %}</ul>
+{% endmacro %}
+
+{# Lead panel: one drawing of a vision-language model; each part lights the stage it explains. #}
+{% macro molmo_panel(parts) %}
+{% set STAGE = {'molmo-part-1': 'lm', 'molmo-part-2': 'crop', 'molmo-part-3': 'tok', 'molmo-part-4': 'data'} %}
+<section class="w-lead" data-hue="violet" data-topic="vision" aria-labelledby="lead-h">
+    <div class="w-lead-text">
+        <h2 id="lead-h">{{ SERIES_TITLES.molmo }}</h2>
+        <p>A four-part series. Follow one image through MOLMO, from pixels to an answer, and see where the reasoning happens.</p>
+        <ol>
+            {% for p in parts %}
+            <li><a href="{{ SITEURL }}/{{ p.url }}" data-stage="{{ STAGE.get(p.slug, '') }}">{{ p.title }}</a> <span>{{ minutes(p) }} min</span></li>
+            {% endfor %}
+        </ol>
+    </div>
+    <svg class="w-lead-fig" viewBox="0 0 480 270" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="An image is cut into overlapping crops, the crops become tokens, and the tokens pass through a connector into a language model trained on the PixMo data.">
+        <g data-stage="crop"><path d="M14 40h120v120H14z"/><path d="M22 48h60v60H22zM66 48h60v60H66zM22 92h60v60H22zM66 92h60v60H66z"/><path class="f" d="M66 92h16v16H66zM66 48h16v60H66zM66 92h16v60H66zM22 92h104v16H22z"/><text x="74" y="182">overlapping crops</text></g>
+        <path class="wire" d="M142 100h34"/>
+        <g data-stage="tok">{% for r in range(6) %}{% for c in range(4) %}<path class="{{ 'f' if (r * 4 + c) % 3 == 0 }}" d="M{{ 184 + c * 18 }} {{ 46 + r * 18 }}h13v13h-13z"/>{% endfor %}{% endfor %}<text x="218" y="182">tokens</text></g>
+        <path class="wire" d="M262 100h40"/><circle class="w-lead-dot" r="4" cx="0" cy="0"/>
+        <g data-stage="lm"><path d="M310 40h156v120H310z"/><path d="M326 64h124M326 88h124M326 112h124M326 136h124"/><path class="f" d="M326 58h84v12h-84zM326 82h108v12H326zM326 106h62v12h-62z"/><text x="388" y="182">language model</text></g>
+        <g data-stage="data"><path d="M388 232v-36M383 203l5-7 5 7"/><path d="M310 236h44v22h-44zM366 236h44v22h-44zM422 236h44v22h-44z"/><path class="f" d="M310 236h44v22h-44zM422 236h44v22h-44z"/><text x="296" y="251" class="end">PixMo data</text></g>
+    </svg>
 </section>
-{% endfor %}
 {% endmacro %}

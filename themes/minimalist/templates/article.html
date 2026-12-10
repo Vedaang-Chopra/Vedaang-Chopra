@@ -26,23 +26,18 @@
     {% endfor %}
 {% endif %}
 {% set related = [] %}
-{% for a in articles|sort(attribute='date', reverse=true) if a.category == article.category and a.slug != article.slug and not (article.series and a.series == article.series) %}
+{% for a in articles|sort(attribute='date', reverse=true) if a.topic and a.topic == article.topic and a.slug != article.slug and not (article.series and a.series == article.series) %}
     {% if related|length < 3 %}{% set _ = related.append(a) %}{% endif %}
 {% endfor %}
-<article class="a-layout">
+<article class="a-layout" data-hue="{{ w.TOPIC_HUE.get(article.topic, 'slate') }}">
     <header class="article-header">
-        <p class="eyebrow"><a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a></p>
-        <h1>{{ article.title }}</h1>
+        {{ w.post_glyph(article) }}
+        <h1>{{ w.split_title(article.title) }}</h1>
         {% if article.summary %}<p class="lede">{{ article.summary|striptags }}</p>{% endif %}
         <div class="article-meta">
-            <time datetime="{{ article.date.isoformat() }}">{{ article.date|strftime('%b %d, %Y') }}</time>
+            <time datetime="{{ article.date.isoformat() }}">{{ article.date|strftime('%B %d, %Y') }}</time>
             <span>{{ w.minutes(article) }} min read</span>
         </div>
-        {% if article.tags %}
-        <ul class="a-tags" aria-label="Tags">
-            {% for tag in article.tags %}<li><a class="chip" href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a></li>{% endfor %}
-        </ul>
-        {% endif %}
         {% if article.series %}
         <aside class="a-series" aria-label="Series">
             <p class="a-series-h"><strong>Part {{ article.series_index }} of {{ nav.parts|length }}</strong> &middot; {{ w.SERIES_TITLES.get(article.series, article.series|title) }}</p>
@@ -69,6 +64,9 @@
     </div>
 
     <div class="a-foot">
+        {% if article.project %}{% set own = RESUME_PROJECTS[article.project] %}
+        <aside class="a-own"><p>My own work on this: <a href="{{ SITEURL }}/projects/{{ own.id }}.html">{{ own.name }}</a>. {{ own.tagline }}</p></aside>
+        {% endif %}
         {% if nav.prev or nav.next %}
         <nav class="article-nav" aria-label="{% if article.series %}Series{% else %}More articles{% endif %}">
             <span>{% if nav.prev %}<small>Previous{% if article.series %} part{% endif %}</small><a href="{{ SITEURL }}/{{ nav.prev.url }}">{{ nav.prev.title }}</a>{% endif %}</span>
@@ -77,11 +75,14 @@
         {% endif %}
         {% if related %}
         <section class="a-related" aria-labelledby="related-h">
-            <h2 id="related-h" class="eyebrow">More in {{ article.category }}</h2>
-            <ul class="w-list">
-                {% for a in related %}{{ w.row(a) }}{% endfor %}
-            </ul>
+            <h2 id="related-h">Read next</h2>
+            <ul class="w-list">{% for a in related %}{{ w.entry(a) }}{% endfor %}</ul>
         </section>
+        {% endif %}
+        {% if article.tags %}
+        <ul class="a-tags" aria-label="Tags">
+            {% for tag in article.tags %}<li><a class="chip" href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a></li>{% endfor %}
+        </ul>
         {% endif %}
     </div>
 </article>

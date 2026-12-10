@@ -2,7 +2,7 @@
 {% import "writing_macros.html" as w with context %}
 
 {% block title %}Writing - {{ SITENAME }}{% endblock %}
-{% block description %}Paper walkthroughs and notes on agents, vision-language models, LLM systems and AI security.{% endblock %}
+{% block description %}Paper reviews and notes on agents, training, vision-language models, LLM serving and AI security.{% endblock %}
 {% block og_title %}Writing - {{ SITENAME }}{% endblock %}
 {% block nav_active %}writing{% endblock %}
 {% block head_extra %}
@@ -13,33 +13,36 @@
 {% block content %}
 <header class="w-header">
     <h1>Writing</h1>
-    <p class="lede">Paper walkthroughs and notes on agents, vision-language models, LLM systems and AI security.</p>
+    <p class="lede">Notes on papers I have read and work I have done. Most reviews go the same way: what was broken, what the paper changes, my take, and what is still open.</p>
 </header>
 
-{% set pins = [('molmo-part-1', 'MOLMO series, 4 parts'), ('deepseek-r1-reasoning-rl', none), ('jailbreak-tax-paper-walkthrough', none)] %}
-<section class="w-start" aria-labelledby="start-here">
-    <h2 id="start-here" class="eyebrow">Start here</h2>
-    <div class="w-start-grid">
-        {% for slug, label in pins %}
-            {% for a in articles if a.slug == slug %}
-            <a class="card w-pin" href="{{ SITEURL }}/{{ a.url }}">
-                <span class="eyebrow">{{ label or a.category }}</span>
-                <h3>{{ a.title }}</h3>
-                <p>{{ a.summary|striptags|truncate(130) }}</p>
-            </a>
-            {% endfor %}
-        {% endfor %}
-    </div>
-</section>
+{% set loose = articles|rejectattr('series')|list %}
+{% set known = w.TOPICS|map('first')|list %}
+{% set other = loose|rejectattr('topic', 'in', known)|list %}
 
-<nav class="w-chips" aria-label="Filter by category" data-filter>
-    <a class="chip is-on" href="{{ SITEURL }}/writing.html" data-cat="all">All</a>
-    {% for category, cat_articles in categories|sort %}
-    <a class="chip" href="{{ SITEURL }}/{{ category.url }}" data-cat="{{ category.slug }}">{{ category }} <span class="w-count">{{ cat_articles|length }}</span></a>
+<nav class="w-filter" aria-label="Filter by topic">
+    <a href="#writing-list" data-topic="all" class="is-on" aria-current="true">Everything</a>
+    {% for id, name, hue, line in w.TOPICS %}
+    <a href="#topic-{{ id }}" data-topic="{{ id }}" data-hue="{{ hue }}">{{ name }} <span>{{ articles|selectattr('topic', 'equalto', id)|list|length }}</span></a>
     {% endfor %}
 </nav>
 
-<div class="w-years" id="w-years">
-    {{ w.year_list(articles) }}
+<div id="writing-list">
+{{ w.molmo_panel(articles|selectattr('series', 'equalto', 'molmo')|sort(attribute='series_index')|list) }}
+
+{% for id, name, hue, line in w.TOPICS %}
+<section class="w-topic" id="topic-{{ id }}" data-topic="{{ id }}" data-hue="{{ hue }}" aria-labelledby="h-{{ id }}">
+    <header><h2 id="h-{{ id }}">{{ name }}</h2><p>{{ line }}</p></header>
+    {{ w.post_list(loose|selectattr('topic', 'equalto', id)) }}
+</section>
+{% endfor %}
+{% if other %}
+<section class="w-topic" data-topic="other" data-hue="slate" aria-labelledby="h-other">
+    <header><h2 id="h-other">More</h2></header>
+    {{ w.post_list(other) }}
+</section>
+{% endif %}
 </div>
+
+<p class="w-foot"><a href="{{ SITEURL }}/archives.html">All posts by date</a>{% if FEED_ALL_ATOM %} <a href="{{ SITEURL }}/feeds/all.atom.xml">RSS feed</a>{% endif %}</p>
 {% endblock %}

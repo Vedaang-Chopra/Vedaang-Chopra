@@ -2,6 +2,7 @@ Title: ReAct: Synergizing Reasoning and Acting in Language Models
 Date: 2026-03-11
 Slug: react
 Category: Paper Reviews
+Topic: agents
 Tags: agents, prompting, reasoning
 Summary: ReAct interleaves reasoning traces with tool actions in one prompt. Why that cuts hallucination, and where it falls short.
 
@@ -20,9 +21,9 @@ ReAct ("Reason + Act") bridges this gap by augmenting the agent's action space. 
 
 ### The Augmented Action Space
 
-Traditionally, an RL-style agent observes a state ($o_t$) and takes an action ($a_t$). ReAct alters this by augmenting the action space to include *language actions* (internal thoughts). 
+Traditionally, an RL-style agent observes a state (*o*<sub>t</sub>) and takes an action (*a*<sub>t</sub>). ReAct alters this by augmenting the action space to include *language actions* (internal thoughts). 
 
-The agent's loop is now: **Think $\rightarrow$ Act $\rightarrow$ Observe $\rightarrow$ Think Again.**
+The agent's loop is now: **Think → Act → Observe → Think Again.**
 
 *   **Think (Reason)**: The model generates internal thoughts, plans, or sub-goals. This updates the agent's internal context without altering the external world.
 *   **Act**: The model issues a command (e.g., `search[entity]`, `lookup[string]`) that interacts with the external environment.
@@ -33,7 +34,7 @@ By doing this, reasoning informs the next logical action, and the outcome of tha
 ### Implementation and Fallbacks
 
 In practice, ReAct utilizes a few-shot prompting style with a frozen LLM (PaLM-540B). The authors demonstrate two modes based on task complexity:
-*   **Reasoning-Heavy Tasks**: Regular alternating loops of *thought $\rightarrow$ action $\rightarrow$ observation* (e.g., answering multi-hop questions using Wikipedia).
+*   **Reasoning-Heavy Tasks**: Regular alternating loops of *thought → action → observation* (e.g., answering multi-hop questions using Wikipedia).
 *   **Decision-Heavy Tasks**: *Sparse thoughts* deployed selectively. The agent takes rapid actions but inserts a reasoning step primarily when it needs to formulate a high-level plan or correct a mistake (e.g., navigating an immersive environment like ALFWorld).
 
 To ensure robustness, ReAct implements fallback mechanisms. If the ReAct loop exceeds a step budget, it defaults to a pure reasoning approach (Chain-of-Thought with Self-Consistency). If that pure reasoning fails to reach a consensus, it falls back to ReAct's grounded retrieval logic.

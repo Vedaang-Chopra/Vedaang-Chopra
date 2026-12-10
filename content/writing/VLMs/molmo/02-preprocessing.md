@@ -2,14 +2,12 @@ Title: Seeing Is the Bottleneck: MOLMO's Image Preprocessing
 Date: 2026-02-09 10:01
 Slug: molmo-part-2
 Category: Vision-Language Models
+Topic: vision
+Project: cerberus
 Tags: molmo, pixmo, vlm
 Series: molmo
 Series_index: 2
 Summary: Part 2 of 4. How MOLMO tiles a high-resolution image into overlapping crops, and why preprocessing limits what the model can see.
-
-**Part 2 of a 4-part series on Vision-Language Model design.**  
-
----
 
 ## Why MOLMO's Architecture Is Quietly Radical
 

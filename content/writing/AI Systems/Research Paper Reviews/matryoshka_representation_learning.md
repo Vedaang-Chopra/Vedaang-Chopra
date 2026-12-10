@@ -2,6 +2,8 @@ Title: Matryoshka Representation Learning: The Russian Doll of Embeddings
 Date: 2026-03-11
 Slug: matryoshka-representation-learning
 Category: Paper Reviews
+Topic: training
+Project: cerberus
 Tags: embeddings, retrieval
 Summary: MRL trains one embedding whose prefixes also work as smaller embeddings. Why that cuts retrieval cost and where it fits.
 
@@ -70,7 +72,7 @@ MRL effectively makes a single model act like a Swiss Army knife. For semantic r
 While assessing the paper, a few architectural curiosities stand out regarding its scaling limits:
 
 **Why use logarithmic scale granularities ($D, D/2, D/4, D/8...$)?**  
-Log-spacing is structurally necessary because information density rapidly plateaus. The first few dimensions ($1 \to 8$) shoulder the massive burden of coarse, macro-level semantics (e.g. separating "animal" from "vehicle"). Adding 8 dimensions later in the array ($1016 \to 1024$) only captures microscopic semantic differences. Log-spacing explicitly assigns gradient priority where it matters most—the densely packed early vector spaces—preventing the vast "tail" dimensions from overpowering the loss curve.
+Log-spacing is structurally necessary because information density rapidly plateaus. The first few dimensions (1 → 8) shoulder the massive burden of coarse, macro-level semantics (e.g. separating "animal" from "vehicle"). Adding 8 dimensions later in the array (1016 → 1024) only captures microscopic semantic differences. Log-spacing explicitly assigns gradient priority where it matters most—the densely packed early vector spaces—preventing the vast "tail" dimensions from overpowering the loss curve.
 
 **Can this scale to autoregressive text generation?**  
 Not cleanly. The original paper strictly targets *representation* generation (embeddings for classification, clustering, or retrieval). Autoregressive generation (next-token prediction) fundamentally depends on sequentially unpacking internal KV-caches to query a vast vocabulary logit matrix. Slapping MRL onto generative text logic is structurally mismatched.

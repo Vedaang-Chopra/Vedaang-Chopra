@@ -1,7 +1,8 @@
-Title: Paper Review: Blind Backdoors in Deep Learning Models
+Title: Blind Backdoors in Deep Learning Models (Paper Review)
 Date: 2025-12-12
 Slug: blind-backdoors-paper-review
 Category: Security and Safety
+Topic: security
 Tags: backdoors, ml security, paper review
 Summary: Notes from my CS 8803 presentation on blind backdoors: attacks that poison the loss computation instead of the training data, and why they evade current defenses.
 

@@ -2,6 +2,7 @@ Title: MovieChat: From Dense Token to Sparse Memory for Long Video Understanding
 Date: 2026-03-11
 Slug: moviechat-sparse-memory-long-video
 Category: Paper Reviews
+Topic: vision
 Tags: video, memory, transformers
 Summary: MovieChat handles long videos with short-term and long-term memory instead of dense tokens. How the memory works and its limits.
 

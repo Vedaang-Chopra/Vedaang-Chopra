@@ -2,6 +2,7 @@ Title: The Jailbreak Tax: How Useful Are Jailbreak Outputs? (Paper Walkthrough)
 Date: 2025-12-12
 Slug: jailbreak-tax-paper-walkthrough
 Category: Security and Safety
+Topic: security
 Tags: jailbreaks, llm safety, paper review
 Summary: Walkthrough of The Jailbreak Tax: jailbroken models answer, but the answers are worse. Covers prompt-, training- and agent-level defenses. Notes from my CS 8803 talk.
 

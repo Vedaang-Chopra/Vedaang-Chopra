@@ -2,6 +2,7 @@ Title: HybridFlow: A Flexible and Efficient RLHF Framework for Scalable Training
 Date: 2026-03-11
 Slug: hybridflow
 Category: Paper Reviews
+Topic: training
 Tags: rlhf, post-training, training systems
 Summary: HybridFlow lets RLHF training mix single-controller and multi-controller execution. How it schedules actor, critic and reward models.
 

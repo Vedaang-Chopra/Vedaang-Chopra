@@ -2,6 +2,8 @@ Title: Where Multimodal Reasoning Actually Lives
 Date: 2026-02-09 10:00
 Slug: molmo-part-1
 Category: Vision-Language Models
+Topic: vision
+Project: cerberus
 Tags: molmo, pixmo, vlm
 Series: molmo
 Series_index: 1
@@ -9,11 +11,7 @@ Summary: Part 1 of 4. Where a vision-language model actually does its reasoning:
 
 ![MOLMO Poster Presentation](/images/molmo/Molmo_poster.png)
 
-**Part 1 of a 4-part series on Vision-Language Model design.**  
-
----
-
-<p style="font-size: 0.9em; font-style: italic; color: #666; margin-bottom: 2rem;">
+<p style="font-size: 0.9em; font-style: italic; margin-bottom: 2rem;">
   <strong>Note:</strong> This article is a researcher's interpretation of what MOLMO is actually saying about VLM design: which constraints it treats as fundamental, which failure modes it prioritizes, and where it chooses architectural clarity over convenience. The focus is on design reasoning, not performance deltas. It is not a benchmark comparison, reproduction, or implementation guide.
 </p>
 

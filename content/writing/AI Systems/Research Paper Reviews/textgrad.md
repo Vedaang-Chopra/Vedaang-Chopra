@@ -2,6 +2,7 @@ Title: TextGrad: Automatic “Differentiation” via Text
 Date: 2026-03-11
 Slug: textgrad
 Category: Paper Reviews
+Topic: agents
 Tags: optimization, agents, prompting
 Summary: TextGrad passes LLM-written feedback back through a pipeline like gradients. How it optimizes prompts and code, and its limits.
 
@@ -25,7 +26,7 @@ TextGrad models an AI pipeline as a Directed Acyclic Graph (DAG) of function cal
 
 ### 2. Generating Textual Gradients
 
-Instead of calculating partial derivatives, TextGrad defines an abstract operator ($\nabla_{LLM}$) that queries an evaluating LLM.
+Instead of calculating partial derivatives, TextGrad defines an abstract operator (∇<sub>LLM</sub>) that queries an evaluating LLM.
 *   **Forward Pass**: The system executes, and a loss/evaluation is computed (e.g., "The code failed on empty lists").
 *   **Backward Pass**: The evaluator LLM analyzes the failure and generates a natural language suggestion: *"The prediction failed because it didn't handle empty lists. Modify the code to include an edge-case check."* This text constitutes the *Textual Gradient*.
 
@@ -33,7 +34,7 @@ If a variable influences multiple downstream nodes, TextGrad aggregates the text
 
 ### 3. The Update Step (TGD.step)
 
-In classical gradient descent, parameters update via subtraction: $\theta_{new} = \theta_{old} - \alpha \nabla L$.
+In classical gradient descent, parameters update via subtraction: θ<sub>new</sub> = θ<sub>old</sub> − α∇L.
 In TextGrad, the update is performed by another LLM call via the Textual Gradient Descent (TGD) operator. It takes the original variable (the flawed code) and the aggregated textual gradient (the suggestion to fix the empty list check), and generates the updated, improved variable.
 
 ### Instance vs. Prompt Optimization

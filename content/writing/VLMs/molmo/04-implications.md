@@ -2,14 +2,12 @@ Title: When Architecture Meets Data: What MOLMO Teaches Us
 Date: 2026-02-09 10:03
 Slug: molmo-part-4
 Category: Vision-Language Models
+Topic: vision
+Project: cerberus
 Tags: molmo, pixmo, vlm
 Series: molmo
 Series_index: 4
 Summary: Part 4 of 4. What MOLMO and its PixMo datasets show about open VLM design, and which architecture choices matter most.
-
-**Part 4 of a 4-part series on Vision-Language Model design.**  
-
----
 
 Up to this point, MOLMO has preserved visual information, compressed it without destroying structure, and aligned it with language in a spatially meaningful way. The final question is whether this information is actually *used* during reasoning.
 

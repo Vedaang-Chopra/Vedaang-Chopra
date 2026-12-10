@@ -2,6 +2,7 @@ Title: DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL
 Date: 2026-03-11
 Slug: deepseek-r1-reasoning-rl
 Category: Paper Reviews
+Topic: training
 Tags: rl, reasoning, llms
 Summary: How DeepSeek-R1 gets reasoning from reinforcement learning with GRPO and rule-based rewards, and the language-mixing problems that remain.
 

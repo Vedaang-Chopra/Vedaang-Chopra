@@ -41,7 +41,7 @@ The page at `/resume.html` is generated from `content/data/resume.yml`, which is
 | Work `/projects.html` | `projects.html` | `RESUME.projects`, `training`, `tools` |
 | Project `/projects/<id>.html` | `project_<id>.html` extends `project_base.html` | the project's `page:` block and its `cards` |
 | Resume `/resume.html` | `resume.html` | all of `RESUME` |
-| Writing `/writing.html`, posts | `index.html`, `article.html` | `content/writing/**` (Category, Tags, Summary, optional `Series` + `Series_index`) |
+| Writing `/writing.html`, posts | `index.html`, `article.html` | `content/writing/**` (Category, Tags, Summary, `Topic` = agents, training, vision, serving or security; optional `Project`, `Series` + `Series_index`). Each post can have a drawing in `writing_glyphs.html` |
 
 Design tokens, layout and motion live in `themes/minimalist/static/css/style.css` and `static/js/site.js`. Every page sets a project hue with `data-hue` on `<body>`. Motion is off under `prefers-reduced-motion`.
 

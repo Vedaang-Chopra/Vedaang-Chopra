@@ -2,6 +2,7 @@ Title: AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery
 Date: 2025-11-15
 Slug: alphaevolve-coding-agent-discovery
 Category: Paper Reviews
+Topic: agents
 Tags: agents, evolutionary search, scientific discovery
 Summary: How AlphaEvolve wraps an LLM in an evolutionary loop to find better algorithms, and where the approach stops being practical.
 

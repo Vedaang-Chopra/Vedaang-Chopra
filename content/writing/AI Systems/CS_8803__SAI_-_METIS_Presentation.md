@@ -2,6 +2,7 @@ Title: METIS: Fast Quality-Aware RAG by Adapting Configurations (Paper Walkthrou
 Date: 2025-12-12
 Slug: metis-rag-paper-walkthrough
 Category: Paper Reviews
+Topic: serving
 Tags: rag, serving, paper review
 Summary: Walkthrough of the METIS paper: how choosing retrieval settings per query cuts RAG latency without losing answer quality. Based on my CS 8803 presentation.
 

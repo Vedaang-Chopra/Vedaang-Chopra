@@ -1,0 +1,40 @@
+{# One small drawing per post: the paper's mechanism, not decoration. Class "on" marks the part the paper adds.
+   New post: add an elif for its slug (or series). Without one it gets the plain page drawing. #}
+{% macro post_glyph(a) %}
+{% set id = a.series or a.slug %}
+<svg class="wg" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if id == 'react' %}
+<circle cx="28" cy="11" r="6"/><circle class="on" cx="45" cy="42" r="6"/><circle cx="11" cy="42" r="6"/><path pathLength="1" d="M31.5 17l9 17.5M38 42.5H18M14 36l9.5-18.5"/><path pathLength="1" d="M41.5 30.5l-1 4-3.5-1.5M21 39.5l-3 3 3 3M19.5 19.5l4-2 1 4.5"/>
+{% elif id == 'textgrad' %}
+<path pathLength="1" d="M5 12h12v12H5zM22 12h12v12H22zM39 12h12v12H39zM17 18h5M34 18h5"/><path class="hot" pathLength="1" d="M45 29v13H11V30"/><path class="hot" pathLength="1" d="M7.5 34L11 29.5l3.5 4.5"/>
+{% elif id == 'alphaevolve-coding-agent-discovery' %}
+<path pathLength="1" d="M28 50V38M28 38L14 26M28 38l14-12M14 26L7 12M14 26l7-14M42 26l-7-14M42 26l7-14"/><circle cx="7" cy="10" r="3"/><circle cx="21" cy="10" r="3"/><circle class="on" cx="35" cy="10" r="4"/><circle cx="49" cy="10" r="3"/>
+{% elif id == 'curie-automated-scientific-experimentation' %}
+<path pathLength="1" d="M20 6h16M23 6v15L9 47a3 3 0 0 0 3 4h32a3 3 0 0 0 3-4L33 21V6M17 33h22"/><path class="hot" pathLength="1" d="M21 41l5 5 9-9"/>
+{% elif id == 'deepseek-r1-reasoning-rl' %}
+<path pathLength="1" d="M7 6v43h43"/><path class="hot" pathLength="1" d="M8 44c12 0 14-3 18-13S34 14 47 13"/><circle class="on" cx="47" cy="13" r="3.5"/>
+{% elif id == 'qlora' %}
+<path pathLength="1" d="M5 46h34M8 46v-6M13 46V34M18 46V22M23 46V15M28 46V22M33 46V34M38 46v-6"/><path class="on" d="M44 12h8v8h-8z"/><path pathLength="1" d="M48 20v8M44 24h8M44 28h8v18h-8z"/>
+{% elif id == 'hybridflow' %}
+<path class="on" d="M21 6h14v9H21z"/><path pathLength="1" d="M28 15v7M10 30v-8h36v8M28 22v8"/><path pathLength="1" d="M4 30h12v8H4zM22 30h12v8H22zM40 30h12v8H40zM4 41h12v8H4zM22 41h12v8H22zM40 41h12v8H40z"/>
+{% elif id == 'matryoshka-representation-learning' %}
+<circle cx="28" cy="28" r="22"/><circle cx="28" cy="34" r="16"/><circle cx="28" cy="40" r="10"/><circle class="on" cx="28" cy="45" r="5"/>
+{% elif id == 'distserve' %}
+<path pathLength="1" d="M4 10h20v36H4z"/><path class="on" d="M8 15h12v26H8z"/><path pathLength="1" d="M34 10h18v36H34zM38 17h10M38 23h10M38 29h10M38 35h10M38 41h10"/><path class="hot" pathLength="1" d="M25 28h8"/>
+{% elif id == 'metis-rag-paper-walkthrough' %}
+<path pathLength="1" d="M6 14h44M6 28h44M6 42h44"/><circle class="on" cx="18" cy="14" r="5"/><circle class="on" cx="40" cy="28" r="5"/><circle class="on" cx="26" cy="42" r="5"/>
+{% elif id == 'moviechat-sparse-memory-long-video' %}
+<path pathLength="1" d="M4 8h48v14H4zM10 8v14M16 8v14M22 8v14M28 8v14M34 8v14M40 8v14M46 8v14"/><path class="hot" pathLength="1" d="M13 25l9 9M43 25l-9 9M28 25v8"/><path class="on" d="M16 37h10v12H16zM30 37h10v12H30z"/>
+{% elif id == 'molmo' %}
+<path pathLength="1" d="M6 6h44v44H6z"/><path class="hot" pathLength="1" d="M12 12h21v21H12zM23 12h21v21H23zM12 23h21v21H12zM23 23h21v21H23z"/><path class="on" d="M23 23h10v10H23z"/>
+{% elif id == 'malware-analysis-dataset' %}
+<path pathLength="1" d="M6 8h44v10H6zM6 23h44v10H6zM6 38h44v10H6zM17 8v10M28 8v10M39 8v10M17 23v10M28 23v10M39 23v10M17 38v10M28 38v10M39 38v10"/><path class="on" d="M28 23h11v10H28z"/>
+{% elif id == 'jailbreak-tax-paper-walkthrough' %}
+<path pathLength="1" d="M5 49h46M10 49V9h14v40"/><path class="on" d="M32 49V27h14v22z"/><path class="hot" pathLength="1" d="M39 9v12M35 17.5l4 4 4-4"/>
+{% elif id == 'blind-backdoors-paper-review' %}
+<path pathLength="1" d="M12 50V6h32v44M6 50h44"/><path class="on" d="M30 50V24l14-5v31z"/><path pathLength="1" d="M18 13h12M18 19h8"/>
+{% else %}
+<path pathLength="1" d="M12 6h24l8 8v36H12zM36 6v8h8M19 24h18M19 31h18M19 38h11"/>
+{% endif %}
+</svg>
+{% endmacro %}

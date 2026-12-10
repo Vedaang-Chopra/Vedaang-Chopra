@@ -1,4 +1,4 @@
-/* Writing pages: article TOC from h2/h3, and the category filter on the index. */
+/* Writing pages: article TOC from h2/h3, and the topic filter and series figure on the index. */
 (function () {
     'use strict';
 
@@ -41,20 +41,36 @@
         }
     }
 
-    // Index filter: chips are real links, so without JS they open category pages.
-    var chips = document.querySelector('.w-chips[data-filter]');
-    var rows = document.querySelectorAll('#w-years .w-row');
-    if (chips && rows.length) {
-        chips.addEventListener('click', function (e) {
-            var chip = e.target.closest('a[data-cat]');
-            if (!chip || e.metaKey || e.ctrlKey || e.shiftKey) return;
-            e.preventDefault();
-            var cat = chip.dataset.cat;
-            chips.querySelectorAll('a').forEach(function (c) { c.classList.toggle('is-on', c === chip); });
-            rows.forEach(function (r) { r.hidden = cat !== 'all' && r.dataset.category !== cat; });
-            document.querySelectorAll('#w-years .w-year').forEach(function (y) {
-                y.hidden = !y.querySelector('.w-row:not([hidden])');
+    // Index filter: tabs are real anchors, so without JS they jump to the topic.
+    var nav = document.querySelector('.w-filter');
+    if (nav) {
+        var tabs = nav.querySelectorAll('a[data-topic]');
+        var sections = document.querySelectorAll('#writing-list > [data-topic]');
+        var show = function (topic) {
+            tabs.forEach(function (t) {
+                var on = t.dataset.topic === topic;
+                t.classList.toggle('is-on', on);
+                if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
             });
+            sections.forEach(function (s) { s.hidden = topic !== 'all' && s.dataset.topic !== topic; });
+        };
+        nav.addEventListener('click', function (e) {
+            var tab = e.target.closest('a[data-topic]');
+            if (!tab || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            show(tab.dataset.topic);
+            history.replaceState(null, '', tab.dataset.topic === 'all' ? location.pathname : tab.hash);
+            if (nav.getBoundingClientRect().top <= 0) document.getElementById('writing-list').scrollIntoView();
         });
+        tabs.forEach(function (t) { if (t.hash === location.hash && location.hash) show(t.dataset.topic); });
     }
+
+    // Series panel: hovering or focusing a part lights the stage it explains.
+    var fig = document.querySelector('.w-lead-fig');
+    document.querySelectorAll('.w-lead a[data-stage]').forEach(function (a) {
+        var on = function () { fig.dataset.on = a.dataset.stage; };
+        var off = function () { delete fig.dataset.on; };
+        a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+        a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
+    });
 })();

@@ -550,7 +550,7 @@ experience:
     - research
     - agentic
     card: cad-abc
-  - text: Test suite of about 2.5k collected tests. No pass count is claimed.
+  - text: Test suite of about 2.5k collected tests.
     skills:
     - python
     lenses:
@@ -905,7 +905,7 @@ projects:
     dates: Jan 2026 to present
     problem: Agents solve the same task in very different ways, and the trace of each run is thrown away. The next similar task starts from scratch, with the model planning again.
     idea: We turn traces into step maps, which are dependency graphs of blocks with capability labels. Then we test whether solutions repeat, so one could be reused as a fixed workflow. This is a question under test, not a result. We also run agents in an environment harness, to measure memory directly.
-    tldr_result: No reuse finding exists yet. The measured result is in the Gym chapter. With its own memory, the Hermes agent passed .583 vs .503 for the stock agent (pass^1, test split, pooled). Memory and harness are not yet separated as the cause.
+    tldr_result: No reuse finding exists yet. In our agent-gym tests, with its own memory, the Hermes agent passed .583 vs .503 for the stock agent (pass^1, test split, pooled). Memory and harness are not yet separated as the cause.
     counts:
       corpus_trajectories: '365,828'
       corpus_events: '655,785'

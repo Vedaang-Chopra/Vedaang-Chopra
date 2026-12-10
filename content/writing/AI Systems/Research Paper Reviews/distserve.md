@@ -2,6 +2,7 @@ Title: DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized LLM 
 Date: 2026-03-11
 Slug: distserve
 Category: Paper Reviews
+Topic: serving
 Tags: serving, llms
 Summary: DistServe splits prefill and decode onto separate GPUs to raise goodput. Why the two phases interfere and how placement is chosen.
 

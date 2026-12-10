@@ -2,6 +2,7 @@ Title: Curie: Toward Rigorous and Automated Scientific Experimentation with AI A
 Date: 2026-03-11
 Slug: curie-automated-scientific-experimentation
 Category: Paper Reviews
+Topic: agents
 Tags: agents, scientific experimentation, multi-agent
 Summary: Curie adds a rigor-checking agent layer to LLM experiment loops. What it fixes, what it measures, and open questions.
 

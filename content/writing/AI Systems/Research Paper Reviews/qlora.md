@@ -2,6 +2,7 @@ Title: QLoRA: Efficient Finetuning of Quantized LLMs
 Date: 2026-03-11
 Slug: qlora
 Category: Paper Reviews
+Topic: training
 Tags: quantization, fine-tuning, llms
 Summary: QLoRA fine-tunes a 4-bit quantized model with low-rank adapters so a 65B model fits on one GPU. The tricks that make it work.
 
