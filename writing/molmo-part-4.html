@@ -3,48 +3,87 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Part 4 - When Architecture Meets Data - What MOLMO Teaches Us - Vedaang Chopra</title>
-    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            d.classList.add('js');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        })();
+    </script>
+    <title>When Architecture Meets Data: What MOLMO Teaches Us - Vedaang Chopra</title>
+    <meta name="description" content="Part 4 of 4. What MOLMO and its PixMo datasets show about open VLM design, and which architecture choices matter most." />
+    <meta property="og:title" content="When Architecture Meets Data: What MOLMO Teaches Us" />
+    <meta property="og:description" content="Part 4 of 4. What MOLMO and its PixMo datasets show about open VLM design, and which architecture choices matter most." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://vedaangchopra.live/writing/molmo-part-4.html" />
+    <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
+<link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
+<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/writing.css" />
+<script src="https://vedaangchopra.live/theme/js/writing.js" defer></script>
 </head>
-<body>
-    <div class="container">
-        <header>
-            <nav>
-                <a href="https://vedaangchopra.live/" class="profile-brand">
-                    <img src="https://vedaangchopra.live/images/profile.png" alt="Profile" class="profile-circle">
-                </a>
-                <a href="https://vedaangchopra.live/" class="brand">Home</a>
-                <a href="https://vedaangchopra.live/projects.html">Projects</a>
-                <a href="/resume.html">Resume</a>
-                <a href="/writing.html">Writing</a>
-                <a href="/uses.html">Uses</a>
-                <button id="theme-toggle" aria-label="Toggle Theme">
-                    <span class="icon">☀</span>
+<body >
+    <a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>    <header class="site-header">
+        <div class="container">
+            <a href="https://vedaangchopra.live/" class="site-brand">
+                <img src="https://vedaangchopra.live/images/profile.png" alt="" width="28" height="28">
+                <span>Vedaang Chopra</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="https://vedaangchopra.live/projects.html">Work</a>
+                <a href="https://vedaangchopra.live/writing.html" aria-current="page">Writing</a>
+                <a href="https://vedaangchopra.live/resume.html">Resume</a>
+                <a href="https://vedaangchopra.live/#about">About</a>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: auto. Switch to light">
+                    <span class="sr-only">Theme</span>
+                    <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                    <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                 </button>
             </nav>
-        </header>
-
-        <main>
-<article>
-    <header>
-        <h1>Part 4 - When Architecture Meets Data - What MOLMO Teaches Us</h1>
-        <div class="meta">
-            <span class="date">Feb 09, 2026</span>
-            <span class="category-tag">VLMs</span>
-            <span class="series-tag">Series: "MOLMO and the Anatomy of Modern Vision-Language Models"</span>
         </div>
     </header>
-    
-    <div class="content">
-        <p><strong>Part 4 of a 4-part series on Vision-Language Model design.</strong><br>
-<a href="/writing/molmo-part-3">← Previous</a> | Next →</p>
-<hr>
-<h1>When Architecture Meets Data: What MOLMO Teaches Us</h1>
-<p>Up to this point, MOLMO has preserved visual information, compressed it without destroying structure, and aligned it with language in a spatially meaningful way. The final question is whether this information is actually <em>used</em> during reasoning.</p>
+
+    <main id="main" class="container">
+<article class="a-layout" data-hue="violet">
+    <header class="article-header">
+        <svg class="wg" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M6 6h44v44H6z"/><path class="hot" pathLength="1" d="M12 12h21v21H12zM23 12h21v21H23zM12 23h21v21H12zM23 23h21v21H23z"/><path class="on" d="M23 23h10v10H23z"/>
+</svg>
+
+        <h1><span class="t-name">When Architecture Meets Data</span><span class="sr-only">: </span><span class="t-rest">What MOLMO Teaches Us</span></h1>
+<p class="lede">Part 4 of 4. What MOLMO and its PixMo datasets show about open VLM design, and which architecture choices matter most.</p>        <div class="article-meta">
+            <time datetime="2026-02-09T10:03:00-05:00">February 09, 2026</time>
+            <span>5 min read</span>
+        </div>
+        <aside class="a-series" aria-label="Series">
+            <p class="a-series-h"><strong>Part 4 of 4</strong> &middot; MOLMO and the anatomy of vision-language models</p>
+            <ol>
+                <li>
+<a href="https://vedaangchopra.live/writing/molmo-part-1.html">Where Multimodal Reasoning Actually Lives</a>                </li>
+                <li>
+<a href="https://vedaangchopra.live/writing/molmo-part-2.html">Seeing Is the Bottleneck: MOLMO's Image Preprocessing</a>                </li>
+                <li>
+<a href="https://vedaangchopra.live/writing/molmo-part-3.html">From Patches to Reasoning: Tokens, Bandwidth and Connectors</a>                </li>
+                <li aria-current="page" class="is-current">
+When Architecture Meets Data: What MOLMO Teaches Us                </li>
+            </ol>
+        </aside>
+    </header>
+
+    <aside class="a-toc" hidden>
+        <details>
+            <summary>On this page</summary>
+            <nav class="toc" aria-label="On this page"></nav>
+        </details>
+    </aside>
+
+    <div class="prose a-prose">
+        <p>Up to this point, MOLMO has preserved visual information, compressed it without destroying structure, and aligned it with language in a spatially meaningful way. The final question is whether this information is actually <em>used</em> during reasoning.</p>
 <p>A VLM can have excellent visual representations and still behave like a captioning model if its decoder treats vision as a static prefix rather than an active source of evidence. MOLMO is explicit about avoiding this failure mode.</p>
 <hr>
 <h2>Decoder-Only, But Not Vision-Blind</h2>
@@ -211,82 +250,51 @@
 <p>This blog series was created with assistance from:</p>
 <ul>
 <li><strong><a href="https://arxiv.org/abs/2409.17146">MOLMO Paper</a></strong> - Deitke et al., "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Multimodal Models" (2024)</li>
-<li><strong><a href="/blog/cs8803-vlm---molmo-and-pixmo">Original Presentation Slides</a></strong> - CS8803 VLM course presentation with detailed speaker notes</li>
 <li><strong><a href="https://openai.com/chatgpt">ChatGPT</a></strong> - OpenAI's language model, used for drafting and editing</li>
 <li><strong><a href="https://deepmind.google/">Antigravity</a></strong> - Google DeepMind's agentic coding assistant, used for structuring and publishing</li>
 </ul>
 <hr>
-<p><strong>Part 4 of a 4-part series on Vision-Language Model design.</strong><br>
-<a href="/writing/molmo-part-3">← Previous</a> | Next →</p>
+<p><strong>Part 4 of a 4-part series on Vision-Language Model design.</strong>  </p>
+    </div>
+
+    <div class="a-foot">
+        <aside class="a-own"><p>My own work on this: <a href="https://vedaangchopra.live/projects/cerberus.html">Teaching a vision model to look at less (CERBERUS)</a>. Teaching a vision-language model to read only the parts of an image that a question needs.</p></aside>
+        <nav class="article-nav" aria-label="Series">
+            <span><small>Previous part</small><a href="https://vedaangchopra.live/writing/molmo-part-3.html">From Patches to Reasoning: Tokens, Bandwidth and Connectors</a></span>
+            <span></span>
+        </nav>
+        <section class="a-related" aria-labelledby="related-h">
+            <h2 id="related-h">Read next</h2>
+            <ul class="w-list"><li class="w-entry" data-hue="violet">
+    <svg class="wg" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M4 8h48v14H4zM10 8v14M16 8v14M22 8v14M28 8v14M34 8v14M40 8v14M46 8v14"/><path class="hot" pathLength="1" d="M13 25l9 9M43 25l-9 9M28 25v8"/><path class="on" d="M16 37h10v12H16zM30 37h10v12H30z"/>
+</svg>
+
+    <div>
+        <h3><a href="https://vedaangchopra.live/writing/moviechat-sparse-memory-long-video.html"><span class="t-name">MovieChat</span><span class="sr-only">: </span><span class="t-rest">From Dense Token to Sparse Memory for Long Video Understanding</span></a></h3>
+<p>MovieChat handles long videos with short-term and long-term memory instead of dense tokens. How the memory works and its limits.</p>        <p class="w-meta">4 min read, <time datetime="2026-03-11T00:00:00-04:00">March 2026</time></p>
+    </div>
+</li>
+</ul>
+        </section>
+        <ul class="a-tags" aria-label="Tags">
+<li><a class="chip" href="https://vedaangchopra.live/tag/molmo.html">molmo</a></li><li><a class="chip" href="https://vedaangchopra.live/tag/pixmo.html">pixmo</a></li><li><a class="chip" href="https://vedaangchopra.live/tag/vlm.html">vlm</a></li>        </ul>
     </div>
 </article>
-        </main>
+    </main>
 
-        <footer>
-            <div class="footer-content">
-                <div class="footer-icons">
-                    <a href="https://github.com/Vedaang-Chopra" target="_blank" class="footer-icon-btn" aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    </a>
-                    <a href="https://linkedin.com/in/vedaang-chopra/" target="_blank" class="footer-icon-btn" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    </a>
-                    <a href="mailto:vedaangchopra@gatech.edu" class="footer-icon-btn" aria-label="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    </a>
-                </div>
-                <div class="footer-links">
-                    <p>&copy; 2026 Vedaang Chopra</p>
-                </div>
-            </div>
-        </footer>
-    </div>
+    <footer class="site-footer">
+        <div class="container">
+            <ul>
+                <li><a href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a></li>
+                <li><a href="https://github.com/Vedaang-Chopra" rel="me">GitHub</a></li>
+                <li><a href="https://linkedin.com/in/vedaang-chopra" rel="me">LinkedIn</a></li>
+<li><a href="https://vedaangchopra.live/feeds/all.atom.xml">RSS</a></li>            </ul>
+            <p>Atlanta, GA &middot; &copy; 2026 Vedaang Chopra</p>
+        </div>
+    </footer>
 
-    <script>
-        const toggleBtn = document.getElementById('theme-toggle');
-        const body = document.body;
-        const icon = toggleBtn.querySelector('.icon');
-
-        // Theme Definitions
-        const themes = ['', 'mint-theme', 'dark-theme', 'sepia-theme'];
-        const icons = ['☀', '🌿', '🌙', '☕'];
-
-        // Load saved theme
-        let currentThemeIndex = 0;
-        const savedTheme = localStorage.getItem('theme');
-        
-        if (savedTheme) {
-            const savedIndex = themes.indexOf(savedTheme);
-            if (savedIndex !== -1) {
-                currentThemeIndex = savedIndex;
-                if (themes[currentThemeIndex]) {
-                    body.classList.add(themes[currentThemeIndex]);
-                }
-                icon.textContent = icons[currentThemeIndex];
-            }
-        }
-
-        toggleBtn.addEventListener('click', () => {
-            // Remove current theme class if it exists
-            if (themes[currentThemeIndex]) {
-                body.classList.remove(themes[currentThemeIndex]);
-            }
-
-            // Cycle to next theme
-            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-
-            // Add new theme class if it exists (not empty string)
-            if (themes[currentThemeIndex]) {
-                body.classList.add(themes[currentThemeIndex]);
-                localStorage.setItem('theme', themes[currentThemeIndex]);
-            } else {
-                localStorage.removeItem('theme');
-            }
-
-            // Update icon
-            icon.textContent = icons[currentThemeIndex];
-        });
-    </script>
+    <script src="https://vedaangchopra.live/theme/js/site.js" defer></script>
 <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
         mermaid.initialize({ startOnLoad: false });

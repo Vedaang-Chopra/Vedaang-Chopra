@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            d.classList.add('js');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        })();
+    </script>
+    <title>Sign reading for AR glasses - Vedaang Chopra</title>
+    <meta name="description" content="Glasses that read signs aloud." />
+    <meta property="og:title" content="Vedaang Chopra" />
+    <meta property="og:description" content="Glasses that read signs aloud." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vedaangchopra.live/projects/ar.html" />
+    <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
+<link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
+<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/project.css" />
+<script src="https://vedaangchopra.live/theme/js/vis/card.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/mount.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/vis/ar.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/ar.js" defer></script></head>
+<body data-hue="green" data-page="project">
+    <a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>    <header class="site-header">
+        <div class="container">
+            <a href="https://vedaangchopra.live/" class="site-brand">
+                <img src="https://vedaangchopra.live/images/profile.png" alt="" width="28" height="28">
+                <span>Vedaang Chopra</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="https://vedaangchopra.live/projects.html" aria-current="page">Work</a>
+                <a href="https://vedaangchopra.live/writing.html">Writing</a>
+                <a href="https://vedaangchopra.live/resume.html">Resume</a>
+                <a href="https://vedaangchopra.live/#about">About</a>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: auto. Switch to light">
+                    <span class="sr-only">Theme</span>
+                    <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                    <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+<article class="pj pj--side">
+    <header class="pj-head">
+        <p class="eyebrow"><a href="https://vedaangchopra.live/projects.html">Work</a> &middot; Project 6 of 10</p>
+        <h1>Sign reading for AR glasses</h1>
+        <p class="lede">Glasses that read signs aloud.</p>
+        <ul class="pj-meta">
+            <li><span class="status" data-status="running">Prototype</span></li>
+            <li><span class="pj-k">Credit</span> Team of two</li>
+            <li><span class="pj-k">Code</span> private repository, not linked</li>
+        </ul>
+    </header>
+
+    <aside class="tldr" aria-label="Summary">
+        <p><b>Problem.</b> A blind or low-vision person needs signs read out as they walk.</p>
+        <p><b>Idea.</b> Skip the slow text-reading step.</p>
+        <p><b>Result, with its caveat.</b> No measurements yet. The new pipeline runs as a prototype, and I have no latency or accuracy figures. The Meta Ray-Ban hardware path is not validated.</p>
+    </aside>
+
+    <div class="pj-flow">
+<figure class="figure pj-fig pj-ar" data-hero="ar">
+    <div class="pj-ar-grid">
+        <div class="ar-lanes">
+            <div class="ar-lane" data-lane="old">
+                <p class="pj-glabel">Earlier pipeline <span class="ar-st">Built, replaced</span></p>
+                <ol>
+                    <li><span>Camera frame</span></li>
+                    <li><span>On-device gate</span></li>
+                    <li class="is-cut"><span>OCR (PaddleOCR)</span><small>dropped from the live path</small></li>
+                    <li><span>Vision-language model</span></li>
+                    <li><span>Text to speech</span></li>
+                </ol>
+            </div>
+            <div class="ar-lane" data-lane="new">
+                <p class="pj-glabel">Current pipeline <span class="ar-st">Built, prototype</span></p>
+                <ol>
+                    <li><span>Camera frame</span></li>
+                    <li><span>On-device gate</span></li>
+<li class="is-gap"><span>No text-reading step</span></li>                    <li><span>Vision-language model</span></li>
+                    <li><span>Speech</span></li>
+                </ol>
+            </div>
+            <p class="ar-intent">The shorter lane is the design intent. I have not measured whether it helps.</p>
+        </div>
+        <div class="ar-phone" role="group" aria-label="Illustration of the flow, not a recording">
+            <div class="ar-screen">
+                <div class="ar-frame on">
+                    <p class="ar-stage">Gate</p>
+<p>Blur check: fail</p><p>Change check: pass</p><p>Frame skipped, next frame</p>                </div>
+                <div class="ar-frame">
+                    <p class="ar-stage">Gate</p>
+<p>Blur check: pass</p><p>Change check: pass</p><p>Frame sent to the model</p>                </div>
+                <div class="ar-frame">
+                    <p class="ar-stage">Reply</p>
+<pre>{
+  "detected_text": "EXIT  Stairs down",
+  "navigation_cues": ["exit ahead"],
+  "hazards": ["steps"],
+  "spoken": "Exit ahead; stairs go down."
+}</pre>                </div>
+                <div class="ar-frame">
+                    <p class="ar-stage">Speech</p>
+<p>Speaking:</p><p>"Exit ahead; stairs go down."</p><svg class="ar-wave" viewBox="0 0 80 20" aria-hidden="true"><g stroke="var(--p)" stroke-width="3" stroke-linecap="round"><line x1="6" y1="7" x2="6" y2="13"/><line x1="12" y1="2" x2="12" y2="18"/><line x1="18" y1="4" x2="18" y2="16"/><line x1="24" y1="6" x2="24" y2="14"/><line x1="30" y1="1" x2="30" y2="19"/><line x1="36" y1="3" x2="36" y2="17"/><line x1="42" y1="5" x2="42" y2="15"/><line x1="48" y1="7" x2="48" y2="13"/><line x1="54" y1="2" x2="54" y2="18"/><line x1="60" y1="4" x2="60" y2="16"/><line x1="66" y1="6" x2="66" y2="14"/><line x1="72" y1="1" x2="72" y2="19"/></g></svg>                </div>
+            </div>
+            <p class="ar-cap">Illustration of the flow, not a recording</p>
+        </div>
+    </div>
+    <p class="pj-ctl"><button type="button" class="btn-ghost ar-next">Next frame</button> <span class="ar-count" data-n="4">Frame 1 of 4</span></p>
+    <figcaption>Top lane, the earlier pipeline. Bottom lane, the current one, with the text-reading step gone. Partial: the Meta Ray-Ban hardware path is not validated, and there are no latency figures yet. Whether dropping OCR helps is the design intent, not a measured result.</figcaption>
+</figure>
+
+        <div class="pj-body">
+            <section class="pj-sec" aria-labelledby="h-problem">
+                <h2 id="h-problem">The problem</h2>
+                <p>A blind or low-vision person needs signs read out as they walk. A chain of separate steps, read the text first and then work out what it means, is slow.</p>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-idea">
+                <h2 id="h-idea">The idea</h2>
+                <p>Skip the slow text-reading step. One vision-language model reads the sign directly and answers in a fixed structure, behind a cheap on-device check that skips blurry or unchanged frames. This is the design intent. I have not measured whether it helps.</p>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-mech">
+                <h2 id="h-mech">How it works</h2>
+                <ol class="pj-steps">
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">On-device frame gate on web, Android and iOS</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Vision-language model call with a swappable provider</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Structured scene JSON, then speech</span></li>
+                    <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Meta Ray-Ban hardware path <small>Not validated. No latency figures.</small></span></li>
+                </ol>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-walk">
+                <h2 id="h-walk">Walkthrough</h2>
+                <figure class="figure pj-walk">
+                    <div class="rs-vis" data-vis="ar" role="group" aria-label="Interactive walkthrough: Sign reading for AR glasses">
+                        <script type="application/json" class="rs-vis-data">{"frames": [{"lines": ["Blur check: fail", "Change check: pass", "Frame skipped, next frame"], "stage": "Gate"}, {"lines": ["Blur check: pass", "Change check: pass", "Frame sent to the model"], "stage": "Gate"}, {"json": ["{", "  \"detected_text\": \"EXIT  Stairs down\",", "  \"navigation_cues\": [\"exit ahead\"],", "  \"hazards\": [\"steps\"],", "  \"spoken\": \"Exit ahead; stairs go down.\"", "}"], "stage": "Reply"}, {"lines": ["Speaking:", "\"Exit ahead; stairs go down.\""], "stage": "Speech"}], "idea": "The idea: drop OCR from the live path, so the model reads the sign directly and the slow step goes away.", "lanes": [{"id": "old", "name": "Earlier pipeline", "status": "Built, replaced", "steps": [{"detail": "The glasses or phone camera sends a frame.", "label": "Camera frame"}, {"detail": "A cheap check on the device decides whether the frame is worth processing.", "label": "On-device gate"}, {"detail": "A separate text-recognition model pulls raw text out of the frame. This is the step the new design removes from the live path.", "label": "OCR (PaddleOCR)"}, {"detail": "A model turns the recognised text into meaning.", "label": "Vision-language model"}, {"detail": "The result is read aloud.", "label": "Text to speech"}]}, {"id": "new", "name": "Current pipeline", "status": "Built, prototype", "steps": [{"detail": "The camera sends a frame.", "label": "Camera frame"}, {"detail": "Blur and change checks skip frames that are blurry or unchanged. The gate is ported to web, Android and iOS.", "label": "On-device gate"}, {"detail": "One model reads the image and returns structured JSON: detected text, navigation cues, hazards and a spoken sentence. The provider is swappable.", "label": "Vision-language model"}, {"detail": "The spoken sentence leads with what the sign means, then the detail.", "label": "Speech"}]}], "partial": "Partial: the Meta Ray-Ban hardware path is not validated, and there are no latency figures yet. Whether dropping OCR helps is the design intent, not a measured result.", "phoneLabel": "Illustration of the flow, not a recording", "title": "Sign reading for AR glasses"}</script>
+                    </div>
+                    <figcaption>Interactive walkthrough of Sign reading for AR glasses. Each part is marked built, partial, proposed or tried and did not work.</figcaption>
+                </figure>
+            </section>
+
+
+            <section class="pj-sec" aria-labelledby="h-results">
+                <h2 id="h-results">Results</h2>
+                <p>There are no results to show. I do not quote latency or accuracy because I have not measured them.</p>
+            </section>
+
+
+            <section class="pj-sec" aria-labelledby="h-limits">
+                <h2 id="h-limits">Limits and confidence</h2>
+                <ul><li>The Meta Ray-Ban hardware path is not validated.</li><li>There are no latency or accuracy figures, so dropping the text-reading step is a design choice, not a measured gain.</li><li>Team of two. A large share of the live code is my teammate's.</li><li>The phone frames on this page illustrate the flow. They are not a recording.</li></ul>
+                <p class="pj-conf"><b>Confidence.</b> Low. It is a working prototype with no evaluation.</p>
+            </section>
+
+
+            <section class="pj-sec" aria-labelledby="h-skills">
+                <h2 id="h-skills">Skills used</h2>
+                <ul class="pj-chips"></ul>
+            </section>
+        </div>
+    </div>
+
+    <nav class="pj-nav" aria-label="Other projects">
+        <a href="https://vedaangchopra.live/projects/soccer.html" rel="prev"><small>Previous</small>RL Soccer</a>
+        <a href="https://vedaangchopra.live/projects/finance.html" rel="next"><small>Next</small>Mutual-fund consensus platform</a>
+    </nav>
+</article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <ul>
+                <li><a href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a></li>
+                <li><a href="https://github.com/Vedaang-Chopra" rel="me">GitHub</a></li>
+                <li><a href="https://linkedin.com/in/vedaang-chopra" rel="me">LinkedIn</a></li>
+<li><a href="https://vedaangchopra.live/feeds/all.atom.xml">RSS</a></li>            </ul>
+            <p>Atlanta, GA &middot; &copy; 2026 Vedaang Chopra</p>
+        </div>
+    </footer>
+
+    <script src="https://vedaangchopra.live/theme/js/site.js" defer></script>
+</body>
+</html>

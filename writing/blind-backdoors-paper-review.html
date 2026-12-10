@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            d.classList.add('js');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        })();
+    </script>
+    <title>Blind Backdoors in Deep Learning Models (Paper Review) - Vedaang Chopra</title>
+    <meta name="description" content="Notes from my CS 8803 presentation on blind backdoors: attacks that poison the loss computation instead of the training data, and why they evade current defenses." />
+    <meta property="og:title" content="Blind Backdoors in Deep Learning Models (Paper Review)" />
+    <meta property="og:description" content="Notes from my CS 8803 presentation on blind backdoors: attacks that poison the loss computation instead of the training data, and why they evade current defenses." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://vedaangchopra.live/writing/blind-backdoors-paper-review.html" />
+    <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
+<link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
+<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/writing.css" />
+<script src="https://vedaangchopra.live/theme/js/writing.js" defer></script>
+</head>
+<body >
+    <a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>    <header class="site-header">
+        <div class="container">
+            <a href="https://vedaangchopra.live/" class="site-brand">
+                <img src="https://vedaangchopra.live/images/profile.png" alt="" width="28" height="28">
+                <span>Vedaang Chopra</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="https://vedaangchopra.live/projects.html">Work</a>
+                <a href="https://vedaangchopra.live/writing.html" aria-current="page">Writing</a>
+                <a href="https://vedaangchopra.live/resume.html">Resume</a>
+                <a href="https://vedaangchopra.live/#about">About</a>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: auto. Switch to light">
+                    <span class="sr-only">Theme</span>
+                    <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                    <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+<article class="a-layout" data-hue="rose">
+    <header class="article-header">
+        <svg class="wg" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M12 50V6h32v44M6 50h44"/><path class="on" d="M30 50V24l14-5v31z"/><path pathLength="1" d="M18 13h12M18 19h8"/>
+</svg>
+
+        <h1><span class="t-name">Blind Backdoors in Deep Learning Models (Paper Review)</span></h1>
+<p class="lede">Notes from my CS 8803 presentation on blind backdoors: attacks that poison the loss computation instead of the training data, and why they evade current defenses.</p>        <div class="article-meta">
+            <time datetime="2025-12-12T00:00:00-05:00">December 12, 2025</time>
+            <span>6 min read</span>
+        </div>
+    </header>
+
+    <aside class="a-toc" hidden>
+        <details>
+            <summary>On this page</summary>
+            <nav class="toc" aria-label="On this page"></nav>
+        </details>
+    </aside>
+
+    <div class="prose a-prose">
+        <h2>Blind Backdoors in Deep Learning Models</h2>
+<ul>
+<li>Muskan Goyal</li>
+<li>Nirjhar Deb</li>
+<li>Vedaang Chopra</li>
+</ul>
+<h2>Motivation &amp; Problem</h2>
+<ul>
+<li>Traditional backdoor vectors</li>
+<li>Prior attacks rely on data poisoning, trojaning, or model replacement → all require access to training data or the trained model</li>
+<li>Supply-chain exposure</li>
+<li>ML codebases integrate from repos via CI → entry point for malicious commits</li>
+<li>New blind attack</li>
+<li>Tamper with loss-computation code, without seeing training data, model, or execution</li>
+<li>Problem</li>
+<li>Enables powerful backdoors while evading defenses designed for data/model attacks</li>
+<li>Blind backdoors target loss computation in the CI pipeline.</li>
+</ul>
+<h2>Threat Model</h2>
+<p>In this attack, the adversary doesn’t have access to the training data, the weights of the model, or even the training logs. Their only leverage is the ability to tamper with the loss-computation code. The paper assumes that the attacker does know the task the model is meant to solve and enough about the training code structure to know where to place the malicious snippet. That gives them just enough of a window to hide the backdoor.  Their goals can be targeted. The attacker can teach the model to perform an entirely different task whenever a trigger appears. The paper demos how a model that normally counts people can be made to identify specific individuals instead.   Finally, the triggers themselves can be very flexible. They might be imperceptible, like a single pixel in an image. They might be perceptible, like a physical object. Or, in the case of text, they can even be completely natural phrases which may occur in the data as is, which makes them even harder to detect.</p>
+<ul>
+<li>Attacker’s capability</li>
+<li>Can tamper with loss computation code during training (supply-chain / code compromise). No direct access to training data, weights, or training logs.</li>
+<li>Attacker’s knowledge about the model</li>
+<li>Knows the problem the model solves and which parts of the training code to change but does not inspect dataset samples or final trained weights.</li>
+<li>Attacker’s goal</li>
+<li>Targetted : cause specific outputs/execute specific tasks</li>
+<li>Can implement multiple targeted behaviors or task-level switches.</li>
+<li>Perceptibility of trigger</li>
+<li>Imperceptible (single pixel, tiny patch) or perceptible (physical object, phrase).</li>
+<li>can use natural language as a trigger, so the model changes behavior when it sees certain words already in the data.</li>
+</ul>
+<h2>When the Loss is the Trigger</h2>
+<ul>
+<li>Wrap the loss</li>
+<li>Injects a loss wrapper into training code. When clean loss (𝓁m &lt; 𝑇) → route to backdoor objective</li>
+<li>Synthetic triggers</li>
+<li>Computes malicious loss 𝓁m* on attacker-fixed pseudo-inputs 𝜇,𝑣 through same model</li>
+<li>Balanced objective</li>
+<li>Uses MGDA to combine losses 𝓁blind = 𝛼0𝓁m + 𝛼1𝓁m* while keeping clean accuracy stable</li>
+<li>Stealthy training</li>
+<li>Backprop/optimizer stay unchanged → only the loss path is compromised, so attack remains blind to data and weights</li>
+<li>Injected loss wrapper mixes clean and backdoor losses (MGDA) in training code.</li>
+</ul>
+<h2>Main Contributions</h2>
+<ul>
+<li>Limitation of prior work</li>
+<li>Backdoors like BadNets (Gu et al., 2017) and model-replacement/trojaning assume access to training data or model weights → unrealistic in supply-chain settings</li>
+<li>New contribution</li>
+<li>Proposes the first blind, loss-computation backdoor attack, requiring only tampered training code</li>
+<li>Stronger attacks</li>
+<li>Demonstrates single-pixel, physical, semantic, and covert task-switching backdoors, even multiple triggers in one model, all while preserving main accuracy</li>
+<li>Defense gap</li>
+<li>Shows evasion of methods like Neural Cleanse (Wang et al., 2019), highlighting the need for new defenses (e.g., trusted computational graphs)</li>
+</ul>
+<h2>Weaknesses - Methodology &amp; Experiments</h2>
+<p>The core technique relies heavily on MGDA, which requires computing extra gradients every batch. That’s fine for smaller models, but it raises questions about whether it would scale to today’s massive training jobs, like large language models trained on hundreds of GPUs. The patched loss code runs the model on extra inputs and computes extra gradients for the backdoor loss. That’s an extra forward and backward pass per input which doubles the compute for those samples. In theory, this could be visible because training would slow down or GPUs would show higher utilization. But the paper doesn’t actually measure whether these overheads could be detected in practice. This also means that practically the attacker can only run it for some batches or samples which in turn raises questions about the effectiveness of the attack. Another limitation is the range of triggers they tested. They show the attack with a pixel, a patch, and one phrase, but they don’t test a wide variety of triggers or study how robust the attack would be under natural noise, transformations, or distribution shifts. Finally, while they do run ImageNet and RoBERTa experiments, the most interesting novelty — covert task-switching, like making the model do sums or multiplications — is only demonstrated on toy datasets like MultiMNIST. That leaves an open question of whether these complex backdoors would really scale up to large, real-world models. So, while the attack looks powerful in controlled settings, it’s not fully proven in terms of scalability or robustness.”</p>
+<ul>
+<li>Relies on MGDA balancing - costly at scale</li>
+<li>Extra forward/backward work - detectable in practice since training systems can flag persistent increases or spikes in runtime, GPU utilization etc</li>
+<li>Not tested with a wide variety of triggers - Paper only shows a few examples (single pixel, patch, a phrase). We don’t know how well the attack holds up across many possible triggers or under natural variation.</li>
+<li>Limited evaluation on large models</li>
+<li>Covert task-switching only shown on toy datasets - Novel backdoors like hidden extra tasks (sum/multiply) are proven on MultiMNIST, but not tested on large, real-world models</li>
+</ul>
+<h2>Weaknesses - Broader Issues</h2>
+<p>First, the attack still depends on being able to access and modify the loss-computation code. That’s realistic in open supply chains, but in tightly controlled training setups, it might not be feasible. Alongside that, the attacker also needs to know enough about the training API to insert their code in exactly the right place, which narrows who can actually carry out this attack. Ethics is another area that feels under addressed. Semantic backdoors that flip sentiment based on a person’s name are powerful, but also raise serious risks of bias or targeted misuse. The paper doesn’t really dig into those implications. Finally, the presentation itself could be clearer. The math behind MGDA and Frank-Wolfe is written in a dense, technical style, with very little intuitive explanation. I know I struggled to get through those</p>
+<ul>
+<li>Requires access to loss code - realistic but not universal</li>
+<li>Requires knowledge of training API - attacker must know where to insert code.</li>
+<li>Ethical discussion is shallow</li>
+<li>Dense explanations - MGDA + Frank-Wolfe math is hard to follow, little intuition</li>
+</ul>
+<h2>Practical Examples</h2>
+<h3>Does this have a Git Repo ?</h3>
+<ul>
+<li>Yes -&gt; https://github.com/ebagdasa/backdoors101</li>
+</ul>
+<h3>Current and Future Practical Work</h3>
+<ul>
+<li>Backdoors: - Pixel-pattern (incl. single-pixel) - traditional pixel modification attacks; Physical - attacks that are triggered by physical objects.; Semantic backdoors - attacks that don't modify the input (e.g. react on features already present in the scene).</li>
+<li>TODO clean-label (good place to contribute).</li>
+<li>Injection methods: -Data poisoning - adds backdoors into the dataset; Batch poisoning - injects backdoor samples directly into the batch during training; Loss poisoning - modifies the loss value during training (supports dynamic loss balancing, see Sec 3.4 )</li>
+<li>TODO: model poisoning (good place to contribute!).</li>
+<li>Datasets: -Image Classification - ImageNet, CIFAR-10, Pipa face identification, MultiMNIST, MNIST; Text - IMDB reviews datasets, Reddit (coming)</li>
+<li>TODO: Face recognition, eg Celeba or VGG. We already have some code, but need expertise on producing good models (good place to contribute!).</li>
+<li>Defenses:- Input perturbation - NeuralCleanse + added evasion; Model anomalies - SentiNet + added evasion; Spectral clustering / fine-pruning + added evasion.</li>
+<li>TODO: Port Jupyter notebooks demonstrating defenses and evasions. Add new defenses and evasions (good place to contribute!).</li>
+</ul>
+    </div>
+
+    <div class="a-foot">
+        <section class="a-related" aria-labelledby="related-h">
+            <h2 id="related-h">Read next</h2>
+            <ul class="w-list"><li class="w-entry" data-hue="rose">
+    <svg class="wg" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M6 8h44v10H6zM6 23h44v10H6zM6 38h44v10H6zM17 8v10M28 8v10M39 8v10M17 23v10M28 23v10M39 23v10M17 38v10M28 38v10M39 38v10"/><path class="on" d="M28 23h11v10H28z"/>
+</svg>
+
+    <div>
+        <h3><a href="https://vedaangchopra.live/writing/malware-analysis-dataset.html"><span class="t-name">Releasing a Memory Forensics Dataset for Ransomware Detection</span></a></h3>
+<p>I am releasing a public dataset of 18 Windows memory dumps with Volatility scans and YARA rules for ransomware research. The paper is accepted at IEEE ICAIA 2026.</p>        <p class="w-meta">3 min read, <time datetime="2026-08-20T00:00:00-04:00">August 2026</time></p>
+    </div>
+</li>
+<li class="w-entry" data-hue="rose">
+    <svg class="wg" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M5 49h46M10 49V9h14v40"/><path class="on" d="M32 49V27h14v22z"/><path class="hot" pathLength="1" d="M39 9v12M35 17.5l4 4 4-4"/>
+</svg>
+
+    <div>
+        <h3><a href="https://vedaangchopra.live/writing/jailbreak-tax-paper-walkthrough.html"><span class="t-name">The Jailbreak Tax</span><span class="sr-only">: </span><span class="t-rest">How Useful Are Jailbreak Outputs? (Paper Walkthrough)</span></a></h3>
+<p>Walkthrough of The Jailbreak Tax: jailbroken models answer, but the answers are worse. Covers prompt-, training- and agent-level defenses. Notes from my CS 8803 talk.</p>        <p class="w-meta">38 min read, <time datetime="2025-12-12T00:00:00-05:00">December 2025</time></p>
+    </div>
+</li>
+</ul>
+        </section>
+        <ul class="a-tags" aria-label="Tags">
+<li><a class="chip" href="https://vedaangchopra.live/tag/backdoors.html">backdoors</a></li><li><a class="chip" href="https://vedaangchopra.live/tag/ml-security.html">ml security</a></li><li><a class="chip" href="https://vedaangchopra.live/tag/paper-review.html">paper review</a></li>        </ul>
+    </div>
+</article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <ul>
+                <li><a href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a></li>
+                <li><a href="https://github.com/Vedaang-Chopra" rel="me">GitHub</a></li>
+                <li><a href="https://linkedin.com/in/vedaang-chopra" rel="me">LinkedIn</a></li>
+<li><a href="https://vedaangchopra.live/feeds/all.atom.xml">RSS</a></li>            </ul>
+            <p>Atlanta, GA &middot; &copy; 2026 Vedaang Chopra</p>
+        </div>
+    </footer>
+
+    <script src="https://vedaangchopra.live/theme/js/site.js" defer></script>
+<script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: false });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mermaid diagram keywords to detect
+            const mermaidKeywords = ['flowchart ', 'graph ', 'sequenceDiagram', 'classDiagram', 'stateDiagram', 'erDiagram', 'gantt', 'pie ', 'journey', 'gitGraph'];
+            
+            // Find all code blocks and check content for mermaid syntax
+            const codeBlocks = document.querySelectorAll('code');
+            const mermaidBlocks = Array.from(codeBlocks).filter(block => {
+                const text = block.textContent.trim();
+                return mermaidKeywords.some(keyword => text.startsWith(keyword));
+            });
+            
+            mermaidBlocks.forEach(block => {
+                const div = document.createElement('div');
+                div.className = 'mermaid';
+                div.textContent = block.textContent;
+                
+                // Handle different nesting: code > pre > .highlight
+                let target = block;
+                if (block.parentElement && block.parentElement.tagName === 'PRE') {
+                    target = block.parentElement;
+                    if (target.parentElement && (target.parentElement.classList.contains('highlight') || target.parentElement.classList.contains('codehilite'))) {
+                        target = target.parentElement;
+                    }
+                }
+                target.replaceWith(div);
+            });
+
+            if (mermaidBlocks.length > 0) {
+                mermaid.run({
+                    nodes: document.querySelectorAll('.mermaid')
+                });
+            }
+        });
+    </script></body>
+</html>

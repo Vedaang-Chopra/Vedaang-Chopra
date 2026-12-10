@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            d.classList.add('js');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        })();
+    </script>
+    <title>ATHENA, from idea to storyboard - Vedaang Chopra</title>
+    <meta name="description" content="From a rough idea to an editable storyboard." />
+    <meta property="og:title" content="Vedaang Chopra" />
+    <meta property="og:description" content="From a rough idea to an editable storyboard." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vedaangchopra.live/projects/athena.html" />
+    <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
+<link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
+<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/project.css" />
+<script src="https://vedaangchopra.live/theme/js/vis/card.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/mount.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/vis/athena.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/athena.js" defer></script></head>
+<body data-hue="rose" data-page="project">
+    <a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>    <header class="site-header">
+        <div class="container">
+            <a href="https://vedaangchopra.live/" class="site-brand">
+                <img src="https://vedaangchopra.live/images/profile.png" alt="" width="28" height="28">
+                <span>Vedaang Chopra</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="https://vedaangchopra.live/projects.html" aria-current="page">Work</a>
+                <a href="https://vedaangchopra.live/writing.html">Writing</a>
+                <a href="https://vedaangchopra.live/resume.html">Resume</a>
+                <a href="https://vedaangchopra.live/#about">About</a>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: auto. Switch to light">
+                    <span class="sr-only">Theme</span>
+                    <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                    <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+<article class="pj pj--diagram">
+    <header class="pj-head">
+        <p class="eyebrow"><a href="https://vedaangchopra.live/projects.html">Work</a> &middot; Project 5 of 10</p>
+        <h1>ATHENA, from idea to storyboard</h1>
+        <p class="lede">From a rough idea to an editable storyboard.</p>
+        <ul class="pj-meta">
+            <li><span class="status" data-status="running">Built, being hardened</span></li>
+            <li><span class="pj-k">Credit</span> Team project, Georgia Tech</li>
+            <li><span class="pj-k">Code</span> private repository, not linked</li>
+        </ul>
+    </header>
+
+    <aside class="tldr" aria-label="Summary">
+        <p><b>Problem.</b> Turning a rough idea into a storyboard takes many tools, and one change forces you to redo everything.</p>
+        <p><b>Idea.</b> One graph of eight steps that remembers what it already made, so a change redoes only what it affects.</p>
+        <p><b>Result, with its caveat.</b> I report no metrics. The eight steps, five research tools and resume are built. Image generation and the text-only scene evaluator are partial, and some runs end with placeholders for failed images.</p>
+    </aside>
+
+    <div class="pj-flow">
+<figure class="figure pj-fig pj-ath" data-hero="athena">
+    <svg viewBox="0 0 760 450" role="group" aria-labelledby="at-t at-d" class="pj-svg">
+        <title id="at-t">From an idea to a storyboard</title>
+        <desc id="at-d">An idea enters a graph of eight steps. The seventh step, work on each scene, runs an inner loop of research, script, look, shots and a check, once per scene. The last step assembles the storyboard.</desc>
+        <text x="24" y="20" font-family="var(--font-ui)" font-size="12" font-weight="600" fill="var(--p)">Rough idea</text>
+        <path class="draw" pathLength="1" d="M60 28 V70" stroke="var(--p)" stroke-width="1.5" fill="none"/>
+<path class="draw" pathLength="1" style="--i: 0" d="M184 96 H206" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/><path class="draw" pathLength="1" style="--i: 1" d="M366 96 H388" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/><path class="draw" pathLength="1" style="--i: 2" d="M548 96 H570" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/>        <path class="draw" pathLength="1" style="--i: 3" d="M650 122 V150 H104 V180" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/>
+<path class="draw" pathLength="1" style="--i: 4" d="M184 206 H206" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/><path class="draw" pathLength="1" style="--i: 5" d="M366 206 H388" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/><path class="draw" pathLength="1" style="--i: 6" d="M548 206 H570" stroke="var(--ink-3)" stroke-width="1.5" fill="none"/>        <g class="at-node on" tabindex="0" role="button" aria-pressed="false" data-i="0" data-info="Understand the idea (built). Reads your brief and writes the plan. Makes: The intent and the plan, or a question for you.">
+            <rect x="24" y="70" width="160" height="52" rx="6"/>
+            <text x="104" y="101" text-anchor="middle" font-family="var(--font-ui)" font-size="11.5" fill="currentColor">1 Understand the idea</text>
+        </g>
+        <g class="at-node on" tabindex="0" role="button" aria-pressed="false" data-i="1" data-info="Brainstorm (built). Comes up with ideas and picks one, keeping the others. Makes: One chosen concept with its reason.">
+            <rect x="206" y="70" width="160" height="52" rx="6"/>
+            <text x="286" y="101" text-anchor="middle" font-family="var(--font-ui)" font-size="11.5" fill="currentColor">2 Brainstorm</text>
+        </g>
+        <g class="at-node on" tabindex="0" role="button" aria-pressed="false" data-i="2" data-info="Design characters (built). Designs who is in the story, unless the plan says no characters are needed. Makes: A list of characters.">
+            <rect x="388" y="70" width="160" height="52" rx="6"/>
+            <text x="468" y="101" text-anchor="middle" font-family="var(--font-ui)" font-size="11.5" fill="currentColor">3 Design characters</text>
+        </g>
+        <g class="at-node on" tabindex="0" role="button" aria-pressed="false" data-i="3" data-info="Build the world (built). Sets the place, the time period and the mood, unless the plan says it is not needed. Makes: The world.">
+            <rect x="570" y="70" width="160" height="52" rx="6"/>
+            <text x="650" y="101" text-anchor="middle" font-family="var(--font-ui)" font-size="11.5" fill="currentColor">4 Build the world</text>
+        </g>
+        <g class="at-node on" tabindex="0" role="button" aria-pressed="false" data-i="4" data-info="Write the story (built). Combines the concept, characters and world into a story told in beats. Makes: The story.">
+            <rect x="24" y="180" width="160" height="52" rx="6"/>
+            <text x="104" y="211" text-anchor="middle" font-family="var(--font-ui)" font-size="11.5" fill="currentColor">5 Write the story</text>
+        </g>
+        <g class="at-node on" tabindex="0" role="button" aria-pressed="false" data-i="5" data-info="Split into scenes (built). Cuts the story into ordered scenes. Makes: Empty scene shells, ready to fill.">
+            <rect x="206" y="180" width="160" height="52" rx="6"/>
+            <text x="286" y="211" text-anchor="middle" font-family="var(--font-ui)" font-size="11.5" fill="currentColor">6 Split into scenes</text>
+        </g>
+        <g class="at-node on" tabindex="0" role="button" aria-pressed="false" data-i="6" data-info="Work on each scene (built). Runs the scene and shot steps in order, one scene at a time. Makes: Scripts, looks, shots and images for each scene.">
+            <rect x="388" y="180" width="160" height="52" rx="6"/>
+            <text x="468" y="211" text-anchor="middle" font-family="var(--font-ui)" font-size="11.5" fill="currentColor">7 Work on each scene</text>
+        </g>
+        <g class="at-node on" tabindex="0" role="button" aria-pressed="false" data-i="7" data-info="Assemble the storyboard (built). Collects everything into one project and writes the editable storyboard files. Makes: The storyboard as a data file and a web page.">
+            <rect x="570" y="180" width="160" height="52" rx="6"/>
+            <text x="650" y="211" text-anchor="middle" font-family="var(--font-ui)" font-size="11.5" fill="currentColor">8 Assemble the storyboard</text>
+        </g>
+        <path d="M650 232 V244" stroke="var(--p)" stroke-width="1.5" fill="none"/>
+        <text x="650" y="262" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600" fill="var(--p)">Editable storyboard</text>
+        <path class="draw" pathLength="1" d="M468 232 V280" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+        <circle class="draw" pathLength="1" cx="468" cy="350" r="70" fill="none" stroke="var(--p)" stroke-width="1.5"/>
+        <text x="468" y="346" text-anchor="middle" font-family="var(--font-ui)" font-size="11" fill="currentColor">scene loop</text>
+        <text x="468" y="361" text-anchor="middle" font-family="var(--font-ui)" font-size="10" fill="var(--ink-3)">once per scene</text>
+        <g class="at-stop on">
+            <circle cx="468" cy="280" r="6"/>
+            <text x="480" y="277" text-anchor="start" font-family="var(--font-ui)" font-size="11" fill="currentColor">Research</text>
+        </g>
+        <g class="at-stop on">
+            <circle cx="534.6" cy="328.4" r="6"/>
+            <text x="546" y="332" text-anchor="start" font-family="var(--font-ui)" font-size="11" fill="currentColor">Script</text>
+        </g>
+        <g class="at-stop on">
+            <circle cx="509.1" cy="406.6" r="6" stroke-dasharray="2 2"/>
+            <text x="519" y="421" text-anchor="start" font-family="var(--font-ui)" font-size="11" fill="currentColor">Look, shots, images</text>
+<text x="519" y="433" text-anchor="start" font-family="var(--font-ui)" font-size="9.5" fill="var(--ink-3)">images partial</text>        </g>
+        <g class="at-stop on">
+            <circle cx="426.9" cy="406.6" r="6"/>
+            <text x="417" y="421" text-anchor="end" font-family="var(--font-ui)" font-size="11" fill="currentColor">Image prompts</text>
+        </g>
+        <g class="at-stop on">
+            <circle cx="401.4" cy="328.4" r="6" stroke-dasharray="2 2"/>
+            <text x="390" y="332" text-anchor="end" font-family="var(--font-ui)" font-size="11" fill="currentColor">Check scene</text>
+<text x="390" y="344" text-anchor="end" font-family="var(--font-ui)" font-size="9.5" fill="var(--ink-3)">text only, partial</text>        </g>
+        <circle class="flow-dot" r="3.5" fill="var(--p)" style="--path: path('M468 280 A70 70 0 0 1 468 420 A70 70 0 0 1 468 280'); --i: 0"/>
+    </svg>
+    <p class="pj-read" aria-live="polite" data-default="Select a step to see what it does and makes."></p>
+    <p class="pj-ctl"><button type="button" class="btn-ghost at-replay">Replay</button></p>
+    <figcaption>One graph of eight steps turns an idea into a storyboard. The seventh step loops over scenes, and the dashed stops are partial. A change redoes only the steps it affects. No metrics are reported for this project.</figcaption>
+</figure>
+
+        <div class="pj-body">
+            <section class="pj-sec" aria-labelledby="h-problem">
+                <h2 id="h-problem">The problem</h2>
+                <p>Turning a rough idea into a storyboard takes many tools, and one change forces you to redo everything.</p>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-idea">
+                <h2 id="h-idea">The idea</h2>
+                <p>One graph of eight steps that remembers what it already made, so a change redoes only what it affects. One language model reads the brief once and writes a plan. Ordinary code then follows the plan, so no model steers the run. A failure in one scene does not stop the others.</p>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-mech">
+                <h2 id="h-mech">How it works</h2>
+                <ol class="pj-steps">
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Eight LangGraph nodes from intent to project assembly</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Per-scene research, script, visual direction and shots run in a loop with failure isolation</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Five research tools exposed as an MCP server: web, page, image, YouTube search and transcripts</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Resume and selective regeneration from the first invalid artifact</span></li>
+                    <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Image generation with a fallback model <small>A fix for silent empty images is not yet re-verified end to end.</small></span></li>
+                    <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Scene evaluator <small>Text only.</small></span></li>
+                    <li><span class="pj-chip" data-st="proposed"><span class="pj-glyph" aria-hidden="true"></span>Proposed</span> <span class="pj-step">Video generation from the storyboard</span></li>
+                </ol>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-walk">
+                <h2 id="h-walk">Walkthrough</h2>
+                <figure class="figure pj-walk">
+                    <div class="rs-vis" data-vis="athena" role="group" aria-label="Interactive walkthrough: ATHENA, from idea to storyboard">
+                        <script type="application/json" class="rs-vis-data">{"entries": [{"id": "full", "inner_skip": [], "label": "Full idea", "skip": []}, {"id": "script", "inner_skip": [], "label": "With a script", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}, {"id": "scenes", "inner_skip": [], "label": "With scenes", "note": "Routes the same way as a script in the code.", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}, {"id": "visual", "inner_skip": ["Research the scene", "Write the script"], "label": "Visuals only", "note": "Whether the look step runs well without a script was not checked.", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}], "inner": [{"label": "Research the scene", "per": "per scene", "status": "Built", "tools": [{"label": "Web search", "what": "Keyless web search with backup engines."}, {"label": "Page fetch", "what": "Reads a page as plain text. Offered by the MCP server only."}, {"label": "Image search", "what": "Finds reference images and their licence."}, {"label": "YouTube search", "what": "Finds videos. Needs an API key."}, {"label": "YouTube transcript", "what": "Gets the words spoken in one video. Needs an API key."}], "what": "Looks things up for the scene. Skipped if research is off or already done. A failed lookup does not stop the run."}, {"label": "Write the script", "per": "per scene", "status": "Built", "what": "Drafts narration, stage directions and dialogue."}, {"label": "Set the look", "per": "per scene", "status": "Built", "what": "Chooses lighting, colour, mood and style."}, {"label": "Plan the shots", "per": "per scene", "status": "Built", "what": "Splits the scene into ordered shots with camera angle and framing."}, {"label": "Write the image prompt", "per": "per shot", "status": "Built", "what": "Describes one shot to the image model, keeping characters consistent."}, {"label": "Generate the image", "note": "An image fix is not yet re-verified end to end.", "per": "per shot", "status": "Partial", "tools": [{"label": "Image model", "what": "A FLUX model through NVIDIA NIM."}, {"label": "Fallback model", "what": "A different FLUX model, tried if the first one errors."}], "what": "Checks the prompt, then asks the image model. If it errors, a backup model is tried. If all fail, a marked placeholder is kept."}, {"label": "Check the scene", "note": "The evaluator reads text only.", "per": "per scene", "status": "Partial", "what": "Reports what a viewer might understand or miss. It is a signal only, with no repair loop."}], "nodes": [{"id": "understand", "label": "Understand the idea", "makes": "The intent and the plan, or a question for you.", "status": "Built", "what": "Reads your brief and writes the plan."}, {"id": "brainstorm", "label": "Brainstorm", "makes": "One chosen concept with its reason.", "status": "Built", "what": "Comes up with ideas and picks one, keeping the others."}, {"id": "characters", "label": "Design characters", "makes": "A list of characters.", "status": "Built", "what": "Designs who is in the story, unless the plan says no characters are needed."}, {"id": "world", "label": "Build the world", "makes": "The world.", "status": "Built", "what": "Sets the place, the time period and the mood, unless the plan says it is not needed."}, {"id": "story", "label": "Write the story", "makes": "The story.", "status": "Built", "what": "Combines the concept, characters and world into a story told in beats."}, {"id": "scenes", "label": "Split into scenes", "makes": "Empty scene shells, ready to fill.", "status": "Built", "what": "Cuts the story into ordered scenes."}, {"id": "each", "label": "Work on each scene", "makes": "Scripts, looks, shots and images for each scene.", "status": "Built", "what": "Runs the scene and shot steps in order, one scene at a time."}, {"id": "assemble", "label": "Assemble the storyboard", "makes": "The storyboard as a data file and a web page.", "status": "Built", "what": "Collects everything into one project and writes the editable storyboard files."}], "source_note": "Drawn from the project code (the LangGraph wiring and node modules). Entry routing is from reading the code, not from a live run. Team project.", "steps": [{"body": "You write a short brief. One language model reads it once and decides the whole plan: which steps to run, which to skip, and whether to research. Plain code then follows that plan, so no model is steering the run.", "plan_label": "The plan (ExecutionPlan)", "plan_note": "Decided once, then followed by ordinary code. It can pause to ask you a clarifying question.", "title": "You give it a rough idea"}, {"body": "Each step reads what the earlier ones wrote and adds its own piece. Click a step to see what it does.", "hint": "Click a step.", "title": "A graph of eight steps does the work"}, {"body": "This one step loops over every scene. A failure in one scene does not stop the others.", "details_label": "Show the steps inside", "image_label": "Image models", "research_label": "Research tools (an MCP server, a standard way to offer tools to a model)", "title": "Inside \u0027work on each scene\u0027"}, {"caption": "Steps whose output already exists are skipped, which is how runs resume and how an edit redoes only what it affects.", "pick": "Where the run starts", "title": "Nothing is redone twice"}, {"body": "Some parts work, some are half done, and one is only an idea.", "title": "Where it is today"}], "title": "How ATHENA turns a rough idea into a storyboard", "today": [{"label": "Routing, resume and tools", "status": "Built", "what": "Skipping steps, resuming a run and the research tools work."}, {"label": "Image generation and scene evaluator", "status": "Partial", "what": "An image fix is not yet re-verified end to end. The evaluator reads text only."}, {"label": "Video generation from the storyboard", "status": "Proposed", "what": "A possible next step. It is not built and is not part of the graph."}]}</script>
+                    </div>
+                    <figcaption>Interactive walkthrough of ATHENA, from idea to storyboard. Each part is marked built, partial, proposed or tried and did not work.</figcaption>
+                </figure>
+            </section>
+
+
+
+
+            <section class="pj-sec" aria-labelledby="h-limits">
+                <h2 id="h-limits">Limits and confidence</h2>
+                <ul><li>The image step is not re-verified end to end.</li><li>The scene evaluator reads text only and has no repair loop.</li><li>Some runs finish with marked placeholders where an image call failed.</li><li>Video generation from the storyboard is only an idea.</li><li>A manuscript is in preparation.</li></ul>
+                <p class="pj-conf"><b>Confidence.</b> Medium. The graph, routing and resume are read from the code; routing has not been checked in a live run.</p>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-figs">
+                <h2 id="h-figs">Figures from my notebooks</h2>
+                <figure class="figure pj-nbfig">
+                    <div class="pj-pair">
+                        <img src="https://vedaangchopra.live/images/resume/athena_generated_shot.webp" alt="AI-generated storyboard frame of a woman sipping iced coffee in a cafe." loading="lazy" decoding="async">
+                    </div>
+                    <figcaption>One generated shot from a live ATHENA run of a coffee ad; some image calls in other runs fail and leave placeholders, and the evaluator is text-only. Illustration, not a measurement.</figcaption>
+                </figure>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-skills">
+                <h2 id="h-skills">Skills used</h2>
+                <ul class="pj-chips"><li class="chip">LangGraph</li><li class="chip">Pydantic structured generation</li><li class="chip">Multi-agent orchestration</li><li class="chip">Tool and function calling</li></ul>
+            </section>
+        </div>
+    </div>
+
+    <nav class="pj-nav" aria-label="Other projects">
+        <a href="https://vedaangchopra.live/projects/cerberus.html" rel="prev"><small>Previous</small>Teaching a vision model to look at less (CERBERUS)</a>
+        <a href="https://vedaangchopra.live/projects/cad.html" rel="next"><small>Next</small>Verifying an agent step by step (CAD)</a>
+    </nav>
+</article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <ul>
+                <li><a href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a></li>
+                <li><a href="https://github.com/Vedaang-Chopra" rel="me">GitHub</a></li>
+                <li><a href="https://linkedin.com/in/vedaang-chopra" rel="me">LinkedIn</a></li>
+<li><a href="https://vedaangchopra.live/feeds/all.atom.xml">RSS</a></li>            </ul>
+            <p>Atlanta, GA &middot; &copy; 2026 Vedaang Chopra</p>
+        </div>
+    </footer>
+
+    <script src="https://vedaangchopra.live/theme/js/site.js" defer></script>
+</body>
+</html>

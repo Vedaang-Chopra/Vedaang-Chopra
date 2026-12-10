@@ -3,1262 +3,315 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            d.classList.add('js');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        })();
+    </script>
     <title>Resume - Vedaang Chopra</title>
+    <meta name="description" content="5+ years shipping production ML, including at Fortinet. Georgia Tech M.S. in machine learning, finishing Dec 2026. Moving into evals, post-training and RL." />
+    <meta property="og:title" content="Vedaang Chopra" />
+    <meta property="og:description" content="5+ years shipping production ML, including at Fortinet. Georgia Tech M.S. in machine learning, finishing Dec 2026. Moving into evals, post-training and RL." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vedaangchopra.live/resume.html" />
+    <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
+<link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
 <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/resume.css" />
-<script>document.documentElement.className += ' js';</script>
 <script src="https://vedaangchopra.live/theme/js/resume.js" defer></script>
-<script src="https://vedaangchopra.live/theme/js/vis/card.js" defer></script>
-<script src="https://vedaangchopra.live/theme/js/vis/cad.js" defer></script>
-<script src="https://vedaangchopra.live/theme/js/vis/cerberus.js" defer></script>
-<script src="https://vedaangchopra.live/theme/js/vis/artemis.js" defer></script>
-<script src="https://vedaangchopra.live/theme/js/vis/athena.js" defer></script>
-<script src="https://vedaangchopra.live/theme/js/vis/shastra.js" defer></script>
-<script src="https://vedaangchopra.live/theme/js/vis/ar.js" defer></script>
-<script src="https://vedaangchopra.live/theme/js/vis/finance.js" defer></script>
-<script src="https://vedaangchopra.live/theme/js/vis/malware.js" defer></script>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <div class="container">
-        <header>
-            <nav>
-                <a href="https://vedaangchopra.live/" class="profile-brand">
-                    <img src="https://vedaangchopra.live/images/profile.png" alt="Profile" class="profile-circle">
-                </a>
-                <a href="https://vedaangchopra.live/" class="brand">Home</a>
-                <a href="https://vedaangchopra.live/projects.html">Projects</a>
-                <a href="/resume.html">Resume</a>
-                <a href="/writing.html">Writing</a>
-                <a href="/uses.html">Uses</a>
-                <button id="theme-toggle" aria-label="Toggle Theme">
-                    <span class="icon">☀</span>
+<body >
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container">
+            <a href="https://vedaangchopra.live/" class="site-brand">
+                <img src="https://vedaangchopra.live/images/profile.png" alt="" width="28" height="28">
+                <span>Vedaang Chopra</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="https://vedaangchopra.live/projects.html">Work</a>
+                <a href="https://vedaangchopra.live/writing.html">Writing</a>
+                <a href="https://vedaangchopra.live/resume.html" aria-current="page">Resume</a>
+                <a href="https://vedaangchopra.live/#about">About</a>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: auto. Switch to light">
+                    <span class="sr-only">Theme</span>
+                    <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                    <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                 </button>
             </nav>
-        </header>
-
-        <main>
-<div class="rs" id="rs-root">
-
-<section class="rs-hero" aria-labelledby="rs-name">
-    <h1 id="rs-name">Vedaang Chopra</h1>
-    <p class="rs-headline">Research engineer. I build ways to check whether AI systems are right, and train them to be better.</p>
-    <p class="rs-pos">5 years shipping production ML at Fortinet. Georgia Tech M.S. in machine learning, finishing Dec 2026. Moving into evals, post-training and RL.</p>
-    <p class="rs-status">Atlanta. F-1, OPT eligible Dec 2026. Open to full-time roles from January 2027.</p>
-    <div class="rs-actions">
-        <a class="rs-btn" id="rs-pdf" href="https://vedaangchopra.live/resume/Vedaang_Chopra_Resume.pdf" data-base="https://vedaangchopra.live/resume/">Download PDF <span id="rs-pdf-label">Resume, 1 page</span></a>
-        <a class="rs-btn alt" href="mailto:vedaangchopra@gatech.edu">Email me</a>
-    </div>
-    <h2 class="rs-h2s" id="h-threads">What I am working on now</h2>
-    <ul class="rs-threads" aria-labelledby="h-threads">
-        <li>
-<a href="#proj-cad" data-open="proj-cad">Verifying agents</a>            <span>CAD: check each step an agent takes, not only the final answer.</span>
-        </li>
-        <li>
-<a href="#proj-shastra" data-open="proj-shastra">Reusing agent work</a>            <span>SHASTRA: can traces from past agent runs become reusable workflows? A question under test.</span>
-        </li>
-        <li>
-<a href="#proj-artemis" data-open="proj-artemis">Routing vision-language models</a>            <span>ARTEMIS: send each request to the cheapest model that can answer it.</span>
-        </li>
-        <li>
-<a href="#proj-cerberus" data-open="proj-cerberus">Training vision-language models</a>            <span>CERBERUS: teach a vision model to read only the parts of an image it needs.</span>
-        </li>
-    </ul>
-</section>
-
-<section class="rs-sec" id="projects" aria-labelledby="h-proj">
-    <h2 id="h-proj">What I am building, and why</h2>
-    <p class="rs-sub">Open any project for a short walkthrough. Each one says what works and what does not yet.</p>
-    <div class="rs-projects">
-<details class="rs-proj" id="proj-cad" data-lenses="research agentic" data-skills="evaluation langgraph pydantic bootstrap"
-     style="--o-full:1;--o-research:1;--o-agentic:1">
-    <summary>
-        <span class="rs-sum">
-            <h3 class="rs-proj-name">Verifying an agent step by step (CAD)</h3>
-            <span class="rs-proj-line">A model that writes CAD code, and gets told exactly which step went wrong.</span>
-            <span class="rs-credit">Owner, CORE Robotics Lab</span>
-        </span>
-        <span class="rs-sum-side">
-            <span class="rs-state">Ongoing</span>
-        </span>
-        <span class="rs-chev" aria-hidden="true"></span>
-    </summary>
-
-    <div class="rs-proj-body">
-        <figure class="rs-visfig">
-            <div class="rs-vis" data-vis="cad" role="group" aria-label="Interactive walkthrough: Verifying an agent step by step (CAD)">
-                <script type="application/json" class="rs-vis-data">{"card": {"early": {"bars": [{"label": "Single-shot", "shown": "40 of 200", "value": 40}, {"label": "Self-debug", "shown": "14 of 200", "value": 14}, {"kind": "ours", "label": "Repair", "shown": "6 of 200", "value": 6}], "caveat": "In an earlier repair check, only 1 of 12 successful runs was earned by repair; 11 were already correct on the first try.", "max": 200, "notShown": "repair checked on real model errors.", "title": "Non-expert prompts where the system\u0027s part failed completely (overlap 0), out of the same 200 prompts. Fewer is better.", "unit": "Overlap is IoU: how much of the built part and the target share space, from 0 (none) to 1 (identical)."}, "flow": {"loop": "try again a few times, keep the best", "nodes": [{"label": "Generate code", "sub": "language model"}, {"label": "Run and score", "sub": "the only judge"}, {"isNew": true, "label": "Record shape after each step", "sub": "new"}, {"isNew": true, "label": "Find first bad step", "sub": "new"}, {"isNew": true, "label": "Repair note + skill card", "sub": "new"}], "note": "The model is never retrained; only the feedback it reads changes. Step check: Built, tested on hand-made faults only. Skill cards: Partial. Repair is scored against the true shape."}, "problem": {"line": "Model-written design code can run yet build the wrong 3D part. Scoring only the finished part says it is wrong, not which step.", "strip": [{"text": "A language model writes code for a 3D part"}, {"text": "The code runs", "tone": "ok"}, {"text": "The part has the wrong shape", "tone": "bad"}, {"text": "A final score says wrong, not which step", "tone": "bad"}]}}, "compare": {"groups": [{"label": "Expert prompts", "rows": [[0.8227, 142], [0.8633, 154], [0.9163, 163]]}, {"label": "Non-expert prompts", "rows": [[0.5688, 75], [0.6478, 83], [0.699, 94]]}], "n": 200, "systems": ["Single-shot", "Self-debug", "Repair"]}, "find": {"iou": 0.283, "sample": "00999374", "steps": [{"g": "workplane(\u0027XY\u0027)", "mg": null, "mt": null, "op": "Pick a drawing plane", "state": "none", "t": "workplane(\u0027XY\u0027)"}, {"g": "polyline(pts)", "mg": null, "mt": null, "op": "Draw the outline", "state": "none", "t": "polyline(pts)"}, {"g": "close()", "mg": null, "mt": null, "op": "Close the outline", "state": "none", "t": "close()"}, {"fg": 6, "ft": 6, "g": "extrude(0.493701)", "mg": 0, "mt": 0, "op": "Push it up into a block", "state": "same", "t": "extrude(extrude)"}, {"g": "workplane(\u0027XY\u0027)", "mg": 0, "mt": 0, "op": "Pick a new drawing plane", "state": "same", "t": "workplane(\u0027XY\u0027)"}, {"base": 0, "fg": 6, "ft": 6, "g": "box(0.1323, 0.78659, 0.203642)", "mg": 1, "mt": 1, "op": "Make the handle box", "state": "same", "t": "box(0.1323, 0.78659, 0.203642)"}, {"base": 0, "fg": 6, "ft": 6, "g": "rotate((0, 0, 0), (0, 0, 1), -41.7)", "mg": 3, "mt": 2, "op": "Turn the handle", "state": "first", "t": "rotate((0, 0, 1), (0, 0, 0), -41.7)"}, {"base": 0, "fg": 6, "ft": 6, "g": "translate((0.223543, -0.361526, 0.301748))", "mg": 5, "mt": 4, "op": "Move the handle into place", "state": "carried", "t": "translate((0.223543, -0.361526, 0.301748))"}, {"fg": 12, "ft": 11, "g": "union(prism)", "mg": 7, "mt": 6, "op": "Join the handle to the block", "state": "carried", "t": "union(handle)"}], "verdicts": {"rows": [{"g": "sketch plane XZ", "note": "plane differs", "t": "sketch plane XY", "v": "cause"}, {"g": "first plate", "note": "local IoU 0.15", "t": "first plate", "v": "replaced"}, {"g": "second plate", "note": "local IoU 0.00", "t": "second plate", "v": "inherited"}, {"g": "join", "note": "local IoU 0.07", "t": "join", "v": "inherited"}, {"g": "no match", "note": "", "t": "move the plate", "v": "missing"}, {"g": "no match", "note": "", "t": "move, then turn 90 degrees", "v": "missing"}], "sample": "00002221"}}, "meshes": [{"f": [4, 1, 0, 4, 5, 1, 6, 5, 4, 6, 7, 5, 2, 7, 6, 2, 3, 7, 0, 3, 2, 0, 1, 3, 2, 4, 0, 6, 4, 2, 3, 1, 5, 7, 3, 5], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, -0.216, -0.0717, 0.0, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.4937, -0.216, -0.0717, 0.4937, 0.0553, -0.1572, 0.4937, 0.0553, -0.1572, 0.0, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937, 0.0553, -0.1572, 0.4937, 0.2963, 0.1817, 0.4937, 0.0001, 0.1208, 0.0, 0.2963, 0.1817, 0.0, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.0001, 0.1208, 0.4937, 0.2963, 0.1817, 0.4937, -0.216, -0.0717, 0.0, 0.0001, 0.1208, 0.0, -0.216, -0.0717, 0.4937, 0.0001, 0.1208, 0.4937], "v": [-0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.4937, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937]}, {"f": [1, 2, 0, 1, 3, 2, 5, 4, 6, 5, 6, 7, 5, 0, 4, 5, 1, 0, 7, 6, 2, 7, 2, 3, 6, 0, 2, 6, 4, 0, 7, 3, 1, 7, 1, 5], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.0662, -0.3933, -0.1018, -0.0662, 0.3933, -0.1018, -0.0662, -0.3933, -0.1018, -0.0662, -0.3933, 0.1018, -0.0662, -0.3933, 0.1018, -0.0662, 0.3933, 0.1018, -0.0662, 0.3933, -0.1018, -0.0662, 0.3933, 0.1018, 0.0662, -0.3933, -0.1018, 0.0662, -0.3933, 0.1018, 0.0662, -0.3933, -0.1018, 0.0662, 0.3933, -0.1018, 0.0662, 0.3933, -0.1018, 0.0662, 0.3933, 0.1018, 0.0662, -0.3933, 0.1018, 0.0662, 0.3933, 0.1018, -0.0662, -0.3933, -0.1018, 0.0662, -0.3933, -0.1018, -0.0662, -0.3933, 0.1018, 0.0662, -0.3933, 0.1018, -0.0662, 0.3933, -0.1018, 0.0662, 0.3933, -0.1018, -0.0662, 0.3933, 0.1018, 0.0662, 0.3933, 0.1018], "v": [-0.0662, -0.3933, -0.1018, -0.0662, -0.3933, 0.1018, -0.0662, 0.3933, -0.1018, -0.0662, 0.3933, 0.1018, 0.0662, -0.3933, -0.1018, 0.0662, -0.3933, 0.1018, 0.0662, 0.3933, -0.1018, 0.0662, 0.3933, 0.1018]}, {"f": [5, 0, 4, 5, 1, 0, 7, 6, 2, 7, 2, 3, 7, 4, 6, 7, 5, 4, 3, 2, 0, 3, 0, 1, 2, 4, 0, 2, 6, 4, 3, 1, 5, 3, 5, 7], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.311, 0.2496, -0.1018, 0.2122, -0.3377, -0.1018, 0.2122, -0.3377, -0.1018, 0.2122, -0.3377, 0.1018, -0.311, 0.2496, 0.1018, 0.2122, -0.3377, 0.1018, -0.311, 0.2496, -0.1018, -0.311, 0.2496, 0.1018, 0.311, -0.2496, -0.1018, 0.311, -0.2496, 0.1018, -0.2122, 0.3377, -0.1018, 0.311, -0.2496, -0.1018, -0.2122, 0.3377, -0.1018, -0.2122, 0.3377, 0.1018, -0.2122, 0.3377, 0.1018, 0.311, -0.2496, 0.1018, 0.2122, -0.3377, -0.1018, 0.311, -0.2496, -0.1018, 0.2122, -0.3377, 0.1018, 0.311, -0.2496, 0.1018, -0.311, 0.2496, -0.1018, -0.2122, 0.3377, -0.1018, -0.311, 0.2496, 0.1018, -0.2122, 0.3377, 0.1018], "v": [-0.311, 0.2496, -0.1018, -0.311, 0.2496, 0.1018, -0.2122, 0.3377, -0.1018, -0.2122, 0.3377, 0.1018, 0.2122, -0.3377, -0.1018, 0.2122, -0.3377, 0.1018, 0.311, -0.2496, -0.1018, 0.311, -0.2496, 0.1018]}, {"f": [1, 4, 0, 1, 5, 4, 3, 2, 6, 3, 6, 7, 3, 0, 2, 3, 1, 0, 7, 6, 4, 7, 4, 5, 6, 0, 4, 6, 2, 0, 7, 5, 1, 7, 1, 3], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.311, -0.2496, -0.1018, 0.2122, 0.3377, -0.1018, -0.311, -0.2496, -0.1018, -0.311, -0.2496, 0.1018, -0.311, -0.2496, 0.1018, 0.2122, 0.3377, 0.1018, 0.2122, 0.3377, -0.1018, 0.2122, 0.3377, 0.1018, -0.2122, -0.3377, -0.1018, -0.2122, -0.3377, 0.1018, -0.2122, -0.3377, -0.1018, 0.311, 0.2496, -0.1018, 0.311, 0.2496, -0.1018, 0.311, 0.2496, 0.1018, -0.2122, -0.3377, 0.1018, 0.311, 0.2496, 0.1018, -0.311, -0.2496, -0.1018, -0.2122, -0.3377, -0.1018, -0.311, -0.2496, 0.1018, -0.2122, -0.3377, 0.1018, 0.2122, 0.3377, -0.1018, 0.311, 0.2496, -0.1018, 0.2122, 0.3377, 0.1018, 0.311, 0.2496, 0.1018], "v": [-0.311, -0.2496, -0.1018, -0.311, -0.2496, 0.1018, -0.2122, -0.3377, -0.1018, -0.2122, -0.3377, 0.1018, 0.2122, 0.3377, -0.1018, 0.2122, 0.3377, 0.1018, 0.311, 0.2496, -0.1018, 0.311, 0.2496, 0.1018]}, {"f": [5, 0, 4, 5, 1, 0, 7, 6, 2, 7, 2, 3, 7, 4, 6, 7, 5, 4, 3, 2, 0, 3, 0, 1, 2, 4, 0, 2, 6, 4, 3, 1, 5, 3, 5, 7], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.0875, -0.1119, 0.1999, 0.4358, -0.6992, 0.1999, 0.4358, -0.6992, 0.1999, 0.4358, -0.6992, 0.4036, -0.0875, -0.1119, 0.4036, 0.4358, -0.6992, 0.4036, -0.0875, -0.1119, 0.1999, -0.0875, -0.1119, 0.4036, 0.5346, -0.6112, 0.1999, 0.5346, -0.6112, 0.4036, 0.0113, -0.0239, 0.1999, 0.5346, -0.6112, 0.1999, 0.0113, -0.0239, 0.1999, 0.0113, -0.0239, 0.4036, 0.0113, -0.0239, 0.4036, 0.5346, -0.6112, 0.4036, 0.4358, -0.6992, 0.1999, 0.5346, -0.6112, 0.1999, 0.4358, -0.6992, 0.4036, 0.5346, -0.6112, 0.4036, -0.0875, -0.1119, 0.1999, 0.0113, -0.0239, 0.1999, -0.0875, -0.1119, 0.4036, 0.0113, -0.0239, 0.4036], "v": [-0.0875, -0.1119, 0.1999, -0.0875, -0.1119, 0.4036, 0.0113, -0.0239, 0.1999, 0.0113, -0.0239, 0.4036, 0.4358, -0.6992, 0.1999, 0.4358, -0.6992, 0.4036, 0.5346, -0.6112, 0.1999, 0.5346, -0.6112, 0.4036]}, {"f": [1, 4, 0, 1, 5, 4, 3, 2, 6, 3, 6, 7, 3, 0, 2, 3, 1, 0, 7, 6, 4, 7, 4, 5, 6, 0, 4, 6, 2, 0, 7, 5, 1, 7, 1, 3], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.0875, -0.6112, 0.1999, 0.4358, -0.0239, 0.1999, -0.0875, -0.6112, 0.1999, -0.0875, -0.6112, 0.4036, -0.0875, -0.6112, 0.4036, 0.4358, -0.0239, 0.4036, 0.4358, -0.0239, 0.1999, 0.4358, -0.0239, 0.4036, 0.0113, -0.6992, 0.1999, 0.0113, -0.6992, 0.4036, 0.0113, -0.6992, 0.1999, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.4036, 0.0113, -0.6992, 0.4036, 0.5346, -0.1119, 0.4036, -0.0875, -0.6112, 0.1999, 0.0113, -0.6992, 0.1999, -0.0875, -0.6112, 0.4036, 0.0113, -0.6992, 0.4036, 0.4358, -0.0239, 0.1999, 0.5346, -0.1119, 0.1999, 0.4358, -0.0239, 0.4036, 0.5346, -0.1119, 0.4036], "v": [-0.0875, -0.6112, 0.1999, -0.0875, -0.6112, 0.4036, 0.0113, -0.6992, 0.1999, 0.0113, -0.6992, 0.4036, 0.4358, -0.0239, 0.1999, 0.4358, -0.0239, 0.4036, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.4036]}, {"f": [9, 1, 3, 8, 9, 3, 2, 3, 1, 0, 2, 1, 6, 7, 2, 6, 2, 0, 4, 6, 0, 12, 6, 4, 11, 9, 8, 13, 11, 10, 13, 9, 11, 6, 10, 7, 12, 13, 10, 12, 10, 6, 7, 16, 14, 2, 7, 14, 10, 16, 7, 15, 2, 14, 15, 3, 2, 8, 15, 17, 3, 15, 8, 11, 8, 17, 5, 1, 9, 13, 5, 9, 0, 5, 4, 0, 1, 5, 4, 13, 12, 4, 5, 13, 17, 16, 10, 17, 10, 11, 17, 14, 16, 17, 15, 14], "g": [0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10], "seg": [-0.216, -0.0717, 0.4937, 0.0553, -0.1572, 0.4937, 0.0553, -0.1572, 0.4036, 0.0553, -0.1572, 0.4937, -0.0871, -0.1123, 0.4036, 0.0553, -0.1572, 0.4036, -0.0871, -0.1123, 0.1999, -0.0871, -0.1123, 0.4036, -0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.1999, -0.0871, -0.1123, 0.1999, 0.0553, -0.1572, 0.1999, -0.216, -0.0717, 0.0, 0.0553, -0.1572, 0.0, -0.216, -0.0717, 0.0, 0.0001, 0.1208, 0.0, 0.0553, -0.1572, 0.0, 0.2963, 0.1817, 0.0, 0.0001, 0.1208, 0.0, 0.2963, 0.1817, 0.0, 0.0553, -0.1572, 0.4036, 0.0885, -0.1105, 0.4036, 0.0885, -0.1105, 0.1999, 0.0885, -0.1105, 0.4036, 0.0553, -0.1572, 0.4937, 0.2963, 0.1817, 0.4937, 0.0553, -0.1572, 0.1999, 0.0885, -0.1105, 0.1999, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937, 0.4358, -0.6992, 0.1999, 0.5346, -0.6112, 0.1999, -0.0871, -0.1123, 0.1999, 0.4358, -0.6992, 0.1999, 0.0885, -0.1105, 0.1999, 0.5346, -0.6112, 0.1999, 0.4358, -0.6992, 0.1999, 0.4358, -0.6992, 0.4036, -0.0871, -0.1123, 0.4036, 0.4358, -0.6992, 0.4036, 0.4358, -0.6992, 0.4036, 0.5346, -0.6112, 0.4036, 0.0885, -0.1105, 0.4036, 0.5346, -0.6112, 0.4036, -0.216, -0.0717, 0.4937, 0.0001, 0.1208, 0.4937, 0.0001, 0.1208, 0.4937, 0.2963, 0.1817, 0.4937, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.5346, -0.6112, 0.1999, 0.5346, -0.6112, 0.4036], "v": [-0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, -0.0871, -0.1123, 0.1999, -0.0871, -0.1123, 0.4036, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.1999, 0.0553, -0.1572, 0.4036, 0.0553, -0.1572, 0.4937, 0.0885, -0.1105, 0.1999, 0.0885, -0.1105, 0.4036, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937, 0.4358, -0.6992, 0.1999, 0.4358, -0.6992, 0.4036, 0.5346, -0.6112, 0.1999, 0.5346, -0.6112, 0.4036]}, {"f": [8, 1, 0, 8, 9, 1, 10, 9, 8, 10, 11, 9, 4, 11, 10, 4, 5, 11, 0, 5, 4, 0, 1, 5, 4, 8, 0, 10, 8, 4, 5, 1, 9, 11, 5, 9, 3, 12, 2, 3, 13, 12, 7, 6, 14, 7, 14, 15, 7, 2, 6, 7, 3, 2, 15, 14, 12, 15, 12, 13, 14, 2, 12, 14, 6, 2, 15, 13, 3, 15, 3, 7], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11], "seg": [-0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, -0.216, -0.0717, 0.0, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.4937, -0.216, -0.0717, 0.4937, 0.0553, -0.1572, 0.4937, 0.0553, -0.1572, 0.0, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937, 0.0553, -0.1572, 0.4937, 0.2963, 0.1817, 0.4937, 0.0001, 0.1208, 0.0, 0.2963, 0.1817, 0.0, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.0001, 0.1208, 0.4937, 0.2963, 0.1817, 0.4937, -0.216, -0.0717, 0.0, 0.0001, 0.1208, 0.0, -0.216, -0.0717, 0.4937, 0.0001, 0.1208, 0.4937, -0.0875, -0.6112, 0.1999, 0.4358, -0.0239, 0.1999, -0.0875, -0.6112, 0.1999, -0.0875, -0.6112, 0.4036, -0.0875, -0.6112, 0.4036, 0.4358, -0.0239, 0.4036, 0.4358, -0.0239, 0.1999, 0.4358, -0.0239, 0.4036, 0.0113, -0.6992, 0.1999, 0.0113, -0.6992, 0.4036, 0.0113, -0.6992, 0.1999, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.4036, 0.0113, -0.6992, 0.4036, 0.5346, -0.1119, 0.4036, -0.0875, -0.6112, 0.1999, 0.0113, -0.6992, 0.1999, -0.0875, -0.6112, 0.4036, 0.0113, -0.6992, 0.4036, 0.4358, -0.0239, 0.1999, 0.5346, -0.1119, 0.1999, 0.4358, -0.0239, 0.4036, 0.5346, -0.1119, 0.4036], "v": [-0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, -0.0875, -0.6112, 0.1999, -0.0875, -0.6112, 0.4036, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.0113, -0.6992, 0.1999, 0.0113, -0.6992, 0.4036, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.4937, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937, 0.4358, -0.0239, 0.1999, 0.4358, -0.0239, 0.4036, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.4036]}], "reuse": {"card": ["When the prompt asks for a rotation about a named axis,", "flip the rotation sense (negate the angle or swap the two axis points);", "do not change sizes, centering or the base outline when the extents already match."], "code": [["Target", "triangle.rotate((0,1,0),(0,0,0), 90)"], ["Without card", "triangle.rotate((0,0,0),(0,1,0), 90)"], ["With card", "triangle.rotate((0,0,0),(0,1,0), -90)"]], "from": "00999374", "sample": "00017291", "shapes": [{"alt": "Target: a triangular prism sitting flush with two edges of a cube.", "label": "Target", "m": {"f": [6, 0, 2, 6, 2, 7, 4, 0, 6, 0, 1, 3, 0, 3, 2, 5, 4, 6, 5, 6, 8, 5, 8, 9, 7, 12, 6, 7, 13, 12, 10, 13, 7, 5, 0, 4, 5, 1, 0, 8, 7, 2, 8, 2, 3, 9, 8, 3, 1, 5, 9, 1, 9, 3, 8, 14, 11, 8, 12, 14, 6, 12, 8, 11, 13, 10, 11, 14, 13, 8, 10, 7, 11, 10, 8, 14, 12, 13], "g": [0, 0, 0, 1, 1, 2, 2, 2, 0, 0, 0, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 8, 8, 9], "seg": [-0.7479, -0.0, 0.0, -0.7479, 0.7479, 0.0, -0.7479, 0.7479, 0.0, -0.0, 0.7479, -0.0, -0.7479, -0.0, 0.0, 0.0, -0.0, 0.0, 0.0, -0.0, 0.0, 0.0, 0.2514, -0.0, -0.7479, -0.0, 0.0, -0.7479, -0.0, 0.7479, -0.7479, -0.0, 0.7479, -0.7479, 0.7479, 0.7479, -0.7479, 0.7479, 0.0, -0.7479, 0.7479, 0.7479, 0.0, -0.0, 0.0, 0.0, -0.0, 0.7479, 0.0, 0.2514, -0.0, -0.0, 0.7479, 0.4964, -0.0, 0.7479, 0.4964, -0.0, 0.7479, 0.7479, 0.0, -0.0, 0.7479, -0.0, 0.7479, 0.7479, 0.0, 0.2514, -0.0, 0.7479, 0.2514, 0.0, 0.7479, 0.2514, 0.0, 0.7479, 0.75, -0.0, 0.0, 0.75, -0.0, 0.7479, 0.75, -0.0, -0.0, 0.7479, -0.0, 0.0, 0.75, -0.0, -0.7479, -0.0, 0.7479, 0.0, -0.0, 0.7479, -0.0, 0.7479, -0.0, -0.0, 0.7479, 0.4964, -0.7479, 0.7479, 0.7479, -0.0, 0.7479, 0.7479, 0.0, 0.75, 0.4986, 0.7479, 0.75, 0.4986, -0.0, 0.7479, 0.4964, 0.0, 0.75, 0.4986, 0.7479, 0.2514, 0.0, 0.7479, 0.75, 0.4986, 0.0, 0.75, -0.0, 0.0, 0.75, 0.4986, 0.7479, 0.75, -0.0, 0.7479, 0.75, 0.4986], "v": [-0.7479, -0.0, 0.0, -0.7479, -0.0, 0.7479, -0.7479, 0.7479, 0.0, -0.7479, 0.7479, 0.7479, 0.0, -0.0, 0.0, 0.0, -0.0, 0.7479, 0.0, 0.2514, -0.0, -0.0, 0.7479, -0.0, -0.0, 0.7479, 0.4964, -0.0, 0.7479, 0.7479, 0.0, 0.75, -0.0, 0.0, 0.75, 0.4986, 0.7479, 0.2514, 0.0, 0.7479, 0.75, -0.0, 0.7479, 0.75, 0.4986]}}, {"alt": "Without the card: the prism sticks out of the cube. IoU 0.617.", "iou": 0.617, "label": "Without card", "m": {"f": [6, 5, 7, 9, 7, 8, 9, 6, 7, 4, 8, 3, 4, 9, 8, 1, 6, 9, 1, 9, 4, 1, 0, 5, 1, 5, 6, 0, 7, 5, 0, 2, 7, 1, 2, 0, 4, 3, 2, 4, 2, 1, 8, 7, 2, 8, 2, 3], "g": [0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6], "seg": [0.0, 0.0, 0.0, 0.0, 0.0, 0.7477, 0.0, 0.0, 0.0, 0.0, 0.2493, 0.0, 0.0, 0.2493, 0.0, 0.0, 0.7477, -0.4984, 0.0, 0.7477, -0.4984, 0.0, 0.7477, 0.7477, 0.0, 0.0, 0.7477, 0.0, 0.7477, 0.7477, -0.7477, 0.7477, -0.4984, 0.0, 0.7477, -0.4984, -0.7477, 0.7477, -0.4984, -0.7477, 0.7477, 0.7477, -0.7477, 0.7477, 0.7477, 0.0, 0.7477, 0.7477, -0.7477, 0.0, 0.7477, 0.0, 0.0, 0.7477, -0.7477, 0.0, 0.7477, -0.7477, 0.7477, 0.7477, -0.7477, 0.0, 0.0, -0.7477, 0.0, 0.7477, -0.7477, 0.0, 0.0, 0.0, 0.0, 0.0, -0.7477, 0.0, 0.0, -0.7477, 0.2493, 0.0, -0.7477, 0.2493, 0.0, 0.0, 0.2493, 0.0, -0.7477, 0.2493, 0.0, -0.7477, 0.7477, -0.4984], "v": [-0.7477, 0.0, 0.0, -0.7477, 0.0, 0.7477, -0.7477, 0.2493, 0.0, -0.7477, 0.7477, -0.4984, -0.7477, 0.7477, 0.7477, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7477, 0.0, 0.2493, 0.0, 0.0, 0.7477, -0.4984, 0.0, 0.7477, 0.7477]}}, {"alt": "With the card: the prism matches the target. IoU 0.999.", "iou": 0.999, "label": "With card", "m": {"f": [5, 4, 6, 7, 5, 6, 8, 5, 7, 7, 11, 10, 2, 7, 10, 3, 8, 7, 3, 7, 2, 1, 5, 8, 1, 8, 3, 1, 0, 4, 1, 4, 5, 6, 10, 9, 2, 10, 6, 0, 6, 4, 0, 2, 6, 7, 6, 9, 7, 9, 11, 3, 2, 0, 3, 0, 1, 9, 10, 11], "g": [0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7], "seg": [0.0, 0.0, 0.0, 0.0, 0.0, 0.7477, 0.0, 0.0, 0.0, -0.0, 0.2493, 0.0, -0.0, 0.2493, 0.0, -0.0, 0.7477, 0.4984, 0.0, 0.0, 0.7477, -0.0, 0.7477, 0.7477, -0.0, 0.7477, 0.4984, -0.0, 0.7477, 0.7477, -0.0, 0.7477, 0.4984, 0.7477, 0.7477, 0.4984, 0.7477, 0.7477, 0.0, 0.7477, 0.7477, 0.4984, -0.7477, 0.7477, 0.0, 0.7477, 0.7477, 0.0, -0.7477, 0.7477, 0.7477, -0.0, 0.7477, 0.7477, -0.7477, 0.7477, 0.0, -0.7477, 0.7477, 0.7477, -0.7477, -0.0, 0.7477, 0.0, 0.0, 0.7477, -0.7477, -0.0, 0.7477, -0.7477, 0.7477, 0.7477, -0.7477, -0.0, 0.0, -0.7477, -0.0, 0.7477, -0.7477, -0.0, 0.0, 0.0, 0.0, 0.0, 0.7477, 0.2493, 0.0, 0.7477, 0.7477, 0.0, -0.0, 0.2493, 0.0, 0.7477, 0.2493, 0.0, -0.7477, -0.0, 0.0, -0.7477, 0.7477, 0.0, 0.7477, 0.2493, 0.0, 0.7477, 0.7477, 0.4984], "v": [-0.7477, -0.0, 0.0, -0.7477, -0.0, 0.7477, -0.7477, 0.7477, 0.0, -0.7477, 0.7477, 0.7477, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7477, -0.0, 0.2493, 0.0, -0.0, 0.7477, 0.4984, -0.0, 0.7477, 0.7477, 0.7477, 0.2493, 0.0, 0.7477, 0.7477, 0.0, 0.7477, 0.7477, 0.4984]}}]}}</script>
-            </div>
-            <figcaption class="sr">Interactive walkthrough of Verifying an agent step by step (CAD). Parts are marked built, partial, proposed or tried and did not work.</figcaption>
-        </figure>
-
-        <details class="rs-sub rs-details">
-        <summary>Details: what did not work, figures, how far along, evidence</summary>
-        <p class="rs-negline"><span class="neg-label">Did not work:</span> How often repair gets the shape right; Richer feedback did not help; A pre-registered gate that failed.</p>
-
-        <details class="rs-sub">
-            <summary>Figures from my notebooks</summary>
-            <div class="rs-figs">
-                <figure class="rs-fig">
-                    <div class="cmp" data-cmp>
-                        <img src="https://vedaangchopra.live/images/resume/cad_repair_turn4.webp" alt="Three 3D views for CAD sample 00857821 at repair turn 4: ground truth, generated shape (a plain cylinder), and an overlay showing the mismatch." loading="lazy" decoding="async">
-                        <img class="over" src="https://vedaangchopra.live/images/resume/cad_repair_turn5.webp" alt="Same sample at repair turn 5: the generated shape now has a cylinder plus a wedge and overlaps the ground truth more closely." loading="lazy" decoding="async">
-                        <label class="cmp-ctl">Slide between the two turns <input type="range" min="0" max="100" value="50"></label>
-                    </div>
-                    <figcaption><span class="tier tier-illustrative">Illustrative</span> Sample 00857821 from an earlier run with up to 6 turns (the current loop uses at most 3), shown at turn 4; repair is guided by the ground-truth shape.</figcaption>
-                </figure>
-            </div>
-        </details>
-
-        <details class="rs-sub">
-            <summary>How far along is it?</summary>
-            <ol class="rs-mech">
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">The model writes CadQuery and the code runs in a sandbox</span></li>
-                <li><span class="chip-st st-partial"><span class="glyph" aria-hidden="true"></span>Partial</span><span class="mech-label">Intermediate representation: a feature tree plus the solid after each operation <small>Fixes are done, the experiment is pending.</small></span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Outcome check of the final part against the target</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Process verifier: a verdict for every operation, correct, first error or inherited <small>Tested on hand-made faults, not yet on real model errors.</small></span></li>
-                <li><span class="chip-st st-partial"><span class="glyph" aria-hidden="true"></span>Partial</span><span class="mech-label">Repair packet: what is wrong, where, how to fix it, what to keep</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Bounded repair loop, up to 3 turns, keeping the best result <small>Currently guided by the ground-truth shape.</small></span></li>
-                <li><span class="chip-st st-partial"><span class="glyph" aria-hidden="true"></span>Partial</span><span class="mech-label">Learn repair cards from labelled training samples <small>Works offline and in tests.</small></span></li>
-                <li><span class="chip-st st-partial"><span class="glyph" aria-hidden="true"></span>Partial</span><span class="mech-label">Reuse cards in later runs <small>Not wired into the live loop yet.</small></span></li>
-                <li><span class="chip-st st-proposed"><span class="glyph" aria-hidden="true"></span>Proposed</span><span class="mech-label">Repair without the ground-truth shape <small>One small pilot only.</small></span></li>
-            </ol>
-        </details>
-
-        <details class="rs-sub rs-early">
-            <summary>Early numbers, work in progress</summary>
-            <article class="rs-card " id="card-cad-iou" data-card="cad-iou" data-kind="result"
-                 data-skills="evaluation langgraph pydantic bootstrap" data-baseline="One-shot generation, same model (gpt-5.4-mini)" data-n="200 per group" data-unit="voxel IoU">
-                <h4>CAD repair on a frozen LLM, shape overlap <span class="tier tier-verified">Verified</span></h4>
-                <p class="rs-head"><b>0.82 → 0.92</b> voxel IoU, expert prompts</p>
-                <div class="rs-chart">
-                    <p class="rs-group">Expert prompts</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-base" data-label="One-shot" data-value="0.8227" data-group="Expert prompts">
-                            <span class="bl">One-shot<span class="sr">, baseline</span></span>
-                            <span class="track"><span class="fill" style="width:82.3%"></span></span>
-                            <span class="bv">0.82</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-plain" data-label="Self-debug" data-value="0.8633" data-group="Expert prompts">
-                            <span class="bl">Self-debug<span class="sr">, comparison</span></span>
-                            <span class="track"><span class="fill" style="width:86.3%"></span></span>
-                            <span class="bv">0.86</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-win" data-label="Agentic repair" data-value="0.9163" data-group="Expert prompts">
-                            <span class="bl">Agentic repair<span class="sr">, beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:91.6%"></span></span>
-                            <span class="bv">0.92</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-group">Beginner prompts</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-base" data-label="One-shot" data-value="0.5688" data-group="Beginner prompts">
-                            <span class="bl">One-shot<span class="sr">, baseline</span></span>
-                            <span class="track"><span class="fill" style="width:56.9%"></span></span>
-                            <span class="bv">0.57</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-plain" data-label="Self-debug" data-value="0.6478" data-group="Beginner prompts">
-                            <span class="bl">Self-debug<span class="sr">, comparison</span></span>
-                            <span class="track"><span class="fill" style="width:64.8%"></span></span>
-                            <span class="bv">0.65</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-win" data-label="Agentic repair" data-value="0.699" data-group="Beginner prompts">
-                            <span class="bl">Agentic repair<span class="sr">, beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:69.9%"></span></span>
-                            <span class="bv">0.70</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-readout" aria-live="polite" data-default="Hover, focus or tap a bar for its exact value and baseline."></p>
-                </div>
-                <p class="rs-caveat"><b>Caveat.</b> Repair is ground-truth-assisted. The target shape scores each attempt. No result without the target exists.</p>
-                <details class="rs-drawer" id="drawer-cad-iou">
-                    <summary>Evidence and numbers</summary>
-                    <div class="rs-drawer-body">
-                        <dl class="rs-facts">
-                            <div><dt>Baseline</dt><dd>One-shot generation, same model (gpt-5.4-mini)</dd></div>
-                            <div><dt>Sample size</dt><dd>200 per group</dd></div>
-                            <div><dt>Setting</dt><dd>LLM writes CadQuery, runs it, compares to the target part, repairs in at most 3 turns. Model is frozen.</dd></div>
-                            <div><dt>Evidence tier</dt><dd>Verified.
-Re-read from a saved artifact (summary.csv).</dd></div>
-                        </dl>
-<ul><li>Agentic minus self-debug, paired bootstrap: +0.053 [0.019, 0.092] expert, +0.051 [0.023, 0.082] beginner (notebook output only).</li><li>The three arms use different prompts.</li></ul><p><b>Must-keep caveats</b></p><ul><li>Repair runs in repair_evidence_mode=gt_assisted: the ground-truth STL scores attempts. No GT-free result exists (gt_free is code/spec only; one small component pilot, spec 033 step2, 11 samples).</li><li>Arms use different prompts (same LLM gpt-5.4-mini). Failed runs score IoU 0 and Hausdorff/Chamfer 2.0 (spec 024 sentinels).</li><li>IoU is voxel IoU (pitch 0.05, ICP-aligned) per deep dive; CAD session did not independently verify voxel-based.</li><li>Of 400 agentic runs: 393 evaluated, 7 runtime failures; geometry_correct 147/393; 83 of 230 loop 'successes' are geometry-wrong; turn 1 carries most of the gain.</li></ul>                        <table>
-                            <caption>CAD repair on a frozen LLM, shape overlap, voxel IoU</caption>
-                            <thead><tr><th scope="col">Group</th><th scope="col">Bar</th><th scope="col">Role</th><th scope="col">Value</th></tr></thead>
-                            <tbody>
-                                <tr><td>Expert prompts</td><td>One-shot</td><td>baseline</td><td>0.8227</td></tr>
-                                <tr><td>Expert prompts</td><td>Self-debug</td><td>comparison</td><td>0.8633</td></tr>
-                                <tr><td>Expert prompts</td><td>Agentic repair</td><td>beat the baseline</td><td>0.9163</td></tr>
-                                <tr><td>Beginner prompts</td><td>One-shot</td><td>baseline</td><td>0.5688</td></tr>
-                                <tr><td>Beginner prompts</td><td>Self-debug</td><td>comparison</td><td>0.6478</td></tr>
-                                <tr><td>Beginner prompts</td><td>Agentic repair</td><td>beat the baseline</td><td>0.699</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </details>
-            </article>
-            <article class="rs-card is-neg" id="card-cad-scope" data-card="cad-scope" data-kind="negative"
-                 data-skills="evaluation langgraph" data-baseline="400 agentic runs, 393 evaluated, 7 runtime failures" data-n="393" data-unit="runs">
-                <h4>How often repair gets the shape right <span class="tier tier-verified">Verified</span> <span class="chip-st st-negative"><span class="glyph" aria-hidden="true"></span>Did not work</span></h4>
-                <p class="rs-head"><b>147 of 393</b> evaluated agentic runs came out geometry-correct</p>
-                <div class="rs-chart">
-                    <p class="rs-group">Evaluated agentic runs</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-win" data-label="Geometry-correct" data-value="147" data-group="Evaluated agentic runs">
-                            <span class="bl">Geometry-correct<span class="sr">, beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:37.4%"></span></span>
-                            <span class="bv">147</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-base" data-label="Evaluated" data-value="393" data-group="Evaluated agentic runs">
-                            <span class="bl">Evaluated<span class="sr">, baseline</span></span>
-                            <span class="track"><span class="fill" style="width:100.0%"></span></span>
-                            <span class="bv">393</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-readout" aria-live="polite" data-default="Hover, focus or tap a bar for its exact value and baseline."></p>
-                </div>
-                <p class="rs-caveat"><b>Caveat.</b> 83 of 230 loop "successes" are geometry-wrong. Turn 1 carries most of the gain.</p>
-                <details class="rs-drawer" id="drawer-cad-scope">
-                    <summary>Evidence and numbers</summary>
-                    <div class="rs-drawer-body">
-                        <dl class="rs-facts">
-                            <div><dt>Baseline</dt><dd>400 agentic runs, 393 evaluated, 7 runtime failures</dd></div>
-                            <div><dt>Sample size</dt><dd>393</dd></div>
-                            <div><dt>Setting</dt><dd>Same agentic repair runs as the IoU card.</dd></div>
-                            <div><dt>Evidence tier</dt><dd>Verified.
-Re-read from a saved artifact (summary.csv).</dd></div>
-                        </dl>
-<p><b>Must-keep caveats</b></p><ul><li>Repair runs in repair_evidence_mode=gt_assisted: the ground-truth STL scores attempts. No GT-free result exists (gt_free is code/spec only; one small component pilot, spec 033 step2, 11 samples).</li><li>Arms use different prompts (same LLM gpt-5.4-mini). Failed runs score IoU 0 and Hausdorff/Chamfer 2.0 (spec 024 sentinels).</li><li>IoU is voxel IoU (pitch 0.05, ICP-aligned) per deep dive; CAD session did not independently verify voxel-based.</li><li>Of 400 agentic runs: 393 evaluated, 7 runtime failures; geometry_correct 147/393; 83 of 230 loop 'successes' are geometry-wrong; turn 1 carries most of the gain.</li></ul>                        <table>
-                            <caption>How often repair gets the shape right, runs</caption>
-                            <thead><tr><th scope="col">Group</th><th scope="col">Bar</th><th scope="col">Role</th><th scope="col">Value</th></tr></thead>
-                            <tbody>
-                                <tr><td>Evaluated agentic runs</td><td>Geometry-correct</td><td>beat the baseline</td><td>147</td></tr>
-                                <tr><td>Evaluated agentic runs</td><td>Evaluated</td><td>baseline</td><td>393</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </details>
-            </article>
-            <article class="rs-card is-neg" id="card-cad-abc" data-card="cad-abc" data-kind="negative"
-                 data-skills="evaluation langgraph" data-baseline="Arm A, the plainest feedback" data-n="12 samples x 3 arms" data-unit="samples succeeded">
-                <h4>Richer feedback did not help <span class="tier tier-verified">Verified</span> <span class="chip-st st-negative"><span class="glyph" aria-hidden="true"></span>Did not work</span></h4>
-                <p class="rs-head"><b>4/12 in every arm</b> A/B/C feedback ablation, a three-way tie</p>
-                <div class="rs-chart">
-                    <p class="rs-group">Successes out of 12</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-base" data-label="Arm A" data-value="4" data-group="Successes out of 12">
-                            <span class="bl">Arm A<span class="sr">, baseline</span></span>
-                            <span class="track"><span class="fill" style="width:33.3%"></span></span>
-                            <span class="bv">4</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-loss" data-label="Arm B" data-value="4" data-group="Successes out of 12">
-                            <span class="bl">Arm B<span class="sr">, did not beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:33.3%"></span></span>
-                            <span class="bv">4</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-loss" data-label="Arm C" data-value="4" data-group="Successes out of 12">
-                            <span class="bl">Arm C<span class="sr">, did not beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:33.3%"></span></span>
-                            <span class="bv">4</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-readout" aria-live="polite" data-default="Hover, focus or tap a bar for its exact value and baseline."></p>
-                </div>
-                <p class="rs-caveat"><b>Caveat.</b> Tiny sample. Reads as no measurable gain from operation-level tracing, nothing more.</p>
-                <details class="rs-drawer" id="drawer-cad-abc">
-                    <summary>Evidence and numbers</summary>
-                    <div class="rs-drawer-body">
-                        <dl class="rs-facts">
-                            <div><dt>Baseline</dt><dd>Arm A, the plainest feedback</dd></div>
-                            <div><dt>Sample size</dt><dd>12 samples x 3 arms</dd></div>
-                            <div><dt>Setting</dt><dd>Operation-level tracing against two simpler feedback arms.</dd></div>
-                            <div><dt>Evidence tier</dt><dd>Verified.
-Re-read from a saved artifact (phase4_abc_summary.csv).</dd></div>
-                        </dl>
-                        <table>
-                            <caption>Richer feedback did not help, samples succeeded</caption>
-                            <thead><tr><th scope="col">Group</th><th scope="col">Bar</th><th scope="col">Role</th><th scope="col">Value</th></tr></thead>
-                            <tbody>
-                                <tr><td>Successes out of 12</td><td>Arm A</td><td>baseline</td><td>4</td></tr>
-                                <tr><td>Successes out of 12</td><td>Arm B</td><td>did not beat the baseline</td><td>4</td></tr>
-                                <tr><td>Successes out of 12</td><td>Arm C</td><td>did not beat the baseline</td><td>4</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </details>
-            </article>
-            <article class="rs-card is-neg" id="card-cad-gate" data-card="cad-gate" data-kind="negative"
-                 data-skills="evaluation bootstrap" data-baseline="Majority-class guess, 27.01%" data-n="411 pairs" data-unit="percent">
-                <h4>A pre-registered gate that failed <span class="tier tier-verified">Verified</span> <span class="chip-st st-negative"><span class="glyph" aria-hidden="true"></span>Did not work</span></h4>
-                <p class="rs-head"><b>14.84% vs 27.01%</b> structural distance vs majority baseline</p>
-                <div class="rs-chart">
-                    <p class="rs-group">Gate A</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-base" data-label="Majority baseline" data-value="27.01" data-group="Gate A">
-                            <span class="bl">Majority baseline<span class="sr">, baseline</span></span>
-                            <span class="track"><span class="fill" style="width:90.0%"></span></span>
-                            <span class="bv">27.01%</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-loss" data-label="Structural distance" data-value="14.84" data-group="Gate A">
-                            <span class="bl">Structural distance<span class="sr">, did not beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:49.5%"></span></span>
-                            <span class="bv">14.84%</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-readout" aria-live="polite" data-default="Hover, focus or tap a bar for its exact value and baseline."></p>
-                </div>
-                <p class="rs-caveat"><b>Caveat.</b> Gate failed (passed=False). Reported as failed. Result comes from notebook output.</p>
-                <details class="rs-drawer" id="drawer-cad-gate">
-                    <summary>Evidence and numbers</summary>
-                    <div class="rs-drawer-body">
-                        <dl class="rs-facts">
-                            <div><dt>Baseline</dt><dd>Majority-class guess, 27.01%</dd></div>
-                            <div><dt>Sample size</dt><dd>411 pairs</dd></div>
-                            <div><dt>Setting</dt><dd>Gate A asked whether structural distance predicts the error class. It needed a 10 point margin.</dd></div>
-                            <div><dt>Evidence tier</dt><dd>Verified.
-Re-read from a saved artifact (gate_a_structural_vs_error_class.ipynb).</dd></div>
-                        </dl>
-                        <table>
-                            <caption>A pre-registered gate that failed, percent</caption>
-                            <thead><tr><th scope="col">Group</th><th scope="col">Bar</th><th scope="col">Role</th><th scope="col">Value</th></tr></thead>
-                            <tbody>
-                                <tr><td>Gate A</td><td>Majority baseline</td><td>baseline</td><td>27.01</td></tr>
-                                <tr><td>Gate A</td><td>Structural distance</td><td>did not beat the baseline</td><td>14.84</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </details>
-            </article>
-        </details>
-
-        </details>
-
-<p class="rs-links"><a href="https://github.com/Vedaang-Chopra/CAD-Physics">Code</a></p>    </div>
-</details>
-<details class="rs-proj" id="proj-shastra" data-lenses="agentic" data-skills="multi-agent pydantic"
-     style="--o-full:2;--o-research:9;--o-agentic:4">
-    <summary>
-        <span class="rs-sum">
-            <h3 class="rs-proj-name">Reusing agent work (SHASTRA)</h3>
-            <span class="rs-proj-line">Turning what AI agents did into maps of their steps.</span>
-            <span class="rs-credit">Team project, CS 8903, advisor Dr. Alexey Tumanov</span>
-        </span>
-        <span class="rs-sum-side">
-            <span class="rs-state">Research prototype</span>
-        </span>
-        <span class="rs-chev" aria-hidden="true"></span>
-    </summary>
-
-    <div class="rs-proj-body">
-        <figure class="rs-visfig">
-            <div class="rs-vis" data-vis="shastra" role="group" aria-label="Interactive walkthrough: Reusing agent work (SHASTRA)">
-                <script type="application/json" class="rs-vis-data">{"card": {"badge": "Question under test", "early": {"bars": [], "caveat": "Did not work so far: the planner\u0027s live evaluation matched 0 of 34 rows, and all 11 attempts to split a solution back into subtasks failed (11 of 11).", "notShown": "whether reusing a workflow saves model calls or keeps answers correct.", "title": "No reuse result yet. What exists: 94 observed workflow graphs (2,754 blocks) from GAIA benchmark traces. What does not exist: any measure of reuse."}, "flow": {"nodes": [{"label": "Raw events", "sub": "Built"}, {"label": "Blocks", "sub": "Built"}, {"label": "Workflow graph", "sub": "Built, not validated"}, {"label": "Code via LangGraph", "sub": "Partial"}, {"isNew": true, "label": "Retrieve and reuse", "sub": "Proposed, not built"}], "note": "A trace is the step-by-step record of an agent run. Blocks are neighbouring events grouped together. Reusing a stored workflow on a new task is not built."}, "problem": {"line": "Question under test: can traces from past agent runs become deterministic workflows that run again without the model re-planning? Team project, ongoing.", "strip": [{"text": "An agent solves a task"}, {"text": "The trace is thrown away", "tone": "bad"}, {"text": "Next similar task: the model plans again from scratch", "tone": "bad"}, {"text": "Could the trace become a workflow to reuse?"}]}}, "example": {"blocks": [{"caps": ["task_understanding", "context_loading"], "name": "Block one", "text": "Only the system prompt and the user task. No assistant message or tool call."}, {"caps": ["text_reversal", "instruction_interpretation", "answer_formulation"], "name": "Block two", "text": "The assistant writes a facts survey and plan: reverse the text, interpret it, return \"right\". No tool calls."}, {"caps": ["text_reversal", "instruction_interpretation", "answer_formulation"], "name": "Block three", "text": "The assistant reverses the string, reads the instruction, concludes the opposite is \"right\" and emits final_answer(\"right\") in a code block."}], "edge": {"kind": "order", "trust": "observed"}, "events": ["System prompt loaded (code-blob agent instructions).", "User task received.", "Assistant wrote a facts survey and plan, and decoded the reversed text as an instruction to write the opposite of \"left\".", "User message: \"Now go on and execute this plan.\"", "Assistant reversed the text and gave the final answer \"right\"."], "nodes": [{"id": "Step one", "op": "llm", "reads": [], "writes": []}, {"id": "Step two", "op": "llm", "reads": [], "writes": []}], "plain": "If you understand this sentence, write the opposite of the word \"left\" as the answer.", "replay": {"answer": "right", "match": true, "status": "done"}, "task": ".rewsna eht sa \"tfel\" drow eht fo etisoppo eht etirw ,ecnetnes siht dnatsrednu uoy fI"}, "stages": [{"count": "", "mean": "Agent traces are read in as ordered events: prompts, messages, tool calls.", "name": "Raw events", "status": "Built"}, {"count": "36 blocks", "mean": "Neighbouring events are grouped into blocks, each a coherent piece of work.", "name": "Blocks", "status": "Built"}, {"count": "8 trajectories, 36 blocks, 17 labels", "mean": "An LLM labels each block with capabilities, checked by code and kept in an append-only registry. Label quality is not validated.", "name": "Labelled blocks", "note": "Label quality not validated", "status": "Built"}, {"count": "", "mean": "Blocks become steps with what each reads and writes, joined by dependency edges.", "name": "Task graph", "status": "Built"}, {"count": "0 of 11 passed", "mean": "Splitting a solution back into subtasks was tried and did not work: none of the 11 passed.", "name": "Reverse decomposition into subtasks", "status": "Tried"}, {"count": "3 of 8 replays done, 2 answers matched", "mean": "The graph is compiled to LangGraph code and run again. Only some replays finished.", "name": "Replay", "status": "Partial"}, {"count": "", "mean": "Measure whether solution steps recur across tasks. Code exists, no results yet.", "name": "Reuse analysis", "note": "Code exists, no results", "status": "Proposed"}, {"count": "", "mean": "Retrieve a stored workflow and adapt its parameters for a new task. This is the longer-term goal and is not built.", "name": "Workflow retrieval and adaptation", "status": "Proposed"}]}</script>
-            </div>
-            <figcaption class="sr">Interactive walkthrough of Reusing agent work (SHASTRA). Parts are marked built, partial, proposed or tried and did not work.</figcaption>
-        </figure>
-
-        <details class="rs-sub rs-details">
-        <summary>Details: what did not work, figures, how far along, evidence</summary>
-
-        <details class="rs-sub">
-            <summary>Figures from my notebooks</summary>
-            <div class="rs-figs">
-                <figure class="rs-fig">
-                    <img src="https://vedaangchopra.live/images/resume/shastra_workflow_dag.webp" alt="Workflow graph extracted from a GAIA question: identify game, find Wikipedia page, extract release date, fetch revision history, count revisions." loading="lazy" decoding="async">
-                    <figcaption><span class="tier tier-illustrative">Illustrative</span> One workflow dependency graph built from a single GAIA task trace; it shows the structure only and implies no accuracy or reuse result.</figcaption>
-                </figure>
-            </div>
-        </details>
-
-        <details class="rs-sub">
-            <summary>How far along is it?</summary>
-            <ol class="rs-mech">
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Ingest traces from several agent benchmarks</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Group events into blocks</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">An LLM labels each block with capabilities, checked by code, in an append-only label registry <small>Label quality is not validated.</small></span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Build a task-dependency graph from the trace</span></li>
-                <li><span class="chip-st st-negative"><span class="glyph" aria-hidden="true"></span>Tried, did not work</span><span class="mech-label">Reverse decomposition into subtasks <small>0 of 11 passed validation.</small></span></li>
-                <li><span class="chip-st st-partial"><span class="glyph" aria-hidden="true"></span>Partial</span><span class="mech-label">Replay a graph as compiled LangGraph code <small>A few records done, two answers match.</small></span></li>
-                <li><span class="chip-st st-proposed"><span class="glyph" aria-hidden="true"></span>Proposed</span><span class="mech-label">Pairwise reuse across tasks <small>Code exists, no results yet.</small></span></li>
-                <li><span class="chip-st st-proposed"><span class="glyph" aria-hidden="true"></span>Proposed</span><span class="mech-label">Workflow retrieval and adaptation</span></li>
-            </ol>
-        </details>
-
-
-        </details>
-
-    </div>
-</details>
-<details class="rs-proj" id="proj-artemis" data-lenses="research agentic" data-skills="evaluation routing bootstrap"
-     style="--o-full:3;--o-research:3;--o-agentic:3">
-    <summary>
-        <span class="rs-sum">
-            <h3 class="rs-proj-name">Routing each request to the right model (ARTEMIS)</h3>
-            <span class="rs-proj-line">Sending each request to the cheapest AI model that can answer it.</span>
-            <span class="rs-credit">Owner, research project</span>
-        </span>
-        <span class="rs-sum-side">
-            <span class="rs-state">Ongoing</span>
-        </span>
-        <span class="rs-chev" aria-hidden="true"></span>
-    </summary>
-
-    <div class="rs-proj-body">
-        <figure class="rs-visfig">
-            <div class="rs-vis" data-vis="artemis" role="group" aria-label="Interactive walkthrough: Routing each request to the right model (ARTEMIS)">
-                <script type="application/json" class="rs-vis-data">{"card": {"early": {"bars": [], "caveat": "Oracle is a ceiling that uses the answers, not a system.", "notShown": "serving on live backends (code only, never validated) and a router that beats the lookup on the test split.", "title": "Ladder on the next tab, test split of 10,198 questions: always-strongest 0.491, per-task lookup 0.5637, learned router 0.5090, oracle 0.6543. The learned router did not beat the lookup yet; work continues.", "unit": "Accuracy (share answered correctly), offline, five-model pool."}, "flow": {"nodes": [{"label": "Request", "sub": "image + question"}, {"isNew": true, "label": "Router", "sub": "picks a model"}, {"label": "Answer", "sub": "from the chosen model"}, {"label": "Check", "sub": "against ground truth"}], "note": "Ongoing project. The learned router runs offline only; it is not deployed."}, "problem": {"line": "A router decides which of five image-and-text models should answer each request, so easy ones need not use the biggest.", "strip": [{"text": "Strong models are expensive", "tone": "bad"}, {"text": "Cheap models fail hard requests", "tone": "bad"}, {"text": "Sending everything to the biggest wastes money", "tone": "bad"}, {"text": "Pick a model per request", "tone": "ok"}]}, "requests": [{"id": "easy", "label": "Easy", "text": "Read the word printed on a sign in a photo.", "tier": 0, "why": "A plain reading task; the cheap, fast model is usually enough."}, {"id": "medium", "label": "Medium", "text": "Count the objects of one kind in a busy picture.", "tier": 1, "why": "Needs some care but not long reasoning; a mid-size model balances cost and quality."}, {"id": "hard", "label": "Hard", "text": "Solve a geometry problem drawn in a diagram.", "tier": 2, "why": "Needs step-by-step reasoning; cheap models tend to fail, so the strongest model is worth its cost."}], "tierNames": ["Cheap, fast model", "Mid-size model", "Strongest model"]}, "counts": {"families": 30, "models": 5, "questions": "67,711", "shared_images": "3,909", "test_questions": "10,198"}, "featured": ["counting", "science_reasoning", "table_math", "chart_reasoning", "geometry_reasoning", "chart_captioning"], "ladder": [{"gloss": "always call the strongest model", "id": "best", "kind": "base", "label": "Best single model", "v": 0.491, "value": "0.491"}, {"gloss": "a table of the best model for each kind of task", "id": "lookup", "kind": "ok", "label": "Per-task lookup", "v": 0.5637, "value": "0.5637"}, {"gloss": "did not beat the lookup", "id": "router", "kind": "tried", "label": "Learned router", "v": 0.509, "value": "0.5090"}, {"gloss": "perfect routing, an upper bound that uses the answers", "id": "oracle", "kind": "bound", "label": "Oracle", "v": 0.6543, "value": "0.6543"}], "models": [{"id": "deepseek_ocr", "name": "DeepSeek-OCR", "price_rank": 1, "speed_rank": 1, "strongest": false}, {"id": "gemma_3_27b", "name": "Gemma 3 27B", "price_rank": 2, "speed_rank": 4, "strongest": false}, {"id": "qwen2_5_vl_3b", "name": "Qwen2.5-VL 3B", "price_rank": 3, "speed_rank": 2, "strongest": false}, {"id": "qwen2_5_vl_7b", "name": "Qwen2.5-VL 7B", "price_rank": 4, "speed_rank": 3, "strongest": false}, {"id": "qwen3_vl_8b_thinking", "name": "Qwen3-VL 8B Thinking", "price_rank": 5, "speed_rank": 5, "strongest": true}], "status": [["Benchmark", "Built"], ["Image-grouped splits", "Built"], ["Cost and latency model", "Built"], ["Baselines", "Built"], ["Learned router", "Built", "offline only; did not beat the per-task lookup on the test split"], ["Serving and cascade", "Partial", "code only, never validated on live backends"]], "tasks": [{"id": "abstract_reasoning", "label": "Abstract reasoning", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "chart_captioning", "label": "Chart captioning", "pick": "qwen2_5_vl_3b", "tier": "dead"}, {"id": "chart_reasoning", "label": "Chart reasoning", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "code_generation", "label": "Code generation", "pick": "gemma_3_27b", "tier": "dead"}, {"id": "counting", "label": "Counting", "pick": "qwen2_5_vl_7b", "tier": "fine"}, {"id": "dense_captioning", "label": "Dense captioning", "pick": "qwen2_5_vl_3b", "tier": "dead"}, {"id": "diagram_captioning", "label": "Diagram captioning", "pick": "qwen2_5_vl_3b", "tier": "dead"}, {"id": "diagram_reasoning", "label": "Diagram reasoning", "pick": "qwen2_5_vl_7b", "tier": "fine"}, {"id": "difference_detection", "label": "Difference detection", "pick": "qwen2_5_vl_3b", "tier": "dead"}, {"id": "document_ocr", "label": "Document OCR", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "general_vqa", "label": "General VQA", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "geometry_reasoning", "label": "Geometry reasoning", "pick": "qwen2_5_vl_7b", "tier": "weak"}, {"id": "handwriting_ocr", "label": "Handwriting OCR", "pick": "qwen2_5_vl_7b", "tier": "fine"}, {"id": "icon_reasoning", "label": "Icon reasoning", "pick": "qwen2_5_vl_7b", "tier": "fine"}, {"id": "image_captioning", "label": "Image captioning", "pick": "qwen2_5_vl_3b", "tier": "dead"}, {"id": "knowledge_vqa", "label": "Knowledge VQA", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "map_reasoning", "label": "Map reasoning", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "medical_report", "label": "Medical report", "pick": "qwen2_5_vl_3b", "tier": "dead"}, {"id": "medical_vqa", "label": "Medical VQA", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "meme_classification", "label": "Meme classification", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "rendered_text_ocr", "label": "Rendered text OCR", "pick": "qwen2_5_vl_7b", "tier": "fine"}, {"id": "scene_text_ocr", "label": "Scene text OCR", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "science_reasoning", "label": "Science reasoning", "pick": "gemma_3_27b", "tier": "fine"}, {"id": "spatial_reasoning", "label": "Spatial reasoning", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "table_math", "label": "Table math", "pick": "qwen2_5_vl_7b", "tier": "fine"}, {"id": "table_reasoning", "label": "Table reasoning", "pick": "qwen3_vl_8b_thinking", "tier": "fine"}, {"id": "textbook_qa", "label": "Textbook QA", "pick": "qwen3_vl_8b_thinking", "tier": "weak"}, {"id": "ui_captioning", "label": "UI captioning", "pick": "deepseek_ocr", "tier": "dead"}, {"id": "visual_mrc", "label": "Visual MRC", "pick": "qwen3_vl_8b_thinking", "tier": "weak"}, {"id": "web_understanding", "label": "Web understanding", "pick": "qwen2_5_vl_7b", "tier": "weak"}], "tiers": [{"desc": "no model does well", "id": "dead", "name": "Dead"}, {"desc": "even the best model is only middling", "id": "weak", "name": "Weak"}, {"desc": "at least one model does well", "id": "fine", "name": "Fine"}]}</script>
-            </div>
-            <figcaption class="sr">Interactive walkthrough of Routing each request to the right model (ARTEMIS). Parts are marked built, partial, proposed or tried and did not work.</figcaption>
-        </figure>
-
-        <details class="rs-sub rs-details">
-        <summary>Details: what did not work, figures, how far along, evidence</summary>
-        <p class="rs-negline"><span class="neg-label">Did not work:</span> ARTEMIS, a learned router that lost.</p>
-
-
-        <details class="rs-sub">
-            <summary>How far along is it?</summary>
-            <ol class="rs-mech">
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Collect answers from five models on 67,711 questions</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Split by image so no picture appears in both train and test <small>Found and removed 3,909 shared images that had inflated earlier numbers.</small></span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Cost and latency model per call</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Baselines: best single model, per-task lookup, oracle</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Learned router with cost and latency penalties set at decision time <small>Did not beat the per-task lookup on the test split.</small></span></li>
-                <li><span class="chip-st st-partial"><span class="glyph" aria-hidden="true"></span>Partial</span><span class="mech-label">Serving layer and verifier cascade <small>Code only, never validated on live backends.</small></span></li>
-            </ol>
-        </details>
-
-        <details class="rs-sub rs-early">
-            <summary>Early numbers, work in progress</summary>
-            <article class="rs-card is-neg" id="card-artemis-router" data-card="artemis-router" data-kind="negative"
-                 data-skills="evaluation routing bootstrap" data-baseline="Per-task lookup, 0.5637. Best single model, 0.491." data-n="10,198 test questions" data-unit="accuracy">
-                <h4>ARTEMIS, a learned router that lost <span class="tier tier-verified">Verified</span> <span class="chip-st st-negative"><span class="glyph" aria-hidden="true"></span>Did not work</span></h4>
-                <p class="rs-head"><b>0.509 < 0.564</b> learned router vs per-task lookup table</p>
-                <div class="rs-chart">
-                    <p class="rs-group">Test accuracy</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-base" data-label="Best single model" data-value="0.491" data-group="Test accuracy">
-                            <span class="bl">Best single model<span class="sr">, baseline</span></span>
-                            <span class="track"><span class="fill" style="width:70.1%"></span></span>
-                            <span class="bv">0.491</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-ref" data-label="Per-task lookup" data-value="0.5637" data-group="Test accuracy">
-                            <span class="bl">Per-task lookup<span class="sr">, reference</span></span>
-                            <span class="track"><span class="fill" style="width:80.5%"></span></span>
-                            <span class="bv">0.564</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-loss" data-label="Learned router" data-value="0.509" data-group="Test accuracy">
-                            <span class="bl">Learned router<span class="sr">, did not beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:72.7%"></span></span>
-                            <span class="bv">0.509</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-ref" data-label="Oracle" data-value="0.6543" data-group="Test accuracy">
-                            <span class="bl">Oracle<span class="sr">, reference</span></span>
-                            <span class="track"><span class="fill" style="width:93.5%"></span></span>
-                            <span class="bv">0.654</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-readout" aria-live="polite" data-default="Hover, focus or tap a bar for its exact value and baseline."></p>
-                </div>
-                <p class="rs-caveat"><b>Caveat.</b> Gate G3 failed. The learned router did not beat a lookup table. Offline research only.</p>
-                <details class="rs-drawer" id="drawer-artemis-router">
-                    <summary>Evidence and numbers</summary>
-                    <div class="rs-drawer-body">
-                        <dl class="rs-facts">
-                            <div><dt>Baseline</dt><dd>Per-task lookup, 0.5637. Best single model, 0.491.</dd></div>
-                            <div><dt>Sample size</dt><dd>10,198 test questions</dd></div>
-                            <div><dt>Setting</dt><dd>Leakage-corrected VLM routing benchmark, five-model pool. Oracle shows the headroom.</dd></div>
-                            <div><dt>Evidence tier</dt><dd>Verified.
-Re-read from a saved artifact (E6_learned_vs_baselines_v2_dbase.json).</dd></div>
-                        </dl>
-                        <table>
-                            <caption>ARTEMIS, a learned router that lost, accuracy</caption>
-                            <thead><tr><th scope="col">Group</th><th scope="col">Bar</th><th scope="col">Role</th><th scope="col">Value</th></tr></thead>
-                            <tbody>
-                                <tr><td>Test accuracy</td><td>Best single model</td><td>baseline</td><td>0.491</td></tr>
-                                <tr><td>Test accuracy</td><td>Per-task lookup</td><td>reference</td><td>0.5637</td></tr>
-                                <tr><td>Test accuracy</td><td>Learned router</td><td>did not beat the baseline</td><td>0.509</td></tr>
-                                <tr><td>Test accuracy</td><td>Oracle</td><td>reference</td><td>0.6543</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </details>
-            </article>
-        </details>
-
-        </details>
-
-<p class="rs-links"><a href="https://github.com/Vedaang-Chopra/ARTEMIS">Code</a></p>    </div>
-</details>
-<details class="rs-proj" id="proj-cerberus" data-lenses="research" data-skills="pytorch clip-sbert matryoshka lora retrieval"
-     style="--o-full:4;--o-research:2;--o-agentic:8">
-    <summary>
-        <span class="rs-sum">
-            <h3 class="rs-proj-name">Teaching a vision model to look at less (CERBERUS)</h3>
-            <span class="rs-proj-line">Teaching a vision-language model to read only the parts of an image that a question needs.</span>
-            <span class="rs-credit">Owner, research project</span>
-        </span>
-        <span class="rs-sum-side">
-            <span class="rs-state">Ongoing</span>
-        </span>
-        <span class="rs-chev" aria-hidden="true"></span>
-    </summary>
-
-    <div class="rs-proj-body">
-        <figure class="rs-visfig">
-            <div class="rs-vis" data-vis="cerberus" role="group" aria-label="Interactive walkthrough: Teaching a vision model to look at less (CERBERUS)">
-                <script type="application/json" class="rs-vis-data">{"card": {"early": {"bars": [{"label": "4096 (baseline)", "shown": "77.7%", "value": 77.7}, {"kind": "ours", "label": "512", "shown": "73.7%", "value": 73.7}, {"kind": "ours", "label": "128", "shown": "62.9%", "value": 62.9}], "caveat": "Tried and did not work: Perceiver-style compression gave near-random retrieval (0.201% image-to-text recall@5), so attention pooling was kept. The root cause is not established.", "max": 100, "notShown": "any answer-accuracy, speed or cost result for looking at fewer patches.", "title": "Early alignment results, not the question-aware step. Image-to-text recall@5 (right caption in top five) on a paired PixMo validation set, by vector length.", "unit": "Shrinks the vector length, not the number of image patches. Sample size N was not recorded in the saved results."}, "flow": {"nodes": [{"label": "Image", "sub": "input photo"}, {"label": "Resize and embed", "sub": "Built"}, {"label": "Pick parts to keep", "sub": "Proposed, not built"}, {"label": "Answer", "sub": "language model"}], "note": "Built: a frozen image model and a learned layer turn pictures into shrinkable vectors. Proposed: a question-aware step that decides which parts of the image to keep. A Qwen decoder with LoRA is Partial: one run, training loss only."}, "problem": {"line": "Vision-language models read a whole image as hundreds of tokens, even when the question needs one small region. This project is ongoing.", "strip": [{"text": "Photo and a question"}, {"text": "Photo cut into hundreds of pieces", "tone": "bad"}, {"text": "Model reads every piece", "tone": "bad"}, {"text": "Slow and costly"}]}}, "figure": {"alt": "Line chart of retrieval recall at 5 against vector length from 128 to 4096. The attention-pooling lines rise from about 63 percent to about 78 percent. The Perceiver lines stay near zero.", "img": "/images/resume/cerberus_retrieval_r5_by_dim.webp"}, "grid": {"cols": 8, "rows": 6, "sign": [[1, 5], [1, 6], [2, 5], [2, 6]]}, "label": "CERBERUS: teaching a vision model to look at less"}</script>
-            </div>
-            <figcaption class="sr">Interactive walkthrough of Teaching a vision model to look at less (CERBERUS). Parts are marked built, partial, proposed or tried and did not work.</figcaption>
-        </figure>
-
-        <details class="rs-sub rs-details">
-        <summary>Details: what did not work, figures, how far along, evidence</summary>
-
-        <details class="rs-sub">
-            <summary>Figures from my notebooks</summary>
-            <div class="rs-figs">
-                <figure class="rs-fig">
-                    <img src="https://vedaangchopra.live/images/resume/cerberus_retrieval_r5_by_dim.webp" alt="Line chart of image-to-text and text-to-image Recall@5 versus embedding dimension 128 to 4096 for attention and perceiver aligners." loading="lazy" decoding="async">
-                    <figcaption><span class="tier tier-verified">Verified</span> Recall@5 on paired PixMo validation data rises from about 63 percent at 128 dimensions to about 77.7 percent at 4096 for image-to-text retrieval for the attention model, while the perceiver variant stays near zero.</figcaption>
-                </figure>
-                <figure class="rs-fig">
-                    <img src="https://vedaangchopra.live/images/resume/cerberus_tsne_alignment.webp" alt="Two t-SNE scatter plots of image and text embeddings: attention aligner interleaved, perceiver aligner in two separate clusters." loading="lazy" decoding="async">
-                    <figcaption><span class="tier tier-illustrative">Illustrative</span> Qualitative t-SNE of image and text embeddings from the vision-text alignment notebook, where the attention model interleaves modalities and the perceiver variant does not.</figcaption>
-                </figure>
-            </div>
-        </details>
-
-        <details class="rs-sub">
-            <summary>How far along is it?</summary>
-            <ol class="rs-mech">
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Frozen CLIP image encoder and sentence text encoder</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Learned attention pooling into one shared 4096-dimension space</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Matryoshka nested sizes from 4096 down to 128 dimensions <small>Shrinks the vector, not the number of patches.</small></span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Contrastive alignment on PixMo image-caption pairs</span></li>
-                <li><span class="chip-st st-negative"><span class="glyph" aria-hidden="true"></span>Tried, did not work</span><span class="mech-label">Perceiver compression of image tokens <small>Retrieval stayed near random.</small></span></li>
-                <li><span class="chip-st st-partial"><span class="glyph" aria-hidden="true"></span>Partial</span><span class="mech-label">Qwen decoder with LoRA reading the aligned tokens <small>One 7B run, training loss only, no held-out answer metric yet.</small></span></li>
-                <li><span class="chip-st st-proposed"><span class="glyph" aria-hidden="true"></span>Proposed</span><span class="mech-label">Question-conditioned choice of how many patches to keep</span></li>
-            </ol>
-        </details>
-
-        <details class="rs-sub rs-early">
-            <summary>Early numbers, work in progress</summary>
-            <article class="rs-card " id="card-cerberus-r5" data-card="cerberus-r5" data-kind="result"
-                 data-skills="pytorch clip-sbert matryoshka retrieval evaluation" data-baseline="The same model truncated to 128 dimensions" data-n="paired PixMo validation set" data-unit="recall@5, percent">
-                <h4>CERBERUS retrieval, recall@5 <span class="tier tier-verified">Verified</span></h4>
-                <p class="rs-head"><b>62.9 → 77.7</b> image-to-text R@5, 128-d vs 4096-d</p>
-                <div class="rs-chart">
-                    <p class="rs-group">Image to text</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-base" data-label="128-d" data-value="62.9" data-group="Image to text">
-                            <span class="bl">128-d<span class="sr">, baseline</span></span>
-                            <span class="track"><span class="fill" style="width:62.9%"></span></span>
-                            <span class="bv">62.9</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-plain" data-label="512-d" data-value="73.7" data-group="Image to text">
-                            <span class="bl">512-d<span class="sr">, comparison</span></span>
-                            <span class="track"><span class="fill" style="width:73.7%"></span></span>
-                            <span class="bv">73.7</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-win" data-label="4096-d" data-value="77.68" data-group="Image to text">
-                            <span class="bl">4096-d<span class="sr">, beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:77.7%"></span></span>
-                            <span class="bv">77.7</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-group">Text to image</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-base" data-label="128-d" data-value="64.0" data-group="Text to image">
-                            <span class="bl">128-d<span class="sr">, baseline</span></span>
-                            <span class="track"><span class="fill" style="width:64.0%"></span></span>
-                            <span class="bv">64.0</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-plain" data-label="512-d" data-value="74.9" data-group="Text to image">
-                            <span class="bl">512-d<span class="sr">, comparison</span></span>
-                            <span class="track"><span class="fill" style="width:74.9%"></span></span>
-                            <span class="bv">74.9</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-win" data-label="4096-d" data-value="77.55" data-group="Text to image">
-                            <span class="bl">4096-d<span class="sr">, beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:77.5%"></span></span>
-                            <span class="bv">77.6</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-readout" aria-live="polite" data-default="Hover, focus or tap a bar for its exact value and baseline."></p>
-                </div>
-                <p class="rs-caveat"><b>Caveat.</b> Vision-text only. No held-out QA metric exists. Retrieval numbers are on the validation set.</p>
-                <details class="rs-drawer" id="drawer-cerberus-r5">
-                    <summary>Evidence and numbers</summary>
-                    <div class="rs-drawer-body">
-                        <dl class="rs-facts">
-                            <div><dt>Baseline</dt><dd>The same model truncated to 128 dimensions</dd></div>
-                            <div><dt>Sample size</dt><dd>paired PixMo validation set</dd></div>
-                            <div><dt>Setting</dt><dd>Frozen CLIP ViT-L/14 image tower and sentence encoder with Matryoshka prefixes and InfoNCE. Attention model.</dd></div>
-                            <div><dt>Evidence tier</dt><dd>Verified.
-Re-read from a saved artifact (alignment_metrics_all_models.csv).</dd></div>
-                        </dl>
-                        <table>
-                            <caption>CERBERUS retrieval, recall@5, recall@5, percent</caption>
-                            <thead><tr><th scope="col">Group</th><th scope="col">Bar</th><th scope="col">Role</th><th scope="col">Value</th></tr></thead>
-                            <tbody>
-                                <tr><td>Image to text</td><td>128-d</td><td>baseline</td><td>62.9</td></tr>
-                                <tr><td>Image to text</td><td>512-d</td><td>comparison</td><td>73.7</td></tr>
-                                <tr><td>Image to text</td><td>4096-d</td><td>beat the baseline</td><td>77.68</td></tr>
-                                <tr><td>Text to image</td><td>128-d</td><td>baseline</td><td>64.0</td></tr>
-                                <tr><td>Text to image</td><td>512-d</td><td>comparison</td><td>74.9</td></tr>
-                                <tr><td>Text to image</td><td>4096-d</td><td>beat the baseline</td><td>77.55</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </details>
-            </article>
-        </details>
-
-        </details>
-
-<p class="rs-links"><a href="https://github.com/Vedaang-Chopra/CEREBRUS">Code</a></p>    </div>
-</details>
-    </div>
-
-    <details class="rs-group" id="more-projects">
-        <summary><span class="rs-group-title">More projects</span><span class="rs-group-note">6 smaller or older ones</span><span class="rs-chev" aria-hidden="true"></span></summary>
-        <div class="rs-projects">
-<details class="rs-proj" id="proj-athena" data-lenses="agentic" data-skills="langgraph pydantic multi-agent tool-calling"
-     style="--o-full:21;--o-research:9;--o-agentic:2">
-    <summary>
-        <span class="rs-sum">
-            <h3 class="rs-proj-name">ATHENA, from idea to storyboard</h3>
-            <span class="rs-proj-line">From a rough idea to an editable storyboard.</span>
-            <span class="rs-credit">Team project, Georgia Tech</span>
-        </span>
-        <span class="rs-sum-side">
-            <span class="rs-state">Built, being hardened</span>
-        </span>
-        <span class="rs-chev" aria-hidden="true"></span>
-    </summary>
-
-    <div class="rs-proj-body">
-        <figure class="rs-visfig">
-            <div class="rs-vis" data-vis="athena" role="group" aria-label="Interactive walkthrough: ATHENA, from idea to storyboard">
-                <script type="application/json" class="rs-vis-data">{"entries": [{"id": "full", "inner_skip": [], "label": "Full idea", "skip": []}, {"id": "script", "inner_skip": [], "label": "With a script", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}, {"id": "scenes", "inner_skip": [], "label": "With scenes", "note": "Routes the same way as a script in the code.", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}, {"id": "visual", "inner_skip": ["Research the scene", "Write the script"], "label": "Visuals only", "note": "Whether the look step runs well without a script was not checked.", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}], "inner": [{"label": "Research the scene", "per": "per scene", "status": "Built", "tools": [{"label": "Web search", "what": "Keyless web search with backup engines."}, {"label": "Page fetch", "what": "Reads a page as plain text. Offered by the MCP server only."}, {"label": "Image search", "what": "Finds reference images and their licence."}, {"label": "YouTube search", "what": "Finds videos. Needs an API key."}, {"label": "YouTube transcript", "what": "Gets the words spoken in one video. Needs an API key."}], "what": "Looks things up for the scene. Skipped if research is off or already done. A failed lookup does not stop the run."}, {"label": "Write the script", "per": "per scene", "status": "Built", "what": "Drafts narration, stage directions and dialogue."}, {"label": "Set the look", "per": "per scene", "status": "Built", "what": "Chooses lighting, colour, mood and style."}, {"label": "Plan the shots", "per": "per scene", "status": "Built", "what": "Splits the scene into ordered shots with camera angle and framing."}, {"label": "Write the image prompt", "per": "per shot", "status": "Built", "what": "Describes one shot to the image model, keeping characters consistent."}, {"label": "Generate the image", "note": "An image fix is not yet re-verified end to end.", "per": "per shot", "status": "Partial", "tools": [{"label": "Image model", "what": "A FLUX model through NVIDIA NIM."}, {"label": "Fallback model", "what": "A different FLUX model, tried if the first one errors."}], "what": "Checks the prompt, then asks the image model. If it errors, a backup model is tried. If all fail, a marked placeholder is kept."}, {"label": "Check the scene", "note": "The evaluator reads text only.", "per": "per scene", "status": "Partial", "what": "Reports what a viewer might understand or miss. It is a signal only, with no repair loop."}], "nodes": [{"id": "understand", "label": "Understand the idea", "makes": "The intent and the plan, or a question for you.", "status": "Built", "what": "Reads your brief and writes the plan."}, {"id": "brainstorm", "label": "Brainstorm", "makes": "One chosen concept with its reason.", "status": "Built", "what": "Comes up with ideas and picks one, keeping the others."}, {"id": "characters", "label": "Design characters", "makes": "A list of characters.", "status": "Built", "what": "Designs who is in the story, unless the plan says no characters are needed."}, {"id": "world", "label": "Build the world", "makes": "The world.", "status": "Built", "what": "Sets the place, the time period and the mood, unless the plan says it is not needed."}, {"id": "story", "label": "Write the story", "makes": "The story.", "status": "Built", "what": "Combines the concept, characters and world into a story told in beats."}, {"id": "scenes", "label": "Split into scenes", "makes": "Empty scene shells, ready to fill.", "status": "Built", "what": "Cuts the story into ordered scenes."}, {"id": "each", "label": "Work on each scene", "makes": "Scripts, looks, shots and images for each scene.", "status": "Built", "what": "Runs the scene and shot steps in order, one scene at a time."}, {"id": "assemble", "label": "Assemble the storyboard", "makes": "The storyboard as a data file and a web page.", "status": "Built", "what": "Collects everything into one project and writes the editable storyboard files."}], "source_note": "Drawn from the project code (the LangGraph wiring and node modules). Entry routing is from reading the code, not from a live run. Team project.", "steps": [{"body": "You write a short brief. One language model reads it once and decides the whole plan: which steps to run, which to skip, and whether to research. Plain code then follows that plan, so no model is steering the run.", "plan_label": "The plan (ExecutionPlan)", "plan_note": "Decided once, then followed by ordinary code. It can pause to ask you a clarifying question.", "title": "You give it a rough idea"}, {"body": "Each step reads what the earlier ones wrote and adds its own piece. Click a step to see what it does.", "hint": "Click a step.", "title": "A graph of eight steps does the work"}, {"body": "This one step loops over every scene. A failure in one scene does not stop the others.", "details_label": "Show the steps inside", "image_label": "Image models", "research_label": "Research tools (an MCP server, a standard way to offer tools to a model)", "title": "Inside \u0027work on each scene\u0027"}, {"caption": "Steps whose output already exists are skipped, which is how runs resume and how an edit redoes only what it affects.", "pick": "Where the run starts", "title": "Nothing is redone twice"}, {"body": "Some parts work, some are half done, and one is only an idea.", "title": "Where it is today"}], "title": "How ATHENA turns a rough idea into a storyboard", "today": [{"label": "Routing, resume and tools", "status": "Built", "what": "Skipping steps, resuming a run and the research tools work."}, {"label": "Image generation and scene evaluator", "status": "Partial", "what": "An image fix is not yet re-verified end to end. The evaluator reads text only."}, {"label": "Video generation from the storyboard", "status": "Proposed", "what": "A possible next step. It is not built and is not part of the graph."}]}</script>
-            </div>
-            <figcaption class="sr">Interactive walkthrough of ATHENA, from idea to storyboard. Parts are marked built, partial, proposed or tried and did not work.</figcaption>
-        </figure>
-
-        <details class="rs-sub rs-details">
-        <summary>Details: what did not work, figures, how far along, evidence</summary>
-
-        <details class="rs-sub">
-            <summary>Figures from my notebooks</summary>
-            <div class="rs-figs">
-                <figure class="rs-fig">
-                    <img src="https://vedaangchopra.live/images/resume/athena_generated_shot.webp" alt="AI-generated storyboard frame of a woman sipping iced coffee in a cafe." loading="lazy" decoding="async">
-                    <figcaption><span class="tier tier-illustrative">Illustrative</span> One generated shot from a live ATHENA run of a coffee ad; some image calls in other runs fail and leave placeholders, and the evaluator is text-only.</figcaption>
-                </figure>
-            </div>
-        </details>
-
-        <details class="rs-sub">
-            <summary>How far along is it?</summary>
-            <ol class="rs-mech">
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Eight LangGraph nodes from intent to project assembly</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Per-scene research, script, visual direction and shots run in a loop with failure isolation</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Five research tools exposed as an MCP server: web, page, image, YouTube search and transcripts</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Resume and selective regeneration from the first invalid artifact</span></li>
-                <li><span class="chip-st st-partial"><span class="glyph" aria-hidden="true"></span>Partial</span><span class="mech-label">Image generation with a fallback model <small>A fix for silent empty images is not yet re-verified end to end.</small></span></li>
-                <li><span class="chip-st st-partial"><span class="glyph" aria-hidden="true"></span>Partial</span><span class="mech-label">Scene evaluator <small>Text only.</small></span></li>
-                <li><span class="chip-st st-proposed"><span class="glyph" aria-hidden="true"></span>Proposed</span><span class="mech-label">Video generation from the storyboard</span></li>
-            </ol>
-        </details>
-
-
-        </details>
-
-    </div>
-</details>
-<details class="rs-proj" id="proj-ar" data-lenses="agentic" data-skills="pytorch"
-     style="--o-full:22;--o-research:9;--o-agentic:5">
-    <summary>
-        <span class="rs-sum">
-            <h3 class="rs-proj-name">Sign reading for AR glasses</h3>
-            <span class="rs-proj-line">Glasses that read signs aloud.</span>
-            <span class="rs-credit">Team of two</span>
-        </span>
-        <span class="rs-sum-side">
-            <span class="rs-state">Prototype</span>
-        </span>
-        <span class="rs-chev" aria-hidden="true"></span>
-    </summary>
-
-    <div class="rs-proj-body">
-        <figure class="rs-visfig">
-            <div class="rs-vis" data-vis="ar" role="group" aria-label="Interactive walkthrough: Sign reading for AR glasses">
-                <script type="application/json" class="rs-vis-data">{"frames": [{"lines": ["Blur check: fail", "Change check: pass", "Frame skipped, next frame"], "stage": "Gate"}, {"lines": ["Blur check: pass", "Change check: pass", "Frame sent to the model"], "stage": "Gate"}, {"json": ["{", "  \"detected_text\": \"EXIT  Stairs down\",", "  \"navigation_cues\": [\"exit ahead\"],", "  \"hazards\": [\"steps\"],", "  \"spoken\": \"Exit ahead; stairs go down.\"", "}"], "stage": "Reply"}, {"lines": ["Speaking:", "\"Exit ahead; stairs go down.\""], "stage": "Speech"}], "idea": "The idea: drop OCR from the live path, so the model reads the sign directly and the slow step goes away.", "lanes": [{"id": "old", "name": "Earlier pipeline", "status": "Built, replaced", "steps": [{"detail": "The glasses or phone camera sends a frame.", "label": "Camera frame"}, {"detail": "A cheap check on the device decides whether the frame is worth processing.", "label": "On-device gate"}, {"detail": "A separate text-recognition model pulls raw text out of the frame. This is the step the new design removes from the live path.", "label": "OCR (PaddleOCR)"}, {"detail": "A model turns the recognised text into meaning.", "label": "Vision-language model"}, {"detail": "The result is read aloud.", "label": "Text to speech"}]}, {"id": "new", "name": "Current pipeline", "status": "Built, prototype", "steps": [{"detail": "The camera sends a frame.", "label": "Camera frame"}, {"detail": "Blur and change checks skip frames that are blurry or unchanged. The gate is ported to web, Android and iOS.", "label": "On-device gate"}, {"detail": "One model reads the image and returns structured JSON: detected text, navigation cues, hazards and a spoken sentence. The provider is swappable.", "label": "Vision-language model"}, {"detail": "The spoken sentence leads with what the sign means, then the detail.", "label": "Speech"}]}], "partial": "Partial: the Meta Ray-Ban hardware path is not validated, and there are no latency figures yet. Whether dropping OCR helps is the design intent, not a measured result.", "phoneLabel": "Illustration of the flow, not a recording", "title": "Sign reading for AR glasses"}</script>
-            </div>
-            <figcaption class="sr">Interactive walkthrough of Sign reading for AR glasses. Parts are marked built, partial, proposed or tried and did not work.</figcaption>
-        </figure>
-
-        <details class="rs-sub rs-details">
-        <summary>Details: what did not work, figures, how far along, evidence</summary>
-
-
-        <details class="rs-sub">
-            <summary>How far along is it?</summary>
-            <ol class="rs-mech">
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">On-device frame gate on web, Android and iOS</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Vision-language model call with a swappable provider</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Structured scene JSON, then speech</span></li>
-                <li><span class="chip-st st-partial"><span class="glyph" aria-hidden="true"></span>Partial</span><span class="mech-label">Meta Ray-Ban hardware path <small>Not validated. No latency figures.</small></span></li>
-            </ol>
-        </details>
-
-
-        </details>
-
-    </div>
-</details>
-<details class="rs-proj" id="proj-finance" data-lenses="research" data-skills="python sql"
-     style="--o-full:23;--o-research:7;--o-agentic:9">
-    <summary>
-        <span class="rs-sum">
-            <h3 class="rs-proj-name">Mutual-fund consensus platform</h3>
-            <span class="rs-proj-line">Do mutual funds agree on what to buy?</span>
-            <span class="rs-credit">Independent</span>
-        </span>
-        <span class="rs-sum-side">
-            <span class="rs-state">In progress</span>
-        </span>
-        <span class="rs-chev" aria-hidden="true"></span>
-    </summary>
-
-    <div class="rs-proj-body">
-        <figure class="rs-visfig">
-            <div class="rs-vis" data-vis="finance" role="group" aria-label="Interactive walkthrough: Mutual-fund consensus platform">
-                <script type="application/json" class="rs-vis-data">{"ather": {"events": [{"amcs": ["Aditya Birla Sun Life", "Helios", "SBI"], "d": "2025-04-30"}, {"amcs": ["Groww", "ITI"], "d": "2025-05-31"}, {"amcs": ["ICICI Prudential"], "d": "2025-06-30"}, {"amcs": ["Axis"], "d": "2025-07-31"}, {"amcs": ["PGIM India"], "d": "2025-08-31"}, {"amcs": ["Angel One", "HDFC", "Motilal Oswal", "Nippon India"], "d": "2025-09-30"}, {"amcs": ["Bajaj Finserv"], "d": "2025-10-31"}, {"amcs": ["HSBC"], "d": "2025-11-30"}, {"amcs": ["DSP", "Tata"], "d": "2025-12-31"}, {"amcs": ["WhiteOak Capital"], "d": "2026-02-28"}, {"amcs": ["Samco", "The Wealth Company"], "d": "2026-05-31"}, {"amcs": ["LIC", "NJ", "PPFAS"], "d": "2026-06-30"}, {"amcs": ["Mahindra Manulife"], "d": "2026-07-31"}, {"amcs": ["UTI"], "d": "2026-08-31"}], "label": "Ather Energy", "prices": [["2025-05-09", 300.2], ["2025-05-16", 315.1], ["2025-05-23", 318.85], ["2025-05-30", 313.0], ["2025-06-06", 309.0], ["2025-06-13", 314.0], ["2025-06-20", 320.65], ["2025-06-27", 332.6], ["2025-07-04", 328.25], ["2025-07-11", 332.4], ["2025-07-18", 341.3], ["2025-07-25", 334.3], ["2025-08-01", 347.3], ["2025-08-08", 426.35], ["2025-08-14", 416.45], ["2025-08-22", 417.25], ["2025-08-29", 450.15], ["2025-09-05", 499.35], ["2025-09-12", 542.55], ["2025-09-19", 584.5], ["2025-09-26", 539.9], ["2025-10-03", 593.0], ["2025-10-10", 594.85], ["2025-10-17", 693.3], ["2025-10-24", 706.3], ["2025-10-31", 691.95], ["2025-11-07", 654.65], ["2025-11-14", 649.6], ["2025-11-21", 695.9], ["2025-11-28", 717.95], ["2025-12-05", 675.2], ["2025-12-12", 645.1], ["2025-12-19", 701.95], ["2025-12-26", 709.95], ["2026-01-02", 741.65], ["2026-01-09", 633.3], ["2026-01-16", 618.75], ["2026-01-23", 621.2], ["2026-01-30", 621.25], ["2026-02-06", 706.1], ["2026-02-13", 708.25], ["2026-02-20", 708.8], ["2026-02-27", 710.9], ["2026-03-06", 674.05], ["2026-03-13", 705.0], ["2026-03-20", 780.6], ["2026-03-27", 796.35], ["2026-04-02", 762.15], ["2026-04-10", 863.05], ["2026-04-17", 850.95], ["2026-04-24", 883.0], ["2026-05-01", 934.85], ["2026-05-08", 915.05], ["2026-05-15", 937.4], ["2026-05-22", 883.8], ["2026-05-29", 964.1], ["2026-06-05", 1033.6], ["2026-06-12", 1028.7], ["2026-06-19", 971.7], ["2026-06-26", 998.75], ["2026-07-03", 1130.0], ["2026-07-10", 1225.8], ["2026-07-17", 1282.2], ["2026-07-24", 1208.7], ["2026-07-31", 1260.3], ["2026-08-07", 1481.5], ["2026-08-14", 1511.5], ["2026-08-21", 1462.0]]}, "funds": [{"c": 15.7, "label": "Nippon India", "m": 36.9, "u": 45.3}, {"c": 23.9, "label": "Groww", "m": 29.0, "u": 34.6}, {"c": 16.9, "label": "ICICI Prudential", "m": 48.5, "u": 31.9}, {"c": 34.5, "label": "Helios", "m": 44.6, "u": 20.0}, {"c": 35.0, "label": "Groww", "m": 48.6, "u": 19.9}, {"c": 25.7, "label": "Motilal Oswal", "m": 56.4, "u": 14.4}, {"c": 25.4, "label": "Motilal Oswal", "m": 57.7, "u": 14.1}, {"c": 42.4, "label": "Mirae Asset", "m": 44.3, "u": 12.8}], "hist": [[1, 299], [2, 134], [3, 67], [4, 30], [5, 20], [6, 11], [7, 8], [8, 7], [9, 3], [10, 2]], "most_held": [{"amcs": 10, "name": "Karur Vysya Bank Limited"}, {"amcs": 10, "name": "Multi Commodity Exchange of India Limited"}, {"amcs": 9, "name": "Navin Fluorine International Limited"}, {"amcs": 9, "name": "Apar Industries Limited"}, {"amcs": 9, "name": "City Union Bank Limited"}], "namcs": 13, "nfunds": 16, "nstocks": 581, "tag": "Early analysis from my own database, not an audited result."}</script>
-            </div>
-            <figcaption class="sr">Interactive walkthrough of Mutual-fund consensus platform. Parts are marked built, partial, proposed or tried and did not work.</figcaption>
-        </figure>
-
-        <details class="rs-sub rs-details">
-        <summary>Details: what did not work, figures, how far along, evidence</summary>
-
-
-        <details class="rs-sub">
-            <summary>How far along is it?</summary>
-            <ol class="rs-mech">
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Gather every fund's monthly holdings in one place</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Count how many fund houses hold each stock</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">See when funds came into a stock, against its price</span></li>
-                <li><span class="chip-st st-negative"><span class="glyph" aria-hidden="true"></span>Tried, did not work</span><span class="mech-label">Test whether fund picks predict later returns <small>Not so far, and the test is under review for bias.</small></span></li>
-            </ol>
-        </details>
-
-
-        </details>
-
-<p class="rs-links"><a href="https://github.com/Vedaang-Chopra/Financial-Analytics-Work">Code</a></p>    </div>
-</details>
-<details class="rs-proj" id="proj-malware" data-lenses="research" data-skills="scikit-learn"
-     style="--o-full:24;--o-research:8;--o-agentic:9">
-    <summary>
-        <span class="rs-sum">
-            <h3 class="rs-proj-name">Malware detection from memory forensics</h3>
-            <span class="rs-proj-line">Can a computer's memory reveal malware?</span>
-            <span class="rs-credit">Paper with a co-author, B.Tech. Dataset and code are public.</span>
-        </span>
-        <span class="rs-sum-side">
-            <span class="rs-state">Finished</span>
-        </span>
-        <span class="rs-chev" aria-hidden="true"></span>
-    </summary>
-
-    <div class="rs-proj-body">
-        <figure class="rs-visfig">
-            <div class="rs-vis" data-vis="malware" role="group" aria-label="Interactive walkthrough: Malware detection from memory forensics">
-                <script type="application/json" class="rs-vis-data">{"classifierDetail": "One of the nine classifiers compared on the same labelled memory windows. No ranking is claimed here.", "classifiers": ["Random Forest", "Gradient Boosting", "SVM", "KNN", "Decision Tree", "AdaBoost", "Bagging", "Naive Bayes", "Logistic Regression"], "idea": "Run ransomware in an isolated lab, capture memory, and ask which classifiers can tell malicious memory windows from benign ones.", "note": "Exploratory results with a leakage caveat; they do not match the paper\u0027s table.", "stages": [{"detail": "Samples run inside an isolated lab. Ransomware families include WannaCry, Cerber, GandCrab, Jigsaw and TeslaCrypt.", "label": "Isolated lab and malware execution"}, {"detail": "While each sample runs, the machine\u0027s memory is captured for later analysis.", "label": "Memory capture"}, {"detail": "Volatility 2 inspects the memory images and a public YARA rule set flags known malicious patterns.", "label": "Analysis"}, {"detail": "The analysis output is turned into features, one labelled row per memory window.", "label": "Labelled dataset"}, {"detail": "PCA and t-SNE show whether benign and malicious windows separate in feature space.", "label": "Feature-space study"}, {"detail": "Nine classifiers are trained and compared on the same labelled windows.", "label": "Classifier comparison"}], "title": "Malware detection from memory forensics", "venue": "B.Tech paper with a co-author, accepted at IEEE ICAIA. Dataset and code are public."}</script>
-            </div>
-            <figcaption class="sr">Interactive walkthrough of Malware detection from memory forensics. Parts are marked built, partial, proposed or tried and did not work.</figcaption>
-        </figure>
-
-        <details class="rs-sub rs-details">
-        <summary>Details: what did not work, figures, how far along, evidence</summary>
-
-        <details class="rs-sub">
-            <summary>Figures from my notebooks</summary>
-            <div class="rs-figs">
-                <figure class="rs-fig">
-                    <img src="https://vedaangchopra.live/images/resume/malware_pipeline_flow.webp" alt="Flowchart: lab setup, sample generation, memory analysis, dataset creation, then exploratory analysis, machine learning and deep learning." loading="lazy" decoding="async">
-                    <figcaption><span class="tier tier-verified">Verified</span> Three-phase pipeline from malware collection through memory dumps to a labelled dataset and classifiers, from a paper written with a co-author.</figcaption>
-                </figure>
-                <figure class="rs-fig">
-                    <img src="https://vedaangchopra.live/images/resume/malware_classifier_test_scores.webp" alt="Bar chart of test scores for nine classifiers, with Gradient Boosting highest near 0.89." loading="lazy" decoding="async">
-                    <figcaption><span class="tier tier-verified">Verified</span> Test scores of nine classifiers on the memory-forensics window dataset, with Gradient Boosting best at about 0.887; this is an exploratory row-level split with a leakage caveat.</figcaption>
-                </figure>
-            </div>
-        </details>
-
-        <details class="rs-sub">
-            <summary>How far along is it?</summary>
-            <ol class="rs-mech">
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Isolated lab to run malware and capture memory</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Ransomware samples executed and memory dumped, including WannaCry, Cerber, GandCrab and others</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Memory analysis with Volatility 2 and a public YARA rule set</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Raw forensic findings converted into a labelled dataset of memory windows</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">PCA and t-SNE to study the feature space</span></li>
-                <li><span class="chip-st st-built"><span class="glyph" aria-hidden="true"></span>Built</span><span class="mech-label">Nine scikit-learn classifiers compared <small>Exploratory, with a leakage caveat. Does not match the paper table.</small></span></li>
-            </ol>
-        </details>
-
-        <details class="rs-sub rs-early">
-            <summary>Early numbers, work in progress</summary>
-            <article class="rs-card " id="card-malware-clf" data-card="malware-clf" data-kind="result"
-                 data-skills="scikit-learn" data-baseline="Eight other scikit-learn classifiers on the same windows" data-n="976 windows (521 / 455)" data-unit="test windows">
-                <h4>Malware detection from memory dumps <span class="tier tier-verified">Verified</span></h4>
-                <p class="rs-head"><b>88.74%</b> best classifier, 260 of 293 test windows</p>
-                <div class="rs-chart">
-                    <p class="rs-group">Best classifier (gradient boosting)</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-base" data-label="Windows in test" data-value="293" data-group="Best classifier (gradient boosting)">
-                            <span class="bl">Windows in test<span class="sr">, baseline</span></span>
-                            <span class="track"><span class="fill" style="width:100.0%"></span></span>
-                            <span class="bv">293</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-win" data-label="Gradient boosting correct" data-value="260" data-group="Best classifier (gradient boosting)">
-                            <span class="bl">Gradient boosting correct<span class="sr">, beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:88.7%"></span></span>
-                            <span class="bv">260</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-readout" aria-live="polite" data-default="Hover, focus or tap a bar for its exact value and baseline."></p>
-                </div>
-                <p class="rs-caveat"><b>Caveat.</b> Exploratory, with a leakage caveat. Does not match the paper table.</p>
-                <details class="rs-drawer" id="drawer-malware-clf">
-                    <summary>Evidence and numbers</summary>
-                    <div class="rs-drawer-body">
-                        <dl class="rs-facts">
-                            <div><dt>Baseline</dt><dd>Eight other scikit-learn classifiers on the same windows</dd></div>
-                            <div><dt>Sample size</dt><dd>976 windows (521 / 455)</dd></div>
-                            <div><dt>Setting</dt><dd>Volatility 2 features from memory dumps, vendored YARA rules, nine scikit-learn classifiers.</dd></div>
-                            <div><dt>Evidence tier</dt><dd>Verified.
-Re-read from a saved artifact.</dd></div>
-                        </dl>
-                        <table>
-                            <caption>Malware detection from memory dumps, test windows</caption>
-                            <thead><tr><th scope="col">Group</th><th scope="col">Bar</th><th scope="col">Role</th><th scope="col">Value</th></tr></thead>
-                            <tbody>
-                                <tr><td>Best classifier (gradient boosting)</td><td>Windows in test</td><td>baseline</td><td>293</td></tr>
-                                <tr><td>Best classifier (gradient boosting)</td><td>Gradient boosting correct</td><td>beat the baseline</td><td>260</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </details>
-            </article>
-        </details>
-
-        </details>
-
-<p class="rs-links"><a href="https://github.com/Vedaang-Chopra/Malware_Analysis">Code and pipeline</a></p>    </div>
-</details>
-<details class="rs-proj" id="proj-nms" data-lenses="research" data-skills="pytorch"
-     style="--o-full:25;--o-research:9;--o-agentic:9">
-    <summary>
-        <span class="rs-sum">
-            <h3 class="rs-proj-name">Neural-Malware-Shield</h3>
-            <span class="rs-proj-line">Graph networks that spot malware.</span>
-            <span class="rs-credit">Team of 4, the graph-network work is mine</span>
-        </span>
-        <span class="rs-sum-side">
-            <span class="rs-state">Finished</span>
-        </span>
-        <span class="rs-chev" aria-hidden="true"></span>
-    </summary>
-
-    <div class="rs-proj-body">
-
-        <details class="rs-sub rs-details">
-        <summary>Details: what did not work, figures, how far along, evidence</summary>
-
-
-
-        <details class="rs-sub rs-early">
-            <summary>Early numbers, work in progress</summary>
-            <article class="rs-card " id="card-nms-gnn" data-card="nms-gnn" data-kind="result"
-                 data-skills="pytorch" data-baseline="GAT, the other graph model" data-n="not reported" data-unit="accuracy">
-                <h4>Malware graphs, GraphSAGE vs GAT <span class="tier tier-verified">Verified</span></h4>
-                <p class="rs-head"><b>0.7813 vs 0.7080</b> accuracy on MalNet-tiny</p>
-                <div class="rs-chart">
-                    <p class="rs-group">MalNet-tiny accuracy</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-base" data-label="GAT" data-value="0.708" data-group="MalNet-tiny accuracy">
-                            <span class="bl">GAT<span class="sr">, baseline</span></span>
-                            <span class="track"><span class="fill" style="width:70.8%"></span></span>
-                            <span class="bv">0.708</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-win" data-label="GraphSAGE" data-value="0.7813" data-group="MalNet-tiny accuracy">
-                            <span class="bl">GraphSAGE<span class="sr">, beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:78.1%"></span></span>
-                            <span class="bv">0.781</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-readout" aria-live="polite" data-default="Hover, focus or tap a bar for its exact value and baseline."></p>
-                </div>
-                <p class="rs-caveat"><b>Caveat.</b> Team result. Macro-F1 for GraphSAGE is 0.7770. Do not quote the autoencoder figure alone.</p>
-                <details class="rs-drawer" id="drawer-nms-gnn">
-                    <summary>Evidence and numbers</summary>
-                    <div class="rs-drawer-body">
-                        <dl class="rs-facts">
-                            <div><dt>Baseline</dt><dd>GAT, the other graph model</dd></div>
-                            <div><dt>Sample size</dt><dd>not reported</dd></div>
-                            <div><dt>Setting</dt><dd>Team of 4. The GNN work is mine.</dd></div>
-                            <div><dt>Evidence tier</dt><dd>Verified.
-Re-read from a saved artifact.</dd></div>
-                        </dl>
-                        <table>
-                            <caption>Malware graphs, GraphSAGE vs GAT, accuracy</caption>
-                            <thead><tr><th scope="col">Group</th><th scope="col">Bar</th><th scope="col">Role</th><th scope="col">Value</th></tr></thead>
-                            <tbody>
-                                <tr><td>MalNet-tiny accuracy</td><td>GAT</td><td>baseline</td><td>0.708</td></tr>
-                                <tr><td>MalNet-tiny accuracy</td><td>GraphSAGE</td><td>beat the baseline</td><td>0.7813</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </details>
-            </article>
-        </details>
-
-        </details>
-
-<p class="rs-links"><a href="https://github.com/Vedaang-Chopra/Neural-Malware-Shield">Code</a></p>    </div>
-</details>
-<details class="rs-proj" id="proj-soccer" data-lenses="research" data-skills="pytorch ppo"
-     style="--o-full:26;--o-research:10;--o-agentic:9">
-    <summary>
-        <span class="rs-sum">
-            <h3 class="rs-proj-name">RL Soccer</h3>
-            <span class="rs-proj-line">A reinforcement-learning soccer team.</span>
-            <span class="rs-credit">Coursework, team project</span>
-        </span>
-        <span class="rs-sum-side">
-            <span class="rs-state">Finished</span>
-        </span>
-        <span class="rs-chev" aria-hidden="true"></span>
-    </summary>
-
-    <div class="rs-proj-body">
-
-        <details class="rs-sub rs-details">
-        <summary>Details: what did not work, figures, how far along, evidence</summary>
-
-        <details class="rs-sub">
-            <summary>Figures from my notebooks</summary>
-            <div class="rs-figs">
-                <figure class="rs-fig">
-                    <img src="https://vedaangchopra.live/images/resume/soccer_learning_curves.webp" alt="Learning curves of mean episode reward versus timesteps for four PPO runs; the v3 curriculum run reaches about 1.97 over 30 million steps." loading="lazy" decoding="async">
-                    <figcaption><span class="tier tier-verified">Verified</span> Training reward (not win rate) for four PPO runs in a team project; the v3 curriculum run ends near 1.97 after about 30 million steps.</figcaption>
-                </figure>
-            </div>
-        </details>
-
-
-        <details class="rs-sub rs-early">
-            <summary>Early numbers, work in progress</summary>
-            <article class="rs-card " id="card-soccer-eval" data-card="soccer-eval" data-kind="result"
-                 data-skills="pytorch ppo" data-baseline="The baseline agent and curriculum v1" data-n="10 episodes each" data-unit="episodes won out of 10">
-                <h4>RL Soccer, ten-episode evaluations <span class="tier tier-verified">Verified</span></h4>
-                <p class="rs-head"><b>8-2 and 6-4</b> wins and losses against two opponents</p>
-                <div class="rs-chart">
-                    <p class="rs-group">Against the baseline agent</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-loss" data-label="Lost" data-value="2" data-group="Against the baseline agent">
-                            <span class="bl">Lost<span class="sr">, did not beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:20.0%"></span></span>
-                            <span class="bv">2</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-win" data-label="Won" data-value="8" data-group="Against the baseline agent">
-                            <span class="bl">Won<span class="sr">, beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:80.0%"></span></span>
-                            <span class="bv">8</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-group">Against curriculum v1</p>
-                    <ul class="rs-bars">
-                        <li><button type="button" class="rs-bar k-loss" data-label="Lost" data-value="4" data-group="Against curriculum v1">
-                            <span class="bl">Lost<span class="sr">, did not beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:40.0%"></span></span>
-                            <span class="bv">4</span>
-                        </button></li>
-                        <li><button type="button" class="rs-bar k-win" data-label="Won" data-value="6" data-group="Against curriculum v1">
-                            <span class="bl">Won<span class="sr">, beat the baseline</span></span>
-                            <span class="track"><span class="fill" style="width:60.0%"></span></span>
-                            <span class="bv">6</span>
-                        </button></li>
-                    </ul>
-                    <p class="rs-readout" aria-live="polite" data-default="Hover, focus or tap a bar for its exact value and baseline."></p>
-                </div>
-                <p class="rs-caveat"><b>Caveat.</b> Ten episodes is a small sample. Final training reward 1.969 is a training reward, not a win rate.</p>
-                <details class="rs-drawer" id="drawer-soccer-eval">
-                    <summary>Evidence and numbers</summary>
-                    <div class="rs-drawer-body">
-                        <dl class="rs-facts">
-                            <div><dt>Baseline</dt><dd>The baseline agent and curriculum v1</dd></div>
-                            <div><dt>Sample size</dt><dd>10 episodes each</dd></div>
-                            <div><dt>Setting</dt><dd>PPO curriculum v3, 30,011,592 steps. Coursework, team project.</dd></div>
-                            <div><dt>Evidence tier</dt><dd>Verified.
-Re-read from a saved artifact.</dd></div>
-                        </dl>
-                        <table>
-                            <caption>RL Soccer, ten-episode evaluations, episodes won out of 10</caption>
-                            <thead><tr><th scope="col">Group</th><th scope="col">Bar</th><th scope="col">Role</th><th scope="col">Value</th></tr></thead>
-                            <tbody>
-                                <tr><td>Against the baseline agent</td><td>Lost</td><td>did not beat the baseline</td><td>2</td></tr>
-                                <tr><td>Against the baseline agent</td><td>Won</td><td>beat the baseline</td><td>8</td></tr>
-                                <tr><td>Against curriculum v1</td><td>Lost</td><td>did not beat the baseline</td><td>4</td></tr>
-                                <tr><td>Against curriculum v1</td><td>Won</td><td>beat the baseline</td><td>6</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </details>
-            </article>
-        </details>
-
-        </details>
-
-<p class="rs-links"><a href="https://github.com/Vedaang-Chopra/RL_Soccer_project">Code</a></p>    </div>
-</details>
         </div>
-    </details>
-</section>
+    </header>
 
-<section class="rs-sec" id="tools" aria-labelledby="h-tools">
-    <h2 id="h-tools">Tools I built along the way</h2>
-    <details class="rs-group">
-        <summary><span class="rs-group-title">6 tools</span><span class="rs-group-note">small things I built to get the work done</span><span class="rs-chev" aria-hidden="true"></span></summary>
-        <ul class="rs-tools">
-            <li>
-                <h3>ATHENA research server</h3>
-                <p>An MCP server with five research tools (web, page, image, YouTube search and transcripts) usable by any MCP agent.</p>
-                <span class="state">Built</span>
-            </li>
-            <li>
-                <h3>SHASTRA label registry and replay</h3>
-                <p>An append-only vocabulary of agent capabilities, and a compiler that turns a task graph into a runnable LangGraph.</p>
-                <span class="state">Built, team project</span>
-            </li>
-            <li>
-                <h3>Job-tracking agent</h3>
-                <p>A LangGraph app that reads job email, classifies it, detects referrals, de-duplicates, and writes a spreadsheet and a daily digest.</p>
-                <span class="state">Built</span>
-            </li>
-            <li>
-                <h3><a href="https://github.com/Vedaang-Chopra/jobhunt-engine">jobhunt-engine</a></h3>
-                <p>A human-in-the-loop job search system: discovery, scoring, drafting and tracking, with a dashboard.</p>
-                <span class="state">Built</span>
-            </li>
-            <li>
-                <h3><a href="https://github.com/Vedaang-Chopra/AI-Coding-System">AI-Coding-System</a></h3>
-                <p>Shared rules, skills and checkpoints so the same coding standards apply across Claude Code, Codex, Hermes and Pi.</p>
-                <span class="state">Open source</span>
-            </li>
-            <li>
-                <h3>Personal knowledge compiler</h3>
-                <p>A local-first knowledge graph builder over notes and wikis. Only the deterministic first milestone is built.</p>
-                <span class="state">Partial</span>
-            </li>
-        </ul>
-    </details>
-</section>
+    <main id="main" class="container">
 
-<section class="rs-sec" id="experience" aria-labelledby="h-exp">
-    <h2 id="h-exp">Where I have worked</h2>
-    <div class="rs-jobs">
-    <details class="rs-job" data-lenses="research agentic">
-        <summary>
-            <span class="rs-sum">
-                <h3 class="rs-job-name">Georgia Tech, CORE Robotics Lab</h3>
-                <span class="rs-proj-line">Graduate Research Assistant</span>
-                <span class="rs-credit">Jan 2026 to present</span>
-            </span>
-            <span class="rs-chev" aria-hidden="true"></span>
-        </summary>
-        <div class="rs-proj-body">
-        <p class="rs-why">A closed-loop CAD agent that writes, runs, checks and repairs code on a frozen model, with a geometry-grounded process verifier. Ongoing.</p>
-        <ul class="rs-bul">
-            <li data-lenses="research agentic" data-skills="evaluation langgraph">
-                Designing a feature-tree and B-Rep intermediate representation that records the part after every construction step, and a process verifier that localises the first wrong operation.            </li>
-            <li data-lenses="research agentic" data-skills="langgraph pydantic">
-                Built the repair loop around LangGraph with sandboxed CadQuery execution and geometric checks, guided by the ground-truth shape so far. <a class="rs-more" href="#card-cad-iou" data-open="cad-iou">See the measurement</a>            </li>
-            <li data-lenses="research agentic" data-skills="evaluation">
-                Reporting the failures too: a feedback ablation that tied, and a pre-registered gate that failed. <a class="rs-more" href="#card-cad-abc" data-open="cad-abc">See the measurement</a>            </li>
-            <li data-lenses="research" data-skills="python">
-                Test suite of about 2.5k collected tests. No pass count is claimed.            </li>
-        </ul>
-        </div>
-    </details>
-    <details class="rs-job" data-lenses="research agentic">
-        <summary>
-            <span class="rs-sum">
-                <h3 class="rs-job-name">Fortinet, AIOps R&D</h3>
-                <span class="rs-proj-line">Software Development Engineer I, then II (ML/AI track), AIOps R&D</span>
-                <span class="rs-credit">Feb 2021 to Jul 2025</span>
-            </span>
-            <span class="rs-chev" aria-hidden="true"></span>
-        </summary>
-        <div class="rs-proj-body">
-        <p class="rs-why">Production ML at network scale: log ingestion, agentic diagnostics, edge inference, anomaly detection. Figures are self-reported.</p>
-<p class="rs-note">All Fortinet figures are self-reported. No repo artifacts back them.</p>        <ul class="rs-bul">
-            <li data-lenses="research agentic" data-skills="go opensearch">
-                Redesigned OpenSearch log ingestion with async I/O and Go, from under 50 to 2,000+ events per second (self-reported). <a class="rs-more" href="#card-fortinet-ingest" data-open="fortinet-ingest">See the measurement</a>            </li>
-            <li data-lenses="agentic" data-skills="agentic-rag tool-calling">
-                Agentic RAG diagnostics: LLM tool-calling over telemetry for root-cause analysis. 2023 hackathon top-5 finalist, then production. About 70% faster mean resolution (self-reported).            </li>
-            <li data-lenses="research" data-skills="onnx">
-                Edge inference with ONNX Runtime and quantization, CPU-only, on access points and switches. About 40% lower latency (self-reported).            </li>
-            <li data-lenses="research" data-skills="scikit-learn">
-                SLA forecasting: 60+ classifiers across 4 categories, 7-day horizon, automated evaluation and retraining.            </li>
-            <li data-lenses="research agentic" data-skills="python">
-                Filed a patent on distributional-thresholding anomaly detection (PCT/IN2022/058026, pending). About 75% less manual troubleshooting (self-reported).            </li>
-        </ul>
-        </div>
-    </details>
+<div class="cv">
+<header class="cv-head">
+    <h1>Vedaang Chopra</h1>
+    <p class="cv-headline">Research engineer. I build ways to check whether AI systems are right, and train them to be better.</p>
+    <p class="cv-pos">5+ years shipping production ML, including at Fortinet. Georgia Tech M.S. in machine learning, finishing Dec 2026. Moving into evals, post-training and RL.</p>
+    <p class="cv-status">Atlanta. F-1, OPT eligible Dec 2026. Open to full-time roles from January 2027.</p>
+    <div class="cv-actions">
+        <a class="btn" href="https://vedaangchopra.live/resume/Vedaang_Chopra_Resume.pdf">Download PDF, 1 page</a>
+        <a class="btn-ghost" href="mailto:vedaangchopra@gatech.edu">Email me</a>
     </div>
-    <p class="rs-note">Earlier, in 2020: internships in security research at NCIIPC, data science at Mu Sigma, and security architecture at Cyber Boxer.</p>
-</section>
+</header>
 
-<section class="rs-sec noprint" id="skills" aria-labelledby="h-skills">
-    <h2 id="h-skills">Skills</h2>
-    <details class="rs-group">
-        <summary><span class="rs-group-title">Skills and how well each is backed</span><span class="rs-group-note">pick one to highlight where I used it</span><span class="rs-chev" aria-hidden="true"></span></summary>
-        <p class="rs-skill-status" id="rs-skill-status" aria-live="polite"></p>
-        <div class="rs-tier">
-            <h3>Tier A: Backed by work above <small>Used in a result or project on this page.</small></h3>
-            <ul class="rs-skills">
-                <li><button type="button" class="rs-skill" data-skill="langgraph" aria-pressed="false">LangGraph</button></li>
-                <li><button type="button" class="rs-skill" data-skill="pydantic" aria-pressed="false">Pydantic structured generation</button></li>
-                <li><button type="button" class="rs-skill" data-skill="tool-calling" aria-pressed="false">Tool and function calling</button></li>
-                <li><button type="button" class="rs-skill" data-skill="agentic-rag" aria-pressed="false">Agentic RAG</button></li>
-                <li><button type="button" class="rs-skill" data-skill="multi-agent" aria-pressed="false">Multi-agent orchestration</button></li>
-                <li><button type="button" class="rs-skill" data-skill="evaluation" aria-pressed="false">Evaluation and benchmarking (IoU, Chamfer, Hausdorff)</button></li>
-                <li><button type="button" class="rs-skill" data-skill="bootstrap" aria-pressed="false">Paired bootstrap</button></li>
-                <li><button type="button" class="rs-skill" data-skill="pytorch" aria-pressed="false">PyTorch</button></li>
-                <li><button type="button" class="rs-skill" data-skill="clip-sbert" aria-pressed="false">CLIP and SBERT</button></li>
-                <li><button type="button" class="rs-skill" data-skill="matryoshka" aria-pressed="false">Matryoshka embeddings</button></li>
-                <li><button type="button" class="rs-skill" data-skill="retrieval" aria-pressed="false">Cross-modal retrieval (Recall@k)</button></li>
-                <li><button type="button" class="rs-skill" data-skill="lora" aria-pressed="false">LoRA fine-tuning (CERBERUS 7B only)</button></li>
-                <li><button type="button" class="rs-skill" data-skill="routing" aria-pressed="false">Model routing</button></li>
-                <li><button type="button" class="rs-skill" data-skill="scikit-learn" aria-pressed="false">scikit-learn</button></li>
-                <li><button type="button" class="rs-skill" data-skill="onnx" aria-pressed="false">ONNX Runtime, quantization (self-reported)</button></li>
-                <li><button type="button" class="rs-skill" data-skill="python" aria-pressed="false">Python</button></li>
-                <li><button type="button" class="rs-skill" data-skill="go" aria-pressed="false">Go</button></li>
-                <li><button type="button" class="rs-skill" data-skill="sql" aria-pressed="false">SQL and PostgreSQL</button></li>
-                <li><button type="button" class="rs-skill" data-skill="opensearch" aria-pressed="false">OpenSearch</button></li>
-            </ul>
-        </div>
-        <div class="rs-tier">
-            <h3>Tier B: Qualified <small>Coursework or code paths only.</small></h3>
-            <ul class="rs-skills">
-                <li><button type="button" class="rs-skill" data-skill="ppo" aria-pressed="false">PPO, DQN, Ray RLlib (academic)</button></li>
-                <li><button type="button" class="rs-skill" data-skill="ddp" aria-pressed="false">DDP and mixed precision (code paths only, no hardware counts)</button></li>
-            </ul>
-        </div>
-        <div class="rs-tier">
-            <h3>Tier C: Coursework only <small>Studied, not used in my own results.</small></h3>
-            <ul class="rs-skills">
-                <li><button type="button" class="rs-skill" data-skill="megatron" aria-pressed="false">Megatron-LM (coursework)</button></li>
-                <li><button type="button" class="rs-skill" data-skill="fsdp" aria-pressed="false">FSDP (coursework)</button></li>
-                <li><button type="button" class="rs-skill" data-skill="pretraining" aria-pressed="false">Pre-training (coursework)</button></li>
-            </ul>
-        </div>
-    </details>
-</section>
-
-<section class="rs-sec" id="education" aria-labelledby="h-edu">
-    <h2 id="h-edu">School, one accepted paper, one filed patent</h2>
-    <ul class="rs-plain">
-<li><b>Georgia Institute of Technology.</b> M.S. Computer Science, Machine Learning. GPA 3.8/4.0. Aug 2024 to Dec 2026.</li><li><b>Maharaja Surajmal Institute of Technology.</b> B.Tech. Information Technology. CGPA 8.8/10.0. Aug 2016 to Aug 2020.</li><li><b>Integrating Machine Learning and Memory Forensics for Enhancing Cybersecurity in IoT-Enabled Energy Systems.</b> IEEE ICAIA 2026. Accepted, presenting Nov 16, 2026.</li><li><b>Patent PCT/IN2022/058026, distributional-thresholding anomaly detection.</b> Fortinet. Filed, pending.</li>    </ul>
-</section>
-
-<section class="rs-sec rs-close noprint" id="contact" aria-labelledby="h-contact">
-    <h2 id="h-contact">Take the resume, or write to me</h2>
-    <ul class="rs-pdfs">
-        <li><a class="rs-btn " href="https://vedaangchopra.live/resume/Vedaang_Chopra_Resume.pdf">Resume, 1 page</a></li>
-    </ul>
-    <ul class="rs-contact">
+<aside class="cv-rail">
+    <nav aria-label="Resume sections">
+        <ul>
+<li><a href="#experience">Experience</a></li><li><a href="#projects">Research and projects</a></li><li><a href="#training">Model training</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#paper">Paper and patent</a></li><li><a href="#tools">Tools</a></li>        </ul>
+    </nav>
+    <ul class="cv-contact">
         <li><a href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a></li>
         <li><a href="https://linkedin.com/in/vedaang-chopra">LinkedIn</a></li>
         <li><a href="https://github.com/Vedaang-Chopra">GitHub</a></li>
     </ul>
-    <p class="rs-note">Built from my fact bank, last updated October 30, 2026.</p>
+</aside>
+
+<div class="cv-main">
+
+<section id="experience" aria-labelledby="h-exp">
+    <h2 id="h-exp">Experience</h2>
+    <article class="cv-job" id="job-gt-core" data-name="Georgia Tech, CORE Robotics Lab">
+        <header><h3>Georgia Tech, CORE Robotics Lab</h3><p class="cv-dates">Jan 2026 to present</p></header>
+        <p class="cv-role">Graduate Research Assistant</p>
+        <p class="cv-sum">A closed-loop CAD agent that writes, runs, checks and repairs code on a frozen model, with a geometry-grounded process verifier. Ongoing.</p>
+        <ul>
+<li data-skills="evaluation langgraph">Designing a feature-tree and B-Rep intermediate representation that records the part after every construction step, and a process verifier that localises the first wrong operation.</li><li data-skills="langgraph pydantic">Built the repair loop around LangGraph with sandboxed CadQuery execution and geometric checks, guided by the ground-truth shape so far.</li><li data-skills="evaluation">Reporting the failures too: a feedback ablation that tied, and a pre-registered gate that failed.</li><li data-skills="python">Test suite of about 2.5k collected tests.</li>        </ul>
+    </article>
+    <article class="cv-job" id="job-fortinet" data-name="Fortinet, AIOps R&amp;D">
+        <header><h3>Fortinet, AIOps R&D</h3><p class="cv-dates">Feb 2021 to Jul 2025</p></header>
+        <p class="cv-role">Software Development Engineer I, then II (ML/AI track), AIOps R&D</p>
+        <p class="cv-sum">Production ML at network scale: log ingestion, agentic diagnostics, edge inference, anomaly detection. Figures are self-reported.</p>
+        <ul>
+<li data-skills="go opensearch">Redesigned OpenSearch log ingestion with async I/O and Go, from under 50 to 2,000+ events per second (self-reported).</li><li data-skills="agentic-rag tool-calling">Agentic RAG diagnostics: LLM tool-calling over telemetry for root-cause analysis. 2023 hackathon top-5 finalist, then shipped in the FortiAIOps product to customers' network admins, built on Azure AI Foundry (Azure OpenAI models). About 70% faster resolution from before/after ticket times (self-reported).</li><li data-skills="onnx">Edge inference with ONNX Runtime and quantization, CPU-only, on access points and switches. About 40% lower latency (self-reported).</li><li data-skills="scikit-learn">SLA forecasting: 60+ classifiers across 4 categories, 7-day horizon, automated evaluation and retraining.</li><li data-skills="python">Filed a patent on distributional-thresholding anomaly detection (PCT/IN2022/058026, pending). About 75% less manual troubleshooting (self-reported).</li>        </ul>
+    </article>
+    <p class="cv-note">Earlier, in 2020: internships in security research at NCIIPC, data science at Mu Sigma, and security architecture at Cyber Boxer.</p>
+</section>
+
+<section id="projects" aria-labelledby="h-proj">
+    <h2 id="h-proj">Research and projects</h2>
+    <article class="cv-proj" id="proj-cad" data-name="Verifying an agent step by step (CAD)" data-hue="blue" data-skills="evaluation langgraph pydantic bootstrap">
+        <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M44 20A18 18 0 1 0 46 30"/><path class="draw" pathLength="1" style="--i:1" d="M45 12v9h-9"/>
+    <path class="draw" pathLength="1" style="--i:2" d="M21 21h14v14H21z"/>
+</svg>
+
+        <div>
+            <h3><a href="https://vedaangchopra.live/projects/cad.html">Verifying an agent step by step (CAD)</a></h3>
+            <p class="cv-credit">Owner, CORE Robotics Lab. Ongoing, Jan 2026 to present.</p>
+            <p class="cv-tag">A model that writes CAD code, and gets told exactly which step went wrong.</p>
+            <p>I show the model its part after every step. Then a checker can name the first wrong step, and a repair note can say what to fix and what to keep. I report my failures too. A feedback test tied, and a gate I set in advance failed.</p>
+            <p class="cv-sofar"><b>So far</b> With the target shape scoring each attempt, voxel IoU goes from 0.82 (one-shot) to 0.92 (repair) on expert prompts, 200 per group. Repair is ground-truth-assisted, and I have no result without the target.</p>
+        </div>
+    </article>
+    <article class="cv-proj" id="proj-shastra" data-name="Reusing agent work (SHASTRA)" data-hue="teal" data-skills="multi-agent pydantic">
+        <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M6 28h14"/><path class="draw" pathLength="1" style="--i:1" d="M20 28l10-12h18M20 28l10 12h18"/>
+    <circle class="draw" pathLength="1" style="--i:2" cx="48" cy="16" r="3"/><circle class="draw" pathLength="1" style="--i:2" cx="48" cy="40" r="3"/>
+</svg>
+
+        <div>
+            <h3><a href="https://vedaangchopra.live/projects/shastra.html">Reusing agent work (SHASTRA)</a></h3>
+            <p class="cv-credit">Team project, CS 8903, advisor Dr. Alexey Tumanov. Research prototype, Jan 2026 to present.</p>
+            <p class="cv-tag">Turning what AI agents did into maps of their steps.</p>
+            <p>We turn traces into step maps, which are dependency graphs of blocks with capability labels. Then we test whether solutions repeat, so one could be reused as a fixed workflow. This is a question under test, not a result. We also run agents in an environment harness, to measure memory directly.</p>
+            <p class="cv-sofar"><b>So far</b> No reuse finding exists yet. In our agent-gym tests, with its own memory, the Hermes agent passed .583 vs .503 for the stock agent (pass^1, test split, pooled). Memory and harness are not yet separated as the cause.</p>
+        </div>
+    </article>
+    <article class="cv-proj" id="proj-artemis" data-name="Routing each request to the right model (ARTEMIS)" data-hue="amber" data-skills="routing bootstrap">
+        <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M6 28h12M18 28l16-14M18 28h16M18 28l16 14"/>
+    <circle class="draw" pathLength="1" style="--i:1" cx="40" cy="12" r="3"/><circle class="draw" pathLength="1" style="--i:2" cx="41" cy="28" r="5"/><circle class="draw" pathLength="1" style="--i:3" cx="42" cy="44" r="7"/>
+</svg>
+
+        <div>
+            <h3><a href="https://vedaangchopra.live/projects/artemis.html">Routing each request to the right model (ARTEMIS)</a></h3>
+            <p class="cv-credit">Owner, research project. Ongoing, Aug 2025 to present.</p>
+            <p class="cv-tag">Sending each request to the cheapest AI model that can answer it.</p>
+            <p>Build a leakage-corrected benchmark first, so no image is in both train and test. Measure how much a perfect router could gain. Then test whether a learned router captures that gain. It did not beat a per-task lookup table.</p>
+            <p class="cv-sofar"><b>So far</b> A perfect router would gain +16.33 points over the best single model (65.43% vs 49.10%, 10,198 test questions, offline). My learned router reached 50.9% and lost to a per-task lookup at 56.4%.</p>
+        </div>
+    </article>
+    <article class="cv-proj" id="proj-cerberus" data-name="Teaching a vision model to look at less (CERBERUS)" data-hue="violet" data-skills="pytorch clip-sbert matryoshka lora retrieval">
+        <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M8 10h40v36H8zM21 10v36M35 10v36M8 22h40M8 34h40"/>
+    <path class="draw" pathLength="1" style="--i:2" d="M22 23h13v11H22z"/>
+</svg>
+
+        <div>
+            <h3><a href="https://vedaangchopra.live/projects/cerberus.html">Teaching a vision model to look at less (CERBERUS)</a></h3>
+            <p class="cv-credit">Owner, research project. Ongoing, Aug 2025 to present.</p>
+            <p class="cv-tag">Teaching a vision-language model to read only the parts of an image that a question needs.</p>
+            <p>Let the question decide how many pieces to read. The first step is a shared image-and-text space whose vectors can shrink with little loss. That part is built. Choosing patches by question is the next step. It is not built.</p>
+            <p class="cv-sofar"><b>So far</b> Image-to-text recall@5 goes from 62.9 at 128 dimensions to 77.7 at 4096, on a paired PixMo validation set. This is vision-text only. No answer-accuracy result exists for looking at fewer patches.</p>
+        </div>
+    </article>
+    <article class="cv-proj" id="proj-athena" data-name="ATHENA, from idea to storyboard" data-hue="rose" data-skills="langgraph pydantic multi-agent tool-calling">
+        <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M4 18h14v20H4zM21 18h14v20H21zM38 18h14v20H38z"/><path class="draw" pathLength="1" style="--i:1" d="M18 28h3M35 28h3"/>
+</svg>
+
+        <div>
+            <h3><a href="https://vedaangchopra.live/projects/athena.html">ATHENA, from idea to storyboard</a></h3>
+            <p class="cv-credit">Team project, Georgia Tech. Built, being hardened.</p>
+            <p class="cv-tag">From a rough idea to an editable storyboard.</p>
+            <p>One graph of eight steps that remembers what it already made, so a change redoes only what it affects. One language model reads the brief once and writes a plan. Ordinary code then follows the plan, so no model steers the run. A failure in one scene does not stop the others.</p>
+            <p class="cv-sofar"><b>So far</b> I report no metrics. The eight steps, five research tools and resume are built. Image generation and the text-only scene evaluator are partial, and some runs end with placeholders for failed images.</p>
+        </div>
+    </article>
+
+    <h3 class="cv-sub">Smaller and earlier projects</h3>
+    <ul class="cv-small">
+        <li id="proj-ar" data-name="Sign reading for AR glasses" data-skills=""><a href="https://vedaangchopra.live/projects/ar.html">Sign reading for AR glasses</a> <span>Glasses that read signs aloud.</span></li>
+        <li id="proj-finance" data-name="Mutual-fund consensus platform" data-skills="python sql"><a href="https://vedaangchopra.live/projects/finance.html">Mutual-fund consensus platform</a> <span>Do mutual funds agree on what to buy?</span></li>
+        <li id="proj-malware" data-name="Malware detection from memory forensics" data-skills="scikit-learn"><a href="https://vedaangchopra.live/projects/malware.html">Malware detection from memory forensics</a> <span>Can a computer's memory reveal malware?</span></li>
+        <li id="proj-nms" data-name="Neural-Malware-Shield" data-skills="pytorch"><a href="https://vedaangchopra.live/projects/nms.html">Neural-Malware-Shield</a> <span>Graph networks that spot malware.</span></li>
+        <li id="proj-soccer" data-name="RL Soccer" data-skills="pytorch ppo"><a href="https://vedaangchopra.live/projects/soccer.html">RL Soccer</a> <span>A reinforcement-learning soccer team.</span></li>
+    </ul>
+</section>
+
+<section id="training" aria-labelledby="h-train">
+    <h2 id="h-train">Model training</h2>
+    <p class="cv-sum">Runs and code from learning how models are trained, each shown at its true scale.</p>
+    <div class="table-wrap">
+    <table class="cv-train">
+        <thead><tr><th scope="col">What</th><th scope="col">Scale</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+            <tr>
+                <th scope="row"><a href="https://github.com/Vedaang-Chopra/Deep-Learning">Supervised fine-tuning of a 3.09B Qwen model</a><span>Instruction tuning of a Qwen model, bf16, one process.</span></th>
+                <td data-label="Scale">115 steps, single process</td>
+                <td data-label="Result">loss 3.906 to 0.39</td>
+            </tr>
+            <tr>
+                <th scope="row"><a href="https://github.com/Vedaang-Chopra/Deep-Learning">LoRA distillation into Qwen3.5-2B</a><span>A small student learns from a larger teacher through LoRA adapters.</span></th>
+                <td data-label="Scale">300 samples, 417,792 trainable of 1.88B parameters</td>
+                <td data-label="Result">loss 0.41 to 0.163, no eval yet</td>
+            </tr>
+            <tr>
+                <th scope="row"><a href="https://github.com/Vedaang-Chopra/Deep-Learning">Direct preference optimization, implemented from scratch</a><span>The preference loss written by hand, adapted from the LLMs-from-scratch notebook.</span></th>
+                <td data-label="Scale">tutorial scale, about 115 steps</td>
+                <td data-label="Result">val loss 0.693 to about 0.61, reward margin 0 to about 1.9</td>
+            </tr>
+            <tr>
+                <th scope="row"><a href="https://github.com/Vedaang-Chopra/Deep-Learning">Group-relative policy optimization loss from scratch</a><span>The loss written by hand. A math smoke run computes group rewards, advantages and the policy loss.</span></th>
+                <td data-label="Scale">code and a smoke run</td>
+                <td data-label="Result">Code only, no result claimed</td>
+            </tr>
+            <tr>
+                <th scope="row"><a href="https://github.com/Vedaang-Chopra/Deep-Learning">DeepSeek-V3-style mixture-of-experts layer</a><span>Shared and routed experts, group-limited top-k routing, aux-loss-free balancing.</span></th>
+                <td data-label="Scale">code; training run not saved</td>
+                <td data-label="Result">Code only, no result claimed</td>
+            </tr>
+            <tr>
+                <th scope="row"><a href="https://github.com/Vedaang-Chopra/Deep-Learning">Transformer language model from scratch</a><span>I wrote the model, tokenizer, training loop and optimizer on a provided scaffold. Byte-level BPE, RoPE, RMSNorm and grouped-query attention, trained and decoded with a KV cache.</span></th>
+                <td data-label="Scale">29.4M parameters, 3000 steps</td>
+                <td data-label="Result">eval perplexity 5.397, KV-cached decoding 1.669x faster at batch 32</td>
+            </tr>
+            <tr>
+                <th scope="row"><a href="https://github.com/Vedaang-Chopra/Deep-Learning">Trainer and attention variants</a><span>Accelerate, bf16/fp16, gradient accumulation, cosine LR; MHA, GQA, MQA, MLA and sliding-window attention.</span></th>
+                <td data-label="Scale">framework code</td>
+                <td data-label="Result">Code only, no result claimed</td>
+            </tr>
+            <tr>
+                <th scope="row"><a href="https://github.com/Vedaang-Chopra/AI-Security">Refusal LoRA and a jailbreak test</a><span>LoRA SFT of TinyLlama-1.1B-Chat to refuse hazardous-biology questions (WMDP-Bio), then attacked with jailbreaks.</span></th>
+                <td data-label="Scale">863 SFT examples, 96 held out</td>
+                <td data-label="Result">Negative result: jailbreak non-refusal was 44.8% after training vs 45.8% before, so the refusal training barely moved it. Jailbreak success under stronger attacks: counter-prompt 97.9%, many-shot 100% (with 35.4% utility left).</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<section id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <p class="cv-sum cv-pick">Pick a skill to see where I used it.</p>
+    <p class="cv-found" id="cv-found" aria-live="polite"></p>
+    <div class="cv-tier">
+        <h3>Used in my work</h3>
+        <ul>
+            <li><button type="button" data-skill="langgraph" aria-pressed="false">LangGraph</button></li>
+            <li><button type="button" data-skill="pydantic" aria-pressed="false">Pydantic structured generation</button></li>
+            <li><button type="button" data-skill="tool-calling" aria-pressed="false">Tool and function calling</button></li>
+            <li><button type="button" data-skill="agentic-rag" aria-pressed="false">Agentic RAG</button></li>
+            <li><button type="button" data-skill="multi-agent" aria-pressed="false">Multi-agent orchestration</button></li>
+            <li><button type="button" data-skill="evaluation" aria-pressed="false">Evaluation and benchmarking (IoU, Chamfer, Hausdorff)</button></li>
+            <li><button type="button" data-skill="bootstrap" aria-pressed="false">Paired bootstrap</button></li>
+            <li><button type="button" data-skill="pytorch" aria-pressed="false">PyTorch</button></li>
+            <li><button type="button" data-skill="clip-sbert" aria-pressed="false">CLIP and SBERT</button></li>
+            <li><button type="button" data-skill="matryoshka" aria-pressed="false">Matryoshka embeddings</button></li>
+            <li><button type="button" data-skill="retrieval" aria-pressed="false">Cross-modal retrieval (Recall@k)</button></li>
+            <li><button type="button" data-skill="lora" aria-pressed="false">LoRA fine-tuning (CERBERUS 7B only)</button></li>
+            <li><button type="button" data-skill="routing" aria-pressed="false">Model routing</button></li>
+            <li><button type="button" data-skill="scikit-learn" aria-pressed="false">scikit-learn</button></li>
+            <li><button type="button" data-skill="onnx" aria-pressed="false">ONNX Runtime, quantization (self-reported)</button></li>
+            <li><button type="button" data-skill="python" aria-pressed="false">Python</button></li>
+            <li><button type="button" data-skill="go" aria-pressed="false">Go</button></li>
+            <li><button type="button" data-skill="sql" aria-pressed="false">SQL and PostgreSQL</button></li>
+            <li><button type="button" data-skill="opensearch" aria-pressed="false">OpenSearch</button></li>
+        </ul>
+    </div>
+    <div class="cv-tier">
+        <h3>Academic or code only</h3>
+        <ul>
+            <li><button type="button" data-skill="ppo" aria-pressed="false">PPO, DQN, Ray RLlib (academic)</button></li>
+            <li><span>DDP and mixed precision (code paths only, no hardware counts)</span></li>
+        </ul>
+    </div>
+    <div class="cv-tier">
+        <h3>Studied only</h3>
+        <ul>
+            <li><span>Megatron-LM (studied only)</span></li>
+            <li><span>FSDP (studied only)</span></li>
+            <li><span>Pre-training (studied only)</span></li>
+        </ul>
+    </div>
+</section>
+
+<section id="education" aria-labelledby="h-edu">
+    <h2 id="h-edu">Education</h2>
+    <article class="cv-line"><header><h3>Georgia Institute of Technology</h3><p class="cv-dates">Aug 2024 to Dec 2026</p></header><p>M.S. Computer Science, Machine Learning. GPA 3.8/4.0.</p></article>
+    <article class="cv-line"><header><h3>Maharaja Surajmal Institute of Technology</h3><p class="cv-dates">Aug 2016 to Aug 2020</p></header><p>B.Tech. Information Technology. CGPA 8.8/10.0.</p></article>
+</section>
+
+<section id="paper" aria-labelledby="h-paper">
+    <h2 id="h-paper">Paper and patent</h2>
+    <article class="cv-line"><header><h3>Integrating Machine Learning and Memory Forensics for Enhancing Cybersecurity in IoT-Enabled Energy Systems</h3><p class="cv-dates">Accepted</p></header><p>IEEE ICAIA 2026</p></article>
+    <article class="cv-line"><header><h3>Patent PCT/IN2022/058026, distributional-thresholding anomaly detection</h3><p class="cv-dates">Filed, pending</p></header><p>Fortinet</p></article>
+</section>
+
+<section id="tools" aria-labelledby="h-tools">
+    <h2 id="h-tools">Tools I built along the way</h2>
+    <article class="cv-line"><header><h3>ATHENA research server</h3><p class="cv-dates">Built</p></header><p>An MCP server with five research tools (web, page, image, YouTube search and transcripts) usable by any MCP agent.</p></article>
+    <article class="cv-line"><header><h3>SHASTRA label registry and replay</h3><p class="cv-dates">Built, team project</p></header><p>An append-only vocabulary of agent capabilities, and a compiler that turns a task graph into a runnable LangGraph.</p></article>
+    <article class="cv-line"><header><h3>Job-tracking agent</h3><p class="cv-dates">Built</p></header><p>A LangGraph app that reads job email, classifies it, detects referrals, de-duplicates, and writes a spreadsheet and a daily digest.</p></article>
+    <article class="cv-line"><header><h3><a href="https://github.com/Vedaang-Chopra/jobhunt-engine">jobhunt-engine</a></h3><p class="cv-dates">Built</p></header><p>A human-in-the-loop job search system: discovery, scoring, drafting and tracking, with a dashboard.</p></article>
+    <article class="cv-line"><header><h3><a href="https://github.com/Vedaang-Chopra/AI-Coding-System">AI-Coding-System</a></h3><p class="cv-dates">Open source</p></header><p>Shared rules, skills and checkpoints so the same coding standards apply across Claude Code, Codex, Hermes and Pi.</p></article>
+    <article class="cv-line"><header><h3>Personal knowledge compiler</h3><p class="cv-dates">Partial</p></header><p>A local-first knowledge graph builder over notes and wikis. Only the deterministic first milestone is built.</p></article>
+    <p class="cv-note">Numbers come from saved notebooks, logs or CSVs, except Fortinet figures, which are self-reported. Updated December 2026.</p>
 </section>
 
 </div>
-        </main>
+</div>
+    </main>
 
-        <footer>
-            <div class="footer-content">
-                <div class="footer-icons">
-                    <a href="https://github.com/Vedaang-Chopra" target="_blank" class="footer-icon-btn" aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    </a>
-                    <a href="https://linkedin.com/in/vedaang-chopra/" target="_blank" class="footer-icon-btn" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    </a>
-                    <a href="mailto:vedaangchopra@gatech.edu" class="footer-icon-btn" aria-label="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    </a>
-                </div>
-                <div class="footer-links">
-                    <p>&copy; 2026 Vedaang Chopra</p>
-                </div>
-            </div>
-        </footer>
-    </div>
+    <footer class="site-footer">
+        <div class="container">
+            <ul>
+                <li><a href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a></li>
+                <li><a href="https://github.com/Vedaang-Chopra" rel="me">GitHub</a></li>
+                <li><a href="https://linkedin.com/in/vedaang-chopra" rel="me">LinkedIn</a></li>
+<li><a href="https://vedaangchopra.live/feeds/all.atom.xml">RSS</a></li>            </ul>
+            <p>Atlanta, GA &middot; &copy; 2026 Vedaang Chopra</p>
+        </div>
+    </footer>
 
-    <script>
-        const toggleBtn = document.getElementById('theme-toggle');
-        const body = document.body;
-        const icon = toggleBtn.querySelector('.icon');
-
-        // Theme Definitions
-        const themes = ['', 'mint-theme', 'dark-theme', 'sepia-theme'];
-        const icons = ['☀', '🌿', '🌙', '☕'];
-
-        // Load saved theme
-        let currentThemeIndex = 0;
-        const savedTheme = localStorage.getItem('theme');
-        
-        if (savedTheme) {
-            const savedIndex = themes.indexOf(savedTheme);
-            if (savedIndex !== -1) {
-                currentThemeIndex = savedIndex;
-                if (themes[currentThemeIndex]) {
-                    body.classList.add(themes[currentThemeIndex]);
-                }
-                icon.textContent = icons[currentThemeIndex];
-            }
-        }
-
-        toggleBtn.addEventListener('click', () => {
-            // Remove current theme class if it exists
-            if (themes[currentThemeIndex]) {
-                body.classList.remove(themes[currentThemeIndex]);
-            }
-
-            // Cycle to next theme
-            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-
-            // Add new theme class if it exists (not empty string)
-            if (themes[currentThemeIndex]) {
-                body.classList.add(themes[currentThemeIndex]);
-                localStorage.setItem('theme', themes[currentThemeIndex]);
-            } else {
-                localStorage.removeItem('theme');
-            }
-
-            // Update icon
-            icon.textContent = icons[currentThemeIndex];
-        });
-    </script>
+    <script src="https://vedaangchopra.live/theme/js/site.js" defer></script>
 </body>
 </html>

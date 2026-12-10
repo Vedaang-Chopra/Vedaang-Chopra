@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            d.classList.add('js');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        })();
+    </script>
+    <title>Teaching a vision model to look at less (CERBERUS) - Vedaang Chopra</title>
+    <meta name="description" content="Teaching a vision-language model to read only the parts of an image that a question needs." />
+    <meta property="og:title" content="Vedaang Chopra" />
+    <meta property="og:description" content="Teaching a vision-language model to read only the parts of an image that a question needs." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vedaangchopra.live/projects/cerberus.html" />
+    <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
+<link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
+<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/project.css" />
+<script src="https://vedaangchopra.live/theme/js/vis/card.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/mount.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/vis/cerberus.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/cerberus.js" defer></script></head>
+<body data-hue="violet" data-page="project">
+    <a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>    <header class="site-header">
+        <div class="container">
+            <a href="https://vedaangchopra.live/" class="site-brand">
+                <img src="https://vedaangchopra.live/images/profile.png" alt="" width="28" height="28">
+                <span>Vedaang Chopra</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="https://vedaangchopra.live/projects.html" aria-current="page">Work</a>
+                <a href="https://vedaangchopra.live/writing.html">Writing</a>
+                <a href="https://vedaangchopra.live/resume.html">Resume</a>
+                <a href="https://vedaangchopra.live/#about">About</a>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: auto. Switch to light">
+                    <span class="sr-only">Theme</span>
+                    <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                    <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+<article class="pj pj--sticky">
+    <header class="pj-head">
+        <p class="eyebrow"><a href="https://vedaangchopra.live/projects.html">Work</a> &middot; Project 4 of 10</p>
+        <h1>Teaching a vision model to look at less (CERBERUS)</h1>
+        <p class="lede">Teaching a vision-language model to read only the parts of an image that a question needs.</p>
+        <ul class="pj-meta">
+            <li><span class="status" data-status="running">Ongoing</span></li>
+            <li><span class="pj-k">Credit</span> Owner, research project</li>
+<li><span class="pj-k">Dates</span> Aug 2025 to present</li>            <li><a class="btn-ghost" href="https://github.com/Vedaang-Chopra/CEREBRUS">Code</a></li>
+        </ul>
+    </header>
+
+    <aside class="tldr" aria-label="Summary">
+        <p><b>Problem.</b> Most vision-language models cut every image into the same number of pieces, whatever you ask.</p>
+        <p><b>Idea.</b> Let the question decide how many pieces to read.</p>
+        <p><b>Result, with its caveat.</b> Image-to-text recall@5 goes from 62.9 at 128 dimensions to 77.7 at 4096, on a paired PixMo validation set. This is vision-text only. No answer-accuracy result exists for looking at fewer patches.</p>
+    </aside>
+
+    <div class="pj-flow">
+<figure class="figure pj-fig pj-cer" data-hero="cerberus" data-r5='[{&#34;dim&#34;: &#34;128&#34;, &#34;i2t&#34;: 62.9, &#34;i2t_shown&#34;: &#34;62.9&#34;, &#34;t2i&#34;: 64.0, &#34;t2i_shown&#34;: &#34;64.0&#34;}, {&#34;dim&#34;: &#34;512&#34;, &#34;i2t&#34;: 73.7, &#34;i2t_shown&#34;: &#34;73.7&#34;, &#34;t2i&#34;: 74.9, &#34;t2i_shown&#34;: &#34;74.9&#34;}, {&#34;dim&#34;: &#34;4096&#34;, &#34;i2t&#34;: 77.68, &#34;i2t_shown&#34;: &#34;77.7&#34;, &#34;t2i&#34;: 77.55, &#34;t2i_shown&#34;: &#34;77.6&#34;}]'>
+    <svg viewBox="0 0 406 308" role="img" aria-labelledby="ce-t ce-d" class="pj-svg">
+        <title id="ce-t">An image cut into 6 by 8 patches</title>
+        <desc id="ce-d">Forty-eight patches. Choosing a question lights the patches that question needs. This is an illustration, not model output.</desc>
+        <rect class="ce-cell" data-rc="0,0" x="8" y="8" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="0,1" x="57" y="8" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="0,2" x="106" y="8" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="0,3" x="155" y="8" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="0,4" x="204" y="8" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="0,5" x="253" y="8" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="0,6" x="302" y="8" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="0,7" x="351" y="8" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="1,0" x="8" y="57" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="1,1" x="57" y="57" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="1,2" x="106" y="57" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="1,3" x="155" y="57" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="1,4" x="204" y="57" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="1,5" x="253" y="57" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="1,6" x="302" y="57" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="1,7" x="351" y="57" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="2,0" x="8" y="106" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="2,1" x="57" y="106" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="2,2" x="106" y="106" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="2,3" x="155" y="106" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="2,4" x="204" y="106" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="2,5" x="253" y="106" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="2,6" x="302" y="106" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="2,7" x="351" y="106" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="3,0" x="8" y="155" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="3,1" x="57" y="155" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="3,2" x="106" y="155" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="3,3" x="155" y="155" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="3,4" x="204" y="155" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="3,5" x="253" y="155" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="3,6" x="302" y="155" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="3,7" x="351" y="155" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="4,0" x="8" y="204" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="4,1" x="57" y="204" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="4,2" x="106" y="204" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="4,3" x="155" y="204" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="4,4" x="204" y="204" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="4,5" x="253" y="204" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="4,6" x="302" y="204" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="4,7" x="351" y="204" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="5,0" x="8" y="253" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="5,1" x="57" y="253" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="5,2" x="106" y="253" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="5,3" x="155" y="253" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="5,4" x="204" y="253" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="5,5" x="253" y="253" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="5,6" x="302" y="253" width="46" height="46" rx="3"/>
+        <rect class="ce-cell" data-rc="5,7" x="351" y="253" width="46" height="46" rx="3"/>
+    </svg>
+    <p class="pj-label">Illustration. Pick a question.</p>
+    <ul class="pj-chips ce-q" role="group" aria-label="Example questions">
+        <li><button type="button" class="chip" aria-pressed="true" data-cells='[[1, 5], [1, 6], [2, 5], [2, 6]]'>What colour is the sign?</button></li>
+        <li><button type="button" class="chip" aria-pressed="false" data-cells='[[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7]]'>Is it raining?</button></li>
+        <li><button type="button" class="chip" aria-pressed="false" data-cells='[[3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [4, 1], [4, 2], [4, 3], [4, 4], [4, 5]]'>How many people are on the street?</button></li>
+        <li><button type="button" class="chip" aria-pressed="false" data-cells='&#34;all&#34;'>Describe the whole scene.</button></li>
+    </ul>
+    <p class="pj-read ce-patches" aria-live="polite"></p>
+    <hr class="hairline">
+    <p class="pj-label">Real result. Shrink the vector.</p>
+    <label class="ce-slider">Vector size: <output class="mono ce-dim">4096</output> dimensions
+        <input type="range" min="0" max="2" step="1" value="2" aria-describedby="ce-r5">
+    </label>
+    <ul class="pj-bars ce-r5-bars">
+        <li class="k-win"><span class="bl">Image to text</span><span class="track" aria-hidden="true"><span class="fill ce-i2t"></span></span><span class="bv mono ce-i2t-v"></span></li>
+        <li class="k-win"><span class="bl">Text to image</span><span class="track" aria-hidden="true"><span class="fill ce-t2i"></span></span><span class="bv mono ce-t2i-v"></span></li>
+    </ul>
+    <p class="pj-read" id="ce-r5" aria-live="polite"></p>
+    <figcaption>Patch lighting is an illustration of the idea. The question-aware patch step is not built. The recall bars are real: recall@5 on a paired PixMo validation set, vision-text only, sample size not recorded. The slider changes vector size, not the number of patches.</figcaption>
+</figure>
+
+        <div class="pj-body">
+            <section class="pj-sec" aria-labelledby="h-problem">
+                <h2 id="h-problem">The problem</h2>
+                <p>Most vision-language models cut every image into the same number of pieces, whatever you ask. They read hundreds of tokens even when the question needs one small region. That is slow and costly.</p>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-idea">
+                <h2 id="h-idea">The idea</h2>
+                <p>Let the question decide how many pieces to read. The first step is a shared image-and-text space whose vectors can shrink with little loss. That part is built. Choosing patches by question is the next step. It is not built.</p>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-mech">
+                <h2 id="h-mech">How it works</h2>
+                <ol class="pj-steps">
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Frozen CLIP image encoder and sentence text encoder</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Learned attention pooling into one shared 4096-dimension space</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Matryoshka nested sizes from 4096 down to 128 dimensions <small>Shrinks the vector, not the number of patches.</small></span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Contrastive alignment on PixMo image-caption pairs</span></li>
+                    <li><span class="pj-chip" data-st="negative"><span class="pj-glyph" aria-hidden="true"></span>Tried, did not work</span> <span class="pj-step">Perceiver compression of image tokens <small>Retrieval stayed near random.</small></span></li>
+                    <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Qwen decoder with LoRA reading the aligned tokens <small>One 7B run, training loss only, no held-out answer metric yet.</small></span></li>
+                    <li><span class="pj-chip" data-st="proposed"><span class="pj-glyph" aria-hidden="true"></span>Proposed</span> <span class="pj-step">Question-conditioned choice of how many patches to keep</span></li>
+                </ol>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-walk">
+                <h2 id="h-walk">Walkthrough</h2>
+                <figure class="figure pj-walk">
+                    <div class="rs-vis" data-vis="cerberus" role="group" aria-label="Interactive walkthrough: Teaching a vision model to look at less (CERBERUS)">
+                        <script type="application/json" class="rs-vis-data">{"card": {"early": {"bars": [{"label": "4096 (baseline)", "shown": "77.7%", "value": 77.7}, {"kind": "ours", "label": "512", "shown": "73.7%", "value": 73.7}, {"kind": "ours", "label": "128", "shown": "62.9%", "value": 62.9}], "caveat": "Tried and did not work: Perceiver-style compression gave near-random retrieval (0.201% image-to-text recall@5), so attention pooling was kept. The root cause is not established.", "max": 100, "notShown": "any answer-accuracy, speed or cost result for looking at fewer patches.", "title": "Early alignment results, not the question-aware step. Image-to-text recall@5 (right caption in top five) on a paired PixMo validation set, by vector length.", "unit": "Shrinks the vector length, not the number of image patches. Sample size N was not recorded in the saved results."}, "flow": {"nodes": [{"label": "Image", "sub": "input photo"}, {"label": "Resize and embed", "sub": "Built"}, {"label": "Pick parts to keep", "sub": "Proposed, not built"}, {"label": "Answer", "sub": "language model"}], "note": "Built: a frozen image model and a learned layer turn pictures into shrinkable vectors. Proposed: a question-aware step that decides which parts of the image to keep. A Qwen decoder with LoRA is Partial: one run, training loss only."}, "problem": {"line": "Vision-language models read a whole image as hundreds of tokens, even when the question needs one small region. This project is ongoing.", "strip": [{"text": "Photo and a question"}, {"text": "Photo cut into hundreds of pieces", "tone": "bad"}, {"text": "Model reads every piece", "tone": "bad"}, {"text": "Slow and costly"}]}}, "figure": {"alt": "Line chart of retrieval recall at 5 against vector length from 128 to 4096. The attention-pooling lines rise from about 63 percent to about 78 percent. The Perceiver lines stay near zero.", "img": "/images/resume/cerberus_retrieval_r5_by_dim.webp"}, "grid": {"cols": 8, "rows": 6, "sign": [[1, 5], [1, 6], [2, 5], [2, 6]]}, "label": "CERBERUS: teaching a vision model to look at less"}</script>
+                    </div>
+                    <figcaption>Interactive walkthrough of Teaching a vision model to look at less (CERBERUS). Each part is marked built, partial, proposed or tried and did not work.</figcaption>
+                </figure>
+            </section>
+
+
+            <section class="pj-sec" aria-labelledby="h-results">
+                <h2 id="h-results">Results</h2>
+<article class="pj-card reveal" id="card-cerberus-r5">
+    <h3>CERBERUS retrieval, recall@5</h3>
+    <p class="pj-headline"><b class="mono">62.9 → 77.7</b> <span>image-to-text R@5, 128-d vs 4096-d</span></p>
+    <div class="pj-group" role="group" aria-label="CERBERUS retrieval, recall@5, Image to text">
+    <p class="pj-glabel">Image to text</p>
+    <ul class="pj-bars">
+        <li class="k-base">
+            <span class="bl">128-d<span class="sr-only">, baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:62.9%"></span></span>
+            <span class="bv mono">62.9</span>
+        </li>
+        <li class="k-plain">
+            <span class="bl">512-d<span class="sr-only">, comparison</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:73.7%"></span></span>
+            <span class="bv mono">73.7</span>
+        </li>
+        <li class="k-win">
+            <span class="bl">4096-d<span class="sr-only">, beat the baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:77.7%"></span></span>
+            <span class="bv mono">77.7</span>
+        </li>
+    </ul>
+</div>
+<div class="pj-group" role="group" aria-label="CERBERUS retrieval, recall@5, Text to image">
+    <p class="pj-glabel">Text to image</p>
+    <ul class="pj-bars">
+        <li class="k-base">
+            <span class="bl">128-d<span class="sr-only">, baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:64.0%"></span></span>
+            <span class="bv mono">64.0</span>
+        </li>
+        <li class="k-plain">
+            <span class="bl">512-d<span class="sr-only">, comparison</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:74.9%"></span></span>
+            <span class="bv mono">74.9</span>
+        </li>
+        <li class="k-win">
+            <span class="bl">4096-d<span class="sr-only">, beat the baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:77.5%"></span></span>
+            <span class="bv mono">77.6</span>
+        </li>
+    </ul>
+</div>
+<p class="pj-unit">Unit: recall@5, percent.</p>
+
+    <dl class="pj-facts">
+        <div><dt>Baseline</dt><dd>The same model truncated to 128 dimensions</dd></div>
+        <div><dt>Sample size</dt><dd>paired PixMo validation set</dd></div>
+        <div><dt>Setting</dt><dd>Frozen CLIP ViT-L/14 image tower and sentence encoder with Matryoshka prefixes and InfoNCE. Attention model.</dd></div>
+    </dl>
+    <p class="pj-caveat"><b>Caveat.</b> Vision-text only. No held-out QA metric exists. Retrieval numbers are on the validation set.</p>
+</article>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-neg">
+                <h2 id="h-neg">What did not work</h2>
+                <ul class="pj-neg">
+<li>Perceiver compression of image tokens. Retrieval stayed near random.</li>                </ul>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-limits">
+                <h2 id="h-limits">Limits and confidence</h2>
+                <ul><li>Question-aware patch choice, the main idea, is not built.</li><li>Vision-text only. The audio and fusion work was dropped.</li><li>No held-out question-answering metric exists. Retrieval numbers are on the validation set, and the sample size was not recorded.</li><li>The shrink is in vector size, not in the number of patches.</li><li>Compressing image tokens with a Perceiver gave near-random retrieval, and I do not know why.</li></ul>
+                <p class="pj-conf"><b>Confidence.</b> Medium on the retrieval curve. None yet on the main idea, because it is untested.</p>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-figs">
+                <h2 id="h-figs">Figures from my notebooks</h2>
+                <figure class="figure pj-nbfig">
+                    <div class="pj-pair">
+                        <img src="https://vedaangchopra.live/images/resume/cerberus_retrieval_r5_by_dim.webp" alt="Line chart of image-to-text and text-to-image Recall@5 versus embedding dimension 128 to 4096 for attention and perceiver aligners." loading="lazy" decoding="async">
+                    </div>
+                    <figcaption>Recall@5 on paired PixMo validation data rises from about 63 percent at 128 dimensions to about 77.7 percent at 4096 for image-to-text retrieval for the attention model, while the perceiver variant stays near zero.</figcaption>
+                </figure>
+                <figure class="figure pj-nbfig">
+                    <div class="pj-pair">
+                        <img src="https://vedaangchopra.live/images/resume/cerberus_tsne_alignment.webp" alt="Two t-SNE scatter plots of image and text embeddings: attention aligner interleaved, perceiver aligner in two separate clusters." loading="lazy" decoding="async">
+                    </div>
+                    <figcaption>Qualitative t-SNE of image and text embeddings from the vision-text alignment notebook, where the attention model interleaves modalities and the perceiver variant does not. Illustration, not a measurement.</figcaption>
+                </figure>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-skills">
+                <h2 id="h-skills">Skills used</h2>
+                <ul class="pj-chips"><li class="chip">PyTorch</li><li class="chip">CLIP and SBERT</li><li class="chip">Matryoshka embeddings</li><li class="chip">LoRA fine-tuning (CERBERUS 7B only)</li><li class="chip">Cross-modal retrieval (Recall@k)</li></ul>
+            </section>
+        </div>
+    </div>
+
+    <nav class="pj-nav" aria-label="Other projects">
+        <a href="https://vedaangchopra.live/projects/artemis.html" rel="prev"><small>Previous</small>Routing each request to the right model (ARTEMIS)</a>
+        <a href="https://vedaangchopra.live/projects/athena.html" rel="next"><small>Next</small>ATHENA, from idea to storyboard</a>
+    </nav>
+</article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <ul>
+                <li><a href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a></li>
+                <li><a href="https://github.com/Vedaang-Chopra" rel="me">GitHub</a></li>
+                <li><a href="https://linkedin.com/in/vedaang-chopra" rel="me">LinkedIn</a></li>
+<li><a href="https://vedaangchopra.live/feeds/all.atom.xml">RSS</a></li>            </ul>
+            <p>Atlanta, GA &middot; &copy; 2026 Vedaang Chopra</p>
+        </div>
+    </footer>
+
+    <script src="https://vedaangchopra.live/theme/js/site.js" defer></script>
+</body>
+</html>

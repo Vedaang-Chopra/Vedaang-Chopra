@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            d.classList.add('js');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        })();
+    </script>
+    <title>Verifying an agent step by step (CAD) - Vedaang Chopra</title>
+    <meta name="description" content="A model that writes CAD code, and gets told exactly which step went wrong." />
+    <meta property="og:title" content="Vedaang Chopra" />
+    <meta property="og:description" content="A model that writes CAD code, and gets told exactly which step went wrong." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vedaangchopra.live/projects/cad.html" />
+    <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
+<link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
+<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/project.css" />
+<script src="https://vedaangchopra.live/theme/js/vis/card.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/mount.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/vis/cad.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/cad.js" defer></script></head>
+<body data-hue="blue" data-page="project">
+    <a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>    <header class="site-header">
+        <div class="container">
+            <a href="https://vedaangchopra.live/" class="site-brand">
+                <img src="https://vedaangchopra.live/images/profile.png" alt="" width="28" height="28">
+                <span>Vedaang Chopra</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="https://vedaangchopra.live/projects.html" aria-current="page">Work</a>
+                <a href="https://vedaangchopra.live/writing.html">Writing</a>
+                <a href="https://vedaangchopra.live/resume.html">Resume</a>
+                <a href="https://vedaangchopra.live/#about">About</a>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: auto. Switch to light">
+                    <span class="sr-only">Theme</span>
+                    <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                    <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+<article class="pj pj--acts">
+    <header class="pj-head">
+        <p class="eyebrow"><a href="https://vedaangchopra.live/projects.html">Work</a> &middot; Project 1 of 10</p>
+        <h1>Verifying an agent step by step (CAD)</h1>
+        <p class="lede">A model that writes CAD code, and gets told exactly which step went wrong.</p>
+        <ul class="pj-meta">
+            <li><span class="status" data-status="running">Ongoing</span></li>
+            <li><span class="pj-k">Credit</span> Owner, CORE Robotics Lab</li>
+<li><span class="pj-k">Dates</span> Jan 2026 to present</li>            <li><a class="btn-ghost" href="https://github.com/Vedaang-Chopra/CAD-Physics">Code</a></li>
+        </ul>
+    </header>
+
+    <aside class="tldr" aria-label="Summary">
+        <p><b>Problem.</b> Language models often write CAD code that runs but builds the wrong part.</p>
+        <p><b>Idea.</b> I show the model its part after every step.</p>
+        <p><b>Result, with its caveat.</b> With the target shape scoring each attempt, voxel IoU goes from 0.82 (one-shot) to 0.92 (repair) on expert prompts, 200 per group. Repair is ground-truth-assisted, and I have no result without the target.</p>
+    </aside>
+
+    <div class="pj-flow">
+<figure class="figure pj-fig pj-cad" data-hero="cad">
+    <div class="pj-cad-grid">
+        <svg viewBox="0 0 260 240" role="img" aria-labelledby="cad-t cad-d" class="pj-svg">
+            <title id="cad-t">The repair loop</title>
+            <desc id="cad-d">A ring of four steps: generate code, execute it, compare the part with the target, repair. It repeats for at most three turns and keeps the best result.</desc>
+            <circle class="ring draw" cx="130" cy="120" r="82" pathLength="1" fill="none" stroke="var(--p)" stroke-width="1.5"/>
+<circle class="flow-dot" r="3.5" fill="var(--p)" style="--path: path('M130 38 A82 82 0 0 1 130 202 A82 82 0 0 1 130 38'); --i: 0"/><circle class="flow-dot" r="3.5" fill="var(--p)" style="--path: path('M130 38 A82 82 0 0 1 130 202 A82 82 0 0 1 130 38'); --i: 1"/><circle class="flow-dot" r="3.5" fill="var(--p)" style="--path: path('M130 38 A82 82 0 0 1 130 202 A82 82 0 0 1 130 38'); --i: 2"/>            <g class="cd-nodes" font-family="var(--font-ui)" font-size="11" text-anchor="middle">
+                <g class="cd-node on"><rect x="88" y="23" width="84" height="30" rx="6"/><text x="130" y="42">1 Generate</text></g>
+                <g class="cd-node"><rect x="170" y="105" width="84" height="30" rx="6"/><text x="212" y="124">2 Execute</text></g>
+                <g class="cd-node"><rect x="88" y="187" width="84" height="30" rx="6"/><text x="130" y="206">3 Compare</text></g>
+                <g class="cd-node"><rect x="6" y="105" width="84" height="30" rx="6"/><text x="48" y="124">4 Repair</text></g>
+            </g>
+            <text class="cd-turn" x="130" y="112" text-anchor="middle" font-family="var(--font-ui)" font-size="13" font-weight="600" fill="currentColor">Turn 1</text>
+            <text x="130" y="127" text-anchor="middle" font-family="var(--font-ui)" font-size="9.5" fill="var(--ink-3)">at most 3 turns</text>
+            <text x="130" y="139" text-anchor="middle" font-family="var(--font-ui)" font-size="9.5" fill="var(--ink-3)">keeps the best</text>
+        </svg>
+        <div class="pj-cad-iou">
+            <p class="pj-glabel">Expert prompts, voxel IoU</p>
+            <ul class="pj-bars">
+                <li class="k-base"><span class="bl">One-shot</span><span class="track" aria-hidden="true"><span class="fill" style="width:82.3%"></span></span><span class="bv mono">0.82</span></li>
+                <li class="k-plain"><span class="bl">Self-debug</span><span class="track" aria-hidden="true"><span class="fill" style="width:86.3%"></span></span><span class="bv mono">0.86</span></li>
+                <li class="k-win"><span class="bl">Agentic repair</span><span class="track" aria-hidden="true"><span class="fill" style="width:91.6%"></span></span><span class="bv mono">0.92</span></li>
+            </ul>
+            <p class="pj-tag">Ground-truth-assisted: the target shape scores each attempt.</p>
+        </div>
+    </div>
+    <p class="pj-ctl"><button type="button" class="btn-ghost cd-step">Step the loop</button> <span class="sr-only cd-live" aria-live="polite"></span></p>
+    <figcaption>The model writes CAD code, runs it, compares the part with the target and repairs it, for at most 3 turns. Repair lifts voxel IoU from 0.82 to 0.92 with the same frozen model, 200 prompts per group. The target shape guides repair, so this is not a result without it.</figcaption>
+</figure>
+
+        <div class="pj-body">
+<div class="pj-act" id="act-1">
+    <p class="eyebrow">Act 1</p>
+    <p class="pj-actline">It runs, but it is wrong.</p>
+                <section class="pj-sec" aria-labelledby="h-problem">
+                <h2 id="h-problem">The problem</h2>
+                <p>Language models often write CAD code that runs but builds the wrong part. A score says the part is wrong. It does not say where. I never retrain the model. Only the feedback it reads changes.</p>
+            </section>
+            <section class="pj-sec" aria-labelledby="h-idea">
+                <h2 id="h-idea">The idea</h2>
+                <p>I show the model its part after every step. Then a checker can name the first wrong step, and a repair note can say what to fix and what to keep. I report my failures too. A feedback test tied, and a gate I set in advance failed.</p>
+            </section>
+
+</div>
+<div class="pj-act" id="act-2">
+    <p class="eyebrow">Act 2</p>
+    <p class="pj-actline">Find the first bad step.</p>
+                <section class="pj-sec" aria-labelledby="h-mech">
+                <h2 id="h-mech">How it works</h2>
+                <ol class="pj-steps">
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">The model writes CadQuery and the code runs in a sandbox</span></li>
+                    <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Intermediate representation: a feature tree plus the solid after each operation <small>Fixes are done, the experiment is pending.</small></span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Outcome check of the final part against the target</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Process verifier: a verdict for every operation, correct, first error or inherited <small>Tested on hand-made faults, not yet on real model errors.</small></span></li>
+                    <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Repair packet: what is wrong, where, how to fix it, what to keep</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Bounded repair loop, up to 3 turns, keeping the best result <small>Currently guided by the ground-truth shape.</small></span></li>
+                    <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Learn repair cards from labelled training samples <small>Works offline and in tests.</small></span></li>
+                    <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Reuse cards in later runs <small>Not wired into the live loop yet.</small></span></li>
+                    <li><span class="pj-chip" data-st="proposed"><span class="pj-glyph" aria-hidden="true"></span>Proposed</span> <span class="pj-step">Repair without the ground-truth shape <small>One small pilot only.</small></span></li>
+                </ol>
+            </section>
+            <section class="pj-sec" aria-labelledby="h-walk">
+                <h2 id="h-walk">Walkthrough</h2>
+                <figure class="figure pj-walk">
+                    <div class="rs-vis" data-vis="cad" role="group" aria-label="Interactive walkthrough: Verifying an agent step by step (CAD)">
+                        <script type="application/json" class="rs-vis-data">{"card": {"early": {"bars": [{"label": "Single-shot", "shown": "40 of 200", "value": 40}, {"label": "Self-debug", "shown": "14 of 200", "value": 14}, {"kind": "ours", "label": "Repair", "shown": "6 of 200", "value": 6}], "caveat": "In an earlier repair check, only 1 of 12 successful runs was earned by repair; 11 were already correct on the first try.", "max": 200, "notShown": "repair checked on real model errors.", "title": "Non-expert prompts where the system\u0027s part failed completely (overlap 0), out of the same 200 prompts. Fewer is better.", "unit": "Overlap is IoU: how much of the built part and the target share space, from 0 (none) to 1 (identical)."}, "flow": {"loop": "try again a few times, keep the best", "nodes": [{"label": "Generate code", "sub": "language model"}, {"label": "Run and score", "sub": "the only judge"}, {"isNew": true, "label": "Record shape after each step", "sub": "new"}, {"isNew": true, "label": "Find first bad step", "sub": "new"}, {"isNew": true, "label": "Repair note + skill card", "sub": "new"}], "note": "The model is never retrained; only the feedback it reads changes. Step check: Built, tested on hand-made faults only. Skill cards: Partial. Repair is scored against the true shape."}, "problem": {"line": "Model-written design code can run yet build the wrong 3D part. Scoring only the finished part says it is wrong, not which step.", "strip": [{"text": "A language model writes code for a 3D part"}, {"text": "The code runs", "tone": "ok"}, {"text": "The part has the wrong shape", "tone": "bad"}, {"text": "A final score says wrong, not which step", "tone": "bad"}]}}, "compare": {"groups": [{"label": "Expert prompts", "rows": [[0.8227, 142], [0.8633, 154], [0.9163, 163]]}, {"label": "Non-expert prompts", "rows": [[0.5688, 75], [0.6478, 83], [0.699, 94]]}], "n": 200, "systems": ["Single-shot", "Self-debug", "Repair"]}, "find": {"iou": 0.283, "sample": "00999374", "steps": [{"g": "workplane(\u0027XY\u0027)", "mg": null, "mt": null, "op": "Pick a drawing plane", "state": "none", "t": "workplane(\u0027XY\u0027)"}, {"g": "polyline(pts)", "mg": null, "mt": null, "op": "Draw the outline", "state": "none", "t": "polyline(pts)"}, {"g": "close()", "mg": null, "mt": null, "op": "Close the outline", "state": "none", "t": "close()"}, {"fg": 6, "ft": 6, "g": "extrude(0.493701)", "mg": 0, "mt": 0, "op": "Push it up into a block", "state": "same", "t": "extrude(extrude)"}, {"g": "workplane(\u0027XY\u0027)", "mg": 0, "mt": 0, "op": "Pick a new drawing plane", "state": "same", "t": "workplane(\u0027XY\u0027)"}, {"base": 0, "fg": 6, "ft": 6, "g": "box(0.1323, 0.78659, 0.203642)", "mg": 1, "mt": 1, "op": "Make the handle box", "state": "same", "t": "box(0.1323, 0.78659, 0.203642)"}, {"base": 0, "fg": 6, "ft": 6, "g": "rotate((0, 0, 0), (0, 0, 1), -41.7)", "mg": 3, "mt": 2, "op": "Turn the handle", "state": "first", "t": "rotate((0, 0, 1), (0, 0, 0), -41.7)"}, {"base": 0, "fg": 6, "ft": 6, "g": "translate((0.223543, -0.361526, 0.301748))", "mg": 5, "mt": 4, "op": "Move the handle into place", "state": "carried", "t": "translate((0.223543, -0.361526, 0.301748))"}, {"fg": 12, "ft": 11, "g": "union(prism)", "mg": 7, "mt": 6, "op": "Join the handle to the block", "state": "carried", "t": "union(handle)"}], "verdicts": {"rows": [{"g": "sketch plane XZ", "note": "plane differs", "t": "sketch plane XY", "v": "cause"}, {"g": "first plate", "note": "local IoU 0.15", "t": "first plate", "v": "replaced"}, {"g": "second plate", "note": "local IoU 0.00", "t": "second plate", "v": "inherited"}, {"g": "join", "note": "local IoU 0.07", "t": "join", "v": "inherited"}, {"g": "no match", "note": "", "t": "move the plate", "v": "missing"}, {"g": "no match", "note": "", "t": "move, then turn 90 degrees", "v": "missing"}], "sample": "00002221"}}, "meshes": [{"f": [4, 1, 0, 4, 5, 1, 6, 5, 4, 6, 7, 5, 2, 7, 6, 2, 3, 7, 0, 3, 2, 0, 1, 3, 2, 4, 0, 6, 4, 2, 3, 1, 5, 7, 3, 5], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, -0.216, -0.0717, 0.0, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.4937, -0.216, -0.0717, 0.4937, 0.0553, -0.1572, 0.4937, 0.0553, -0.1572, 0.0, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937, 0.0553, -0.1572, 0.4937, 0.2963, 0.1817, 0.4937, 0.0001, 0.1208, 0.0, 0.2963, 0.1817, 0.0, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.0001, 0.1208, 0.4937, 0.2963, 0.1817, 0.4937, -0.216, -0.0717, 0.0, 0.0001, 0.1208, 0.0, -0.216, -0.0717, 0.4937, 0.0001, 0.1208, 0.4937], "v": [-0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.4937, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937]}, {"f": [1, 2, 0, 1, 3, 2, 5, 4, 6, 5, 6, 7, 5, 0, 4, 5, 1, 0, 7, 6, 2, 7, 2, 3, 6, 0, 2, 6, 4, 0, 7, 3, 1, 7, 1, 5], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.0662, -0.3933, -0.1018, -0.0662, 0.3933, -0.1018, -0.0662, -0.3933, -0.1018, -0.0662, -0.3933, 0.1018, -0.0662, -0.3933, 0.1018, -0.0662, 0.3933, 0.1018, -0.0662, 0.3933, -0.1018, -0.0662, 0.3933, 0.1018, 0.0662, -0.3933, -0.1018, 0.0662, -0.3933, 0.1018, 0.0662, -0.3933, -0.1018, 0.0662, 0.3933, -0.1018, 0.0662, 0.3933, -0.1018, 0.0662, 0.3933, 0.1018, 0.0662, -0.3933, 0.1018, 0.0662, 0.3933, 0.1018, -0.0662, -0.3933, -0.1018, 0.0662, -0.3933, -0.1018, -0.0662, -0.3933, 0.1018, 0.0662, -0.3933, 0.1018, -0.0662, 0.3933, -0.1018, 0.0662, 0.3933, -0.1018, -0.0662, 0.3933, 0.1018, 0.0662, 0.3933, 0.1018], "v": [-0.0662, -0.3933, -0.1018, -0.0662, -0.3933, 0.1018, -0.0662, 0.3933, -0.1018, -0.0662, 0.3933, 0.1018, 0.0662, -0.3933, -0.1018, 0.0662, -0.3933, 0.1018, 0.0662, 0.3933, -0.1018, 0.0662, 0.3933, 0.1018]}, {"f": [5, 0, 4, 5, 1, 0, 7, 6, 2, 7, 2, 3, 7, 4, 6, 7, 5, 4, 3, 2, 0, 3, 0, 1, 2, 4, 0, 2, 6, 4, 3, 1, 5, 3, 5, 7], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.311, 0.2496, -0.1018, 0.2122, -0.3377, -0.1018, 0.2122, -0.3377, -0.1018, 0.2122, -0.3377, 0.1018, -0.311, 0.2496, 0.1018, 0.2122, -0.3377, 0.1018, -0.311, 0.2496, -0.1018, -0.311, 0.2496, 0.1018, 0.311, -0.2496, -0.1018, 0.311, -0.2496, 0.1018, -0.2122, 0.3377, -0.1018, 0.311, -0.2496, -0.1018, -0.2122, 0.3377, -0.1018, -0.2122, 0.3377, 0.1018, -0.2122, 0.3377, 0.1018, 0.311, -0.2496, 0.1018, 0.2122, -0.3377, -0.1018, 0.311, -0.2496, -0.1018, 0.2122, -0.3377, 0.1018, 0.311, -0.2496, 0.1018, -0.311, 0.2496, -0.1018, -0.2122, 0.3377, -0.1018, -0.311, 0.2496, 0.1018, -0.2122, 0.3377, 0.1018], "v": [-0.311, 0.2496, -0.1018, -0.311, 0.2496, 0.1018, -0.2122, 0.3377, -0.1018, -0.2122, 0.3377, 0.1018, 0.2122, -0.3377, -0.1018, 0.2122, -0.3377, 0.1018, 0.311, -0.2496, -0.1018, 0.311, -0.2496, 0.1018]}, {"f": [1, 4, 0, 1, 5, 4, 3, 2, 6, 3, 6, 7, 3, 0, 2, 3, 1, 0, 7, 6, 4, 7, 4, 5, 6, 0, 4, 6, 2, 0, 7, 5, 1, 7, 1, 3], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.311, -0.2496, -0.1018, 0.2122, 0.3377, -0.1018, -0.311, -0.2496, -0.1018, -0.311, -0.2496, 0.1018, -0.311, -0.2496, 0.1018, 0.2122, 0.3377, 0.1018, 0.2122, 0.3377, -0.1018, 0.2122, 0.3377, 0.1018, -0.2122, -0.3377, -0.1018, -0.2122, -0.3377, 0.1018, -0.2122, -0.3377, -0.1018, 0.311, 0.2496, -0.1018, 0.311, 0.2496, -0.1018, 0.311, 0.2496, 0.1018, -0.2122, -0.3377, 0.1018, 0.311, 0.2496, 0.1018, -0.311, -0.2496, -0.1018, -0.2122, -0.3377, -0.1018, -0.311, -0.2496, 0.1018, -0.2122, -0.3377, 0.1018, 0.2122, 0.3377, -0.1018, 0.311, 0.2496, -0.1018, 0.2122, 0.3377, 0.1018, 0.311, 0.2496, 0.1018], "v": [-0.311, -0.2496, -0.1018, -0.311, -0.2496, 0.1018, -0.2122, -0.3377, -0.1018, -0.2122, -0.3377, 0.1018, 0.2122, 0.3377, -0.1018, 0.2122, 0.3377, 0.1018, 0.311, 0.2496, -0.1018, 0.311, 0.2496, 0.1018]}, {"f": [5, 0, 4, 5, 1, 0, 7, 6, 2, 7, 2, 3, 7, 4, 6, 7, 5, 4, 3, 2, 0, 3, 0, 1, 2, 4, 0, 2, 6, 4, 3, 1, 5, 3, 5, 7], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.0875, -0.1119, 0.1999, 0.4358, -0.6992, 0.1999, 0.4358, -0.6992, 0.1999, 0.4358, -0.6992, 0.4036, -0.0875, -0.1119, 0.4036, 0.4358, -0.6992, 0.4036, -0.0875, -0.1119, 0.1999, -0.0875, -0.1119, 0.4036, 0.5346, -0.6112, 0.1999, 0.5346, -0.6112, 0.4036, 0.0113, -0.0239, 0.1999, 0.5346, -0.6112, 0.1999, 0.0113, -0.0239, 0.1999, 0.0113, -0.0239, 0.4036, 0.0113, -0.0239, 0.4036, 0.5346, -0.6112, 0.4036, 0.4358, -0.6992, 0.1999, 0.5346, -0.6112, 0.1999, 0.4358, -0.6992, 0.4036, 0.5346, -0.6112, 0.4036, -0.0875, -0.1119, 0.1999, 0.0113, -0.0239, 0.1999, -0.0875, -0.1119, 0.4036, 0.0113, -0.0239, 0.4036], "v": [-0.0875, -0.1119, 0.1999, -0.0875, -0.1119, 0.4036, 0.0113, -0.0239, 0.1999, 0.0113, -0.0239, 0.4036, 0.4358, -0.6992, 0.1999, 0.4358, -0.6992, 0.4036, 0.5346, -0.6112, 0.1999, 0.5346, -0.6112, 0.4036]}, {"f": [1, 4, 0, 1, 5, 4, 3, 2, 6, 3, 6, 7, 3, 0, 2, 3, 1, 0, 7, 6, 4, 7, 4, 5, 6, 0, 4, 6, 2, 0, 7, 5, 1, 7, 1, 3], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5], "seg": [-0.0875, -0.6112, 0.1999, 0.4358, -0.0239, 0.1999, -0.0875, -0.6112, 0.1999, -0.0875, -0.6112, 0.4036, -0.0875, -0.6112, 0.4036, 0.4358, -0.0239, 0.4036, 0.4358, -0.0239, 0.1999, 0.4358, -0.0239, 0.4036, 0.0113, -0.6992, 0.1999, 0.0113, -0.6992, 0.4036, 0.0113, -0.6992, 0.1999, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.4036, 0.0113, -0.6992, 0.4036, 0.5346, -0.1119, 0.4036, -0.0875, -0.6112, 0.1999, 0.0113, -0.6992, 0.1999, -0.0875, -0.6112, 0.4036, 0.0113, -0.6992, 0.4036, 0.4358, -0.0239, 0.1999, 0.5346, -0.1119, 0.1999, 0.4358, -0.0239, 0.4036, 0.5346, -0.1119, 0.4036], "v": [-0.0875, -0.6112, 0.1999, -0.0875, -0.6112, 0.4036, 0.0113, -0.6992, 0.1999, 0.0113, -0.6992, 0.4036, 0.4358, -0.0239, 0.1999, 0.4358, -0.0239, 0.4036, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.4036]}, {"f": [9, 1, 3, 8, 9, 3, 2, 3, 1, 0, 2, 1, 6, 7, 2, 6, 2, 0, 4, 6, 0, 12, 6, 4, 11, 9, 8, 13, 11, 10, 13, 9, 11, 6, 10, 7, 12, 13, 10, 12, 10, 6, 7, 16, 14, 2, 7, 14, 10, 16, 7, 15, 2, 14, 15, 3, 2, 8, 15, 17, 3, 15, 8, 11, 8, 17, 5, 1, 9, 13, 5, 9, 0, 5, 4, 0, 1, 5, 4, 13, 12, 4, 5, 13, 17, 16, 10, 17, 10, 11, 17, 14, 16, 17, 15, 14], "g": [0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10], "seg": [-0.216, -0.0717, 0.4937, 0.0553, -0.1572, 0.4937, 0.0553, -0.1572, 0.4036, 0.0553, -0.1572, 0.4937, -0.0871, -0.1123, 0.4036, 0.0553, -0.1572, 0.4036, -0.0871, -0.1123, 0.1999, -0.0871, -0.1123, 0.4036, -0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.1999, -0.0871, -0.1123, 0.1999, 0.0553, -0.1572, 0.1999, -0.216, -0.0717, 0.0, 0.0553, -0.1572, 0.0, -0.216, -0.0717, 0.0, 0.0001, 0.1208, 0.0, 0.0553, -0.1572, 0.0, 0.2963, 0.1817, 0.0, 0.0001, 0.1208, 0.0, 0.2963, 0.1817, 0.0, 0.0553, -0.1572, 0.4036, 0.0885, -0.1105, 0.4036, 0.0885, -0.1105, 0.1999, 0.0885, -0.1105, 0.4036, 0.0553, -0.1572, 0.4937, 0.2963, 0.1817, 0.4937, 0.0553, -0.1572, 0.1999, 0.0885, -0.1105, 0.1999, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937, 0.4358, -0.6992, 0.1999, 0.5346, -0.6112, 0.1999, -0.0871, -0.1123, 0.1999, 0.4358, -0.6992, 0.1999, 0.0885, -0.1105, 0.1999, 0.5346, -0.6112, 0.1999, 0.4358, -0.6992, 0.1999, 0.4358, -0.6992, 0.4036, -0.0871, -0.1123, 0.4036, 0.4358, -0.6992, 0.4036, 0.4358, -0.6992, 0.4036, 0.5346, -0.6112, 0.4036, 0.0885, -0.1105, 0.4036, 0.5346, -0.6112, 0.4036, -0.216, -0.0717, 0.4937, 0.0001, 0.1208, 0.4937, 0.0001, 0.1208, 0.4937, 0.2963, 0.1817, 0.4937, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.5346, -0.6112, 0.1999, 0.5346, -0.6112, 0.4036], "v": [-0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, -0.0871, -0.1123, 0.1999, -0.0871, -0.1123, 0.4036, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.1999, 0.0553, -0.1572, 0.4036, 0.0553, -0.1572, 0.4937, 0.0885, -0.1105, 0.1999, 0.0885, -0.1105, 0.4036, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937, 0.4358, -0.6992, 0.1999, 0.4358, -0.6992, 0.4036, 0.5346, -0.6112, 0.1999, 0.5346, -0.6112, 0.4036]}, {"f": [8, 1, 0, 8, 9, 1, 10, 9, 8, 10, 11, 9, 4, 11, 10, 4, 5, 11, 0, 5, 4, 0, 1, 5, 4, 8, 0, 10, 8, 4, 5, 1, 9, 11, 5, 9, 3, 12, 2, 3, 13, 12, 7, 6, 14, 7, 14, 15, 7, 2, 6, 7, 3, 2, 15, 14, 12, 15, 12, 13, 14, 2, 12, 14, 6, 2, 15, 13, 3, 15, 3, 7], "g": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11], "seg": [-0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, -0.216, -0.0717, 0.0, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.4937, -0.216, -0.0717, 0.4937, 0.0553, -0.1572, 0.4937, 0.0553, -0.1572, 0.0, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937, 0.0553, -0.1572, 0.4937, 0.2963, 0.1817, 0.4937, 0.0001, 0.1208, 0.0, 0.2963, 0.1817, 0.0, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.0001, 0.1208, 0.4937, 0.2963, 0.1817, 0.4937, -0.216, -0.0717, 0.0, 0.0001, 0.1208, 0.0, -0.216, -0.0717, 0.4937, 0.0001, 0.1208, 0.4937, -0.0875, -0.6112, 0.1999, 0.4358, -0.0239, 0.1999, -0.0875, -0.6112, 0.1999, -0.0875, -0.6112, 0.4036, -0.0875, -0.6112, 0.4036, 0.4358, -0.0239, 0.4036, 0.4358, -0.0239, 0.1999, 0.4358, -0.0239, 0.4036, 0.0113, -0.6992, 0.1999, 0.0113, -0.6992, 0.4036, 0.0113, -0.6992, 0.1999, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.4036, 0.0113, -0.6992, 0.4036, 0.5346, -0.1119, 0.4036, -0.0875, -0.6112, 0.1999, 0.0113, -0.6992, 0.1999, -0.0875, -0.6112, 0.4036, 0.0113, -0.6992, 0.4036, 0.4358, -0.0239, 0.1999, 0.5346, -0.1119, 0.1999, 0.4358, -0.0239, 0.4036, 0.5346, -0.1119, 0.4036], "v": [-0.216, -0.0717, 0.0, -0.216, -0.0717, 0.4937, -0.0875, -0.6112, 0.1999, -0.0875, -0.6112, 0.4036, 0.0001, 0.1208, 0.0, 0.0001, 0.1208, 0.4937, 0.0113, -0.6992, 0.1999, 0.0113, -0.6992, 0.4036, 0.0553, -0.1572, 0.0, 0.0553, -0.1572, 0.4937, 0.2963, 0.1817, 0.0, 0.2963, 0.1817, 0.4937, 0.4358, -0.0239, 0.1999, 0.4358, -0.0239, 0.4036, 0.5346, -0.1119, 0.1999, 0.5346, -0.1119, 0.4036]}], "reuse": {"card": ["When the prompt asks for a rotation about a named axis,", "flip the rotation sense (negate the angle or swap the two axis points);", "do not change sizes, centering or the base outline when the extents already match."], "code": [["Target", "triangle.rotate((0,1,0),(0,0,0), 90)"], ["Without card", "triangle.rotate((0,0,0),(0,1,0), 90)"], ["With card", "triangle.rotate((0,0,0),(0,1,0), -90)"]], "from": "00999374", "sample": "00017291", "shapes": [{"alt": "Target: a triangular prism sitting flush with two edges of a cube.", "label": "Target", "m": {"f": [6, 0, 2, 6, 2, 7, 4, 0, 6, 0, 1, 3, 0, 3, 2, 5, 4, 6, 5, 6, 8, 5, 8, 9, 7, 12, 6, 7, 13, 12, 10, 13, 7, 5, 0, 4, 5, 1, 0, 8, 7, 2, 8, 2, 3, 9, 8, 3, 1, 5, 9, 1, 9, 3, 8, 14, 11, 8, 12, 14, 6, 12, 8, 11, 13, 10, 11, 14, 13, 8, 10, 7, 11, 10, 8, 14, 12, 13], "g": [0, 0, 0, 1, 1, 2, 2, 2, 0, 0, 0, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 8, 8, 9], "seg": [-0.7479, -0.0, 0.0, -0.7479, 0.7479, 0.0, -0.7479, 0.7479, 0.0, -0.0, 0.7479, -0.0, -0.7479, -0.0, 0.0, 0.0, -0.0, 0.0, 0.0, -0.0, 0.0, 0.0, 0.2514, -0.0, -0.7479, -0.0, 0.0, -0.7479, -0.0, 0.7479, -0.7479, -0.0, 0.7479, -0.7479, 0.7479, 0.7479, -0.7479, 0.7479, 0.0, -0.7479, 0.7479, 0.7479, 0.0, -0.0, 0.0, 0.0, -0.0, 0.7479, 0.0, 0.2514, -0.0, -0.0, 0.7479, 0.4964, -0.0, 0.7479, 0.4964, -0.0, 0.7479, 0.7479, 0.0, -0.0, 0.7479, -0.0, 0.7479, 0.7479, 0.0, 0.2514, -0.0, 0.7479, 0.2514, 0.0, 0.7479, 0.2514, 0.0, 0.7479, 0.75, -0.0, 0.0, 0.75, -0.0, 0.7479, 0.75, -0.0, -0.0, 0.7479, -0.0, 0.0, 0.75, -0.0, -0.7479, -0.0, 0.7479, 0.0, -0.0, 0.7479, -0.0, 0.7479, -0.0, -0.0, 0.7479, 0.4964, -0.7479, 0.7479, 0.7479, -0.0, 0.7479, 0.7479, 0.0, 0.75, 0.4986, 0.7479, 0.75, 0.4986, -0.0, 0.7479, 0.4964, 0.0, 0.75, 0.4986, 0.7479, 0.2514, 0.0, 0.7479, 0.75, 0.4986, 0.0, 0.75, -0.0, 0.0, 0.75, 0.4986, 0.7479, 0.75, -0.0, 0.7479, 0.75, 0.4986], "v": [-0.7479, -0.0, 0.0, -0.7479, -0.0, 0.7479, -0.7479, 0.7479, 0.0, -0.7479, 0.7479, 0.7479, 0.0, -0.0, 0.0, 0.0, -0.0, 0.7479, 0.0, 0.2514, -0.0, -0.0, 0.7479, -0.0, -0.0, 0.7479, 0.4964, -0.0, 0.7479, 0.7479, 0.0, 0.75, -0.0, 0.0, 0.75, 0.4986, 0.7479, 0.2514, 0.0, 0.7479, 0.75, -0.0, 0.7479, 0.75, 0.4986]}}, {"alt": "Without the card: the prism sticks out of the cube. IoU 0.617.", "iou": 0.617, "label": "Without card", "m": {"f": [6, 5, 7, 9, 7, 8, 9, 6, 7, 4, 8, 3, 4, 9, 8, 1, 6, 9, 1, 9, 4, 1, 0, 5, 1, 5, 6, 0, 7, 5, 0, 2, 7, 1, 2, 0, 4, 3, 2, 4, 2, 1, 8, 7, 2, 8, 2, 3], "g": [0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6], "seg": [0.0, 0.0, 0.0, 0.0, 0.0, 0.7477, 0.0, 0.0, 0.0, 0.0, 0.2493, 0.0, 0.0, 0.2493, 0.0, 0.0, 0.7477, -0.4984, 0.0, 0.7477, -0.4984, 0.0, 0.7477, 0.7477, 0.0, 0.0, 0.7477, 0.0, 0.7477, 0.7477, -0.7477, 0.7477, -0.4984, 0.0, 0.7477, -0.4984, -0.7477, 0.7477, -0.4984, -0.7477, 0.7477, 0.7477, -0.7477, 0.7477, 0.7477, 0.0, 0.7477, 0.7477, -0.7477, 0.0, 0.7477, 0.0, 0.0, 0.7477, -0.7477, 0.0, 0.7477, -0.7477, 0.7477, 0.7477, -0.7477, 0.0, 0.0, -0.7477, 0.0, 0.7477, -0.7477, 0.0, 0.0, 0.0, 0.0, 0.0, -0.7477, 0.0, 0.0, -0.7477, 0.2493, 0.0, -0.7477, 0.2493, 0.0, 0.0, 0.2493, 0.0, -0.7477, 0.2493, 0.0, -0.7477, 0.7477, -0.4984], "v": [-0.7477, 0.0, 0.0, -0.7477, 0.0, 0.7477, -0.7477, 0.2493, 0.0, -0.7477, 0.7477, -0.4984, -0.7477, 0.7477, 0.7477, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7477, 0.0, 0.2493, 0.0, 0.0, 0.7477, -0.4984, 0.0, 0.7477, 0.7477]}}, {"alt": "With the card: the prism matches the target. IoU 0.999.", "iou": 0.999, "label": "With card", "m": {"f": [5, 4, 6, 7, 5, 6, 8, 5, 7, 7, 11, 10, 2, 7, 10, 3, 8, 7, 3, 7, 2, 1, 5, 8, 1, 8, 3, 1, 0, 4, 1, 4, 5, 6, 10, 9, 2, 10, 6, 0, 6, 4, 0, 2, 6, 7, 6, 9, 7, 9, 11, 3, 2, 0, 3, 0, 1, 9, 10, 11], "g": [0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7], "seg": [0.0, 0.0, 0.0, 0.0, 0.0, 0.7477, 0.0, 0.0, 0.0, -0.0, 0.2493, 0.0, -0.0, 0.2493, 0.0, -0.0, 0.7477, 0.4984, 0.0, 0.0, 0.7477, -0.0, 0.7477, 0.7477, -0.0, 0.7477, 0.4984, -0.0, 0.7477, 0.7477, -0.0, 0.7477, 0.4984, 0.7477, 0.7477, 0.4984, 0.7477, 0.7477, 0.0, 0.7477, 0.7477, 0.4984, -0.7477, 0.7477, 0.0, 0.7477, 0.7477, 0.0, -0.7477, 0.7477, 0.7477, -0.0, 0.7477, 0.7477, -0.7477, 0.7477, 0.0, -0.7477, 0.7477, 0.7477, -0.7477, -0.0, 0.7477, 0.0, 0.0, 0.7477, -0.7477, -0.0, 0.7477, -0.7477, 0.7477, 0.7477, -0.7477, -0.0, 0.0, -0.7477, -0.0, 0.7477, -0.7477, -0.0, 0.0, 0.0, 0.0, 0.0, 0.7477, 0.2493, 0.0, 0.7477, 0.7477, 0.0, -0.0, 0.2493, 0.0, 0.7477, 0.2493, 0.0, -0.7477, -0.0, 0.0, -0.7477, 0.7477, 0.0, 0.7477, 0.2493, 0.0, 0.7477, 0.7477, 0.4984], "v": [-0.7477, -0.0, 0.0, -0.7477, -0.0, 0.7477, -0.7477, 0.7477, 0.0, -0.7477, 0.7477, 0.7477, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7477, -0.0, 0.2493, 0.0, -0.0, 0.7477, 0.4984, -0.0, 0.7477, 0.7477, 0.7477, 0.2493, 0.0, 0.7477, 0.7477, 0.0, 0.7477, 0.7477, 0.4984]}}]}}</script>
+                    </div>
+                    <figcaption>Interactive walkthrough of Verifying an agent step by step (CAD). Each part is marked built, partial, proposed or tried and did not work.</figcaption>
+                </figure>
+            </section>
+            <section class="pj-sec" aria-labelledby="h-results">
+                <h2 id="h-results">Results</h2>
+<article class="pj-card reveal" id="card-cad-iou">
+    <h3>CAD repair on a frozen LLM, shape overlap</h3>
+    <p class="pj-headline"><b class="mono">0.82 → 0.92</b> <span>voxel IoU, expert prompts</span></p>
+    <div class="pj-group" role="group" aria-label="CAD repair on a frozen LLM, shape overlap, Expert prompts">
+    <p class="pj-glabel">Expert prompts</p>
+    <ul class="pj-bars">
+        <li class="k-base">
+            <span class="bl">One-shot<span class="sr-only">, baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:82.3%"></span></span>
+            <span class="bv mono">0.82</span>
+        </li>
+        <li class="k-plain">
+            <span class="bl">Self-debug<span class="sr-only">, comparison</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:86.3%"></span></span>
+            <span class="bv mono">0.86</span>
+        </li>
+        <li class="k-win">
+            <span class="bl">Agentic repair<span class="sr-only">, beat the baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:91.6%"></span></span>
+            <span class="bv mono">0.92</span>
+        </li>
+    </ul>
+</div>
+<div class="pj-group" role="group" aria-label="CAD repair on a frozen LLM, shape overlap, Beginner prompts">
+    <p class="pj-glabel">Beginner prompts</p>
+    <ul class="pj-bars">
+        <li class="k-base">
+            <span class="bl">One-shot<span class="sr-only">, baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:56.9%"></span></span>
+            <span class="bv mono">0.57</span>
+        </li>
+        <li class="k-plain">
+            <span class="bl">Self-debug<span class="sr-only">, comparison</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:64.8%"></span></span>
+            <span class="bv mono">0.65</span>
+        </li>
+        <li class="k-win">
+            <span class="bl">Agentic repair<span class="sr-only">, beat the baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:69.9%"></span></span>
+            <span class="bv mono">0.70</span>
+        </li>
+    </ul>
+</div>
+<p class="pj-unit">Unit: voxel IoU.</p>
+
+    <dl class="pj-facts">
+        <div><dt>Baseline</dt><dd>One-shot generation, same model (gpt-5.4-mini)</dd></div>
+        <div><dt>Sample size</dt><dd>200 per group</dd></div>
+        <div><dt>Setting</dt><dd>LLM writes CadQuery, runs it, compares to the target part, repairs in at most 3 turns. Model is frozen.</dd></div>
+    </dl>
+    <p class="pj-caveat"><b>Caveat.</b> Repair is ground-truth-assisted. The target shape scores each attempt. No result without the target, beyond one 11-sample pilot.</p>
+</article>
+            </section>
+
+</div>
+<div class="pj-act" id="act-3">
+    <p class="eyebrow">Act 3</p>
+    <p class="pj-actline">An honest scoreboard.</p>
+                <section class="pj-sec" aria-labelledby="h-neg">
+                <h2 id="h-neg">What did not work</h2>
+<article class="pj-card is-neg reveal" id="card-cad-scope">
+    <h3>How often repair gets the shape right</h3>
+    <p class="pj-headline"><b class="mono">147 of 393</b> <span>evaluated agentic runs came out geometry-correct</span></p>
+    <div class="pj-group" role="group" aria-label="How often repair gets the shape right, Evaluated agentic runs">
+    <p class="pj-glabel">Evaluated agentic runs</p>
+    <ul class="pj-bars">
+        <li class="k-win">
+            <span class="bl">Geometry-correct<span class="sr-only">, beat the baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:37.4%"></span></span>
+            <span class="bv mono">147</span>
+        </li>
+        <li class="k-base">
+            <span class="bl">Evaluated<span class="sr-only">, baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:100.0%"></span></span>
+            <span class="bv mono">393</span>
+        </li>
+    </ul>
+</div>
+<p class="pj-unit">Unit: runs.</p>
+
+    <dl class="pj-facts">
+        <div><dt>Baseline</dt><dd>400 agentic runs, 393 evaluated, 7 runtime failures</dd></div>
+        <div><dt>Sample size</dt><dd>393</dd></div>
+        <div><dt>Setting</dt><dd>Same agentic repair runs as the IoU card.</dd></div>
+    </dl>
+    <p class="pj-caveat"><b>Caveat.</b> 83 of 230 loop "successes" are geometry-wrong. Turn 1 carries most of the gain.</p>
+</article>
+<article class="pj-card is-neg reveal" id="card-cad-abc">
+    <h3>Richer feedback did not help</h3>
+    <p class="pj-headline"><b class="mono">4/12 in every arm</b> <span>A/B/C feedback ablation, a three-way tie</span></p>
+    <div class="pj-group" role="group" aria-label="Richer feedback did not help, Successes out of 12">
+    <p class="pj-glabel">Successes out of 12</p>
+    <ul class="pj-bars">
+        <li class="k-base">
+            <span class="bl">Arm A<span class="sr-only">, baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:33.3%"></span></span>
+            <span class="bv mono">4</span>
+        </li>
+        <li class="k-loss">
+            <span class="bl">Arm B<span class="sr-only">, did not beat the baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:33.3%"></span></span>
+            <span class="bv mono">4</span>
+        </li>
+        <li class="k-loss">
+            <span class="bl">Arm C<span class="sr-only">, did not beat the baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:33.3%"></span></span>
+            <span class="bv mono">4</span>
+        </li>
+    </ul>
+</div>
+<p class="pj-unit">Unit: samples succeeded.</p>
+
+    <dl class="pj-facts">
+        <div><dt>Baseline</dt><dd>Arm A, the plainest feedback</dd></div>
+        <div><dt>Sample size</dt><dd>12 samples x 3 arms</dd></div>
+        <div><dt>Setting</dt><dd>Operation-level tracing against two simpler feedback arms.</dd></div>
+    </dl>
+    <p class="pj-caveat"><b>Caveat.</b> Tiny sample. Reads as no measurable gain from operation-level tracing, nothing more.</p>
+</article>
+<article class="pj-card is-neg reveal" id="card-cad-gate">
+    <h3>A pre-registered gate that failed</h3>
+    <p class="pj-headline"><b class="mono">14.84% vs 27.01%</b> <span>structural distance vs majority baseline</span></p>
+    <div class="pj-group" role="group" aria-label="A pre-registered gate that failed, Gate A">
+    <p class="pj-glabel">Gate A</p>
+    <ul class="pj-bars">
+        <li class="k-base">
+            <span class="bl">Majority baseline<span class="sr-only">, baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:90.0%"></span></span>
+            <span class="bv mono">27.01%</span>
+        </li>
+        <li class="k-loss">
+            <span class="bl">Structural distance<span class="sr-only">, did not beat the baseline</span></span>
+            <span class="track" aria-hidden="true"><span class="fill" style="width:49.5%"></span></span>
+            <span class="bv mono">14.84%</span>
+        </li>
+    </ul>
+</div>
+<p class="pj-unit">Unit: percent.</p>
+
+    <dl class="pj-facts">
+        <div><dt>Baseline</dt><dd>Majority-class guess, 27.01%</dd></div>
+        <div><dt>Sample size</dt><dd>411 pairs</dd></div>
+        <div><dt>Setting</dt><dd>Gate A asked whether structural distance predicts the error class. It needed a 10 point margin.</dd></div>
+    </dl>
+    <p class="pj-caveat"><b>Caveat.</b> Gate failed (passed=False). Reported as failed. Result comes from the analysis notebook.</p>
+</article>
+            </section>
+            <section class="pj-sec" aria-labelledby="h-limits">
+                <h2 id="h-limits">Limits and confidence</h2>
+                <ul><li>Repair is ground-truth-assisted. The target shape scores each attempt.</li><li>The process verifier was tested on hand-made faults, not on real model errors.</li><li>Learned repair cards are not wired into the live loop yet.</li><li>Repair without the target shape is only proposed, with one small pilot.</li><li>One frozen model, and the three arms use different prompts. Failed runs score IoU 0.</li></ul>
+                <p class="pj-conf"><b>Confidence.</b> Medium on the IoU gap, since the paired bootstrap interval sits above zero at 200 per group. Low on anything about the verifier on real errors.</p>
+            </section>
+            <section class="pj-sec" aria-labelledby="h-figs">
+                <h2 id="h-figs">Figures from my notebooks</h2>
+                <figure class="figure pj-nbfig">
+                    <div class="pj-pair">
+                        <img src="https://vedaangchopra.live/images/resume/cad_repair_turn4.webp" alt="Three 3D views for CAD sample 00857821 at repair turn 4: ground truth, generated shape (a plain cylinder), and an overlay showing the mismatch." loading="lazy" decoding="async">
+<img src="https://vedaangchopra.live/images/resume/cad_repair_turn5.webp" alt="Same sample at repair turn 5: the generated shape now has a cylinder plus a wedge and overlaps the ground truth more closely." loading="lazy" decoding="async">                    </div>
+                    <figcaption>Sample 00857821 from an earlier run with up to 6 turns (the current loop uses at most 3), shown at turn 4; repair is guided by the ground-truth shape. Illustration, not a measurement.</figcaption>
+                </figure>
+            </section>
+            <section class="pj-sec" aria-labelledby="h-skills">
+                <h2 id="h-skills">Skills used</h2>
+                <ul class="pj-chips"><li class="chip">Evaluation and benchmarking (IoU, Chamfer, Hausdorff)</li><li class="chip">LangGraph</li><li class="chip">Pydantic structured generation</li><li class="chip">Paired bootstrap</li></ul>
+            </section>
+
+</div>
+        </div>
+    </div>
+
+    <nav class="pj-nav" aria-label="Other projects">
+        <a href="https://vedaangchopra.live/projects/athena.html" rel="prev"><small>Previous</small>ATHENA, from idea to storyboard</a>
+        <a href="https://vedaangchopra.live/projects/shastra.html" rel="next"><small>Next</small>Reusing agent work (SHASTRA)</a>
+    </nav>
+</article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <ul>
+                <li><a href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a></li>
+                <li><a href="https://github.com/Vedaang-Chopra" rel="me">GitHub</a></li>
+                <li><a href="https://linkedin.com/in/vedaang-chopra" rel="me">LinkedIn</a></li>
+<li><a href="https://vedaangchopra.live/feeds/all.atom.xml">RSS</a></li>            </ul>
+            <p>Atlanta, GA &middot; &copy; 2026 Vedaang Chopra</p>
+        </div>
+    </footer>
+
+    <script src="https://vedaangchopra.live/theme/js/site.js" defer></script>
+</body>
+</html>

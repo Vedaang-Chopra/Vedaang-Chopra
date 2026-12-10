@@ -3,194 +3,280 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projects - Vedaang Chopra</title>
-    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            d.classList.add('js');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        })();
+    </script>
+    <title>Work - Vedaang Chopra</title>
+    <meta name="description" content="Research projects, tools and from-scratch training runs, each with what is built, what is not and what did not work." />
+    <meta property="og:title" content="Vedaang Chopra" />
+    <meta property="og:description" content="Research projects, tools and from-scratch training runs, each with what is built, what is not and what did not work." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vedaangchopra.live/projects.html" />
+    <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
+<link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <div class="container">
-        <header>
-            <nav>
-                <a href="https://vedaangchopra.live/" class="profile-brand">
-                    <img src="https://vedaangchopra.live/images/profile.png" alt="Profile" class="profile-circle">
-                </a>
-                <a href="https://vedaangchopra.live/" class="brand">Home</a>
-                <a href="https://vedaangchopra.live/projects.html">Projects</a>
-                <a href="/resume.html">Resume</a>
-                <a href="/writing.html">Writing</a>
-                <a href="/uses.html">Uses</a>
-                <button id="theme-toggle" aria-label="Toggle Theme">
-                    <span class="icon">☀</span>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
+<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/work.css" /></head>
+<body >
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container">
+            <a href="https://vedaangchopra.live/" class="site-brand">
+                <img src="https://vedaangchopra.live/images/profile.png" alt="" width="28" height="28">
+                <span>Vedaang Chopra</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="https://vedaangchopra.live/projects.html" aria-current="page">Work</a>
+                <a href="https://vedaangchopra.live/writing.html">Writing</a>
+                <a href="https://vedaangchopra.live/resume.html">Resume</a>
+                <a href="https://vedaangchopra.live/#about">About</a>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: auto. Switch to light">
+                    <span class="sr-only">Theme</span>
+                    <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                    <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                 </button>
             </nav>
-        </header>
+        </div>
+    </header>
 
-        <main>
-<h1>Projects</h1>
-<p class="blog-subtitle">Research systems and engineering projects — verified work, with code where public.</p>
-<div class="project-grid">
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra" target="_blank">CAD Code Generation with a Frozen LLM (CORE Robotics Lab) ↗</a></h2>
-            <p class="project-desc">Closed-loop agentic pipeline for parametric CAD: a frozen LLM writes CadQuery, an execution environment compares the geometry against the ground-truth part, and a bounded LangGraph repair loop (up to 3 turns) corrects errors. Mean voxel IoU rises from 0.82 to 0.92 (expert prompts) and 0.57 to 0.70 (beginner prompts) over single-shot generation, n=200 per group, and +0.05 over a self-debug baseline. Repair is ground-truth-assisted, and the negative results (feedback-matrix tie, failed pre-registered gate) are reported as negatives. Ongoing.</p>
-            <p class="project-stack"><strong>Stack:</strong> Python, LangGraph, CadQuery, Pydantic, pytest</p>
-        </div>
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra/CEREBRUS" target="_blank">CERBERUS — Vision-Language Alignment & QA Fine-tuning ↗</a></h2>
-            <p class="project-desc">Vision-text alignment with frozen CLIP ViT-L/14 and MPNet encoders, Matryoshka embeddings and InfoNCE: 77.7% / 77.5% image-to-text / text-to-image R@5 at 4096-d on PixMo validation, 62.9% / 64.0% at 128-d. LoRA SFT (r=64) of Qwen-2.5 7B for image QA, with training loss falling from 0.742 to 0.103; no held-out QA metric yet. A Perceiver Resampler ablation is reported as a negative result. Ongoing.</p>
-            <p class="project-stack"><strong>Stack:</strong> PyTorch, PEFT/LoRA, CLIP, SBERT, Matryoshka</p>
-        </div>
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra/ARTEMIS" target="_blank">ARTEMIS — VLM Routing Benchmark ↗</a></h2>
-            <p class="project-desc">Offline research on routing requests across vision-language models. Built a leakage-corrected benchmark of 67.7K questions and 338K responses over a five-model pool (3,909 cross-split image hashes voided earlier numbers). On the test set an oracle router reaches 65.4% versus 49.1% for the best single model, but the learned router (50.9%) did not beat a per-task lookup (56.4%) — reported as a negative result.</p>
-            <p class="project-stack"><strong>Stack:</strong> PyTorch, Python, PostgreSQL, Weights & Biases</p>
-        </div>
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra" target="_blank">ATHENA — Storyboard Generation (team) ↗</a></h2>
-            <p class="project-desc">Team project at Georgia Tech. I authored Production V1: a 14-node deterministic LangGraph pipeline with routing from an execution plan, Pydantic contracts, JSON persistence, and FastAPI/SSE, NiceGUI and CLI front ends (~800 tests collected). Release candidate with known open issues: the evaluator is text-only and failed image calls need re-verification. Manuscript in preparation.</p>
-            <p class="project-stack"><strong>Stack:</strong> Python, LangGraph, Pydantic, FastAPI, NiceGUI</p>
-        </div>
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra" target="_blank">SHASTRA — Agent Trace Modeling (team) ↗</a></h2>
-            <p class="project-desc">Team research project (CS 8903, Spring 2026). I built the analysis stack that turns agent traces into blocks, LLM-labelled capabilities with an append-only label registry, and task-dependency graphs. Early stage: no workflow-reuse findings yet, and retrieval/adaptation is not implemented.</p>
-            <p class="project-stack"><strong>Stack:</strong> Python, LangGraph, Pydantic</p>
-        </div>
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra/Malware_Analysis" target="_blank">Malware Analysis: Memory Forensics with ML ↗</a></h2>
-            <p class="project-desc">Memory-forensics and ML research for ransomware detection in IoT-enabled energy systems, with Sonika Malik. Volatility 2 feature extraction with vendored YARA rules over 976 memory windows; nine scikit-learn classifiers compared, best Gradient Boosting at 88.74% accuracy (exploratory, with a leakage caveat). Paper accepted at IEEE ICAIA 2026. Dataset hosted on Hugging Face (33 GB analysis, ~470 GB raw memory dumps).</p>
-            <p class="project-stack"><strong>Stack:</strong> Python, Volatility, YARA, scikit-learn, pandas, Hugging Face Hub</p>
-        </div>
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra" target="_blank">Neural-Malware-Shield (team of 4) ↗</a></h2>
-            <p class="project-desc">Graph-based malware classification on MalNet-tiny. I owned the GNN work: GraphSAGE reaches 0.781 accuracy and 0.777 macro-F1 (GAT: 0.708). Coursework team project.</p>
-            <p class="project-stack"><strong>Stack:</strong> Python, PyTorch Geometric</p>
-        </div>
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra/RL_Soccer_project" target="_blank">RL Soccer ↗</a></h2>
-            <p class="project-desc">Academic team project: PPO curriculum training over 30M steps for 2v2 soccer on Ray/RLlib, evaluated over 10 episodes (8–2 against the baseline, 6–4 against an earlier curriculum). Small-N results, coursework (CS 8803 Deep RL).</p>
-            <p class="project-stack"><strong>Stack:</strong> Python, Ray/RLlib, PPO, DQN, Unity ML-Agents</p>
-        </div>
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra/AI-Security" target="_blank">AI-Security (CS 8803 ML Security) ↗</a></h2>
-            <p class="project-desc">Coursework: PGD adversarial attacks (clean accuracy ~92% falling to 8.5% at 8/255), embedding poisoning (99.67% poison success, 93.30% clean accuracy), and membership inference on Pythia-160m (AUC 0.994). Blind-backdoor notebooks wrap the upstream backdoors101 code and are not an original implementation.</p>
-            <p class="project-stack"><strong>Stack:</strong> Python, PyTorch, Jupyter</p>
-        </div>
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra/Audit_Script_Development" target="_blank">Audit_Script_Development ↗</a></h2>
-            <p class="project-desc">Automated security audit script for Linux environments to identify vulnerabilities and assess security posture.</p>
-            <p class="project-stack"><strong>Stack:</strong> Shell, Python</p>
-        </div>
-        <div class="project-card">
-            <h2><a href="https://github.com/Vedaang-Chopra/Machine_Learning" target="_blank">Machine_Learning ↗</a></h2>
-            <p class="project-desc">A collection of small projects and experiments undertaken for learning machine learning concepts.</p>
-            <p class="project-stack"><strong>Stack:</strong> Python, Jupyter Notebook</p>
-        </div>
+    <main id="main" class="container">
+<div class="wk">
+<header class="wk-head">
+    <p class="eyebrow">Work</p>
+    <h1>Projects, tools and training runs</h1>
+    <p class="lede">Every project says what is built, what is partial and what did not work. Open one for the mechanism and the numbers.</p>
+</header>
+
+<section class="wk-sec" aria-labelledby="w-feat">
+    <h2 id="w-feat">Featured</h2>
+    <ol class="wk-rows">
+        <li><a class="wk-row reveal" data-hue="blue" href="https://vedaangchopra.live/projects/cad.html">
+            <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M44 20A18 18 0 1 0 46 30"/><path class="draw" pathLength="1" style="--i:1" d="M45 12v9h-9"/>
+    <path class="draw" pathLength="1" style="--i:2" d="M21 21h14v14H21z"/>
+</svg>
+
+            <span class="wk-body">
+                <span class="wk-name">Verifying an agent step by step (CAD)</span>
+                <span class="wk-line">A model that writes CAD code, and gets told exactly which step went wrong.</span>
+                <span class="wk-meta"><span class="chip">Ongoing</span> <span class="wk-credit">Owner, CORE Robotics Lab</span></span>
+            </span>
+            <span class="wk-go">Read the story <span aria-hidden="true">&rarr;</span></span>
+        </a></li>
+        <li><a class="wk-row reveal" data-hue="teal" href="https://vedaangchopra.live/projects/shastra.html">
+            <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M6 28h14"/><path class="draw" pathLength="1" style="--i:1" d="M20 28l10-12h18M20 28l10 12h18"/>
+    <circle class="draw" pathLength="1" style="--i:2" cx="48" cy="16" r="3"/><circle class="draw" pathLength="1" style="--i:2" cx="48" cy="40" r="3"/>
+</svg>
+
+            <span class="wk-body">
+                <span class="wk-name">Reusing agent work (SHASTRA)</span>
+                <span class="wk-line">Turning what AI agents did into maps of their steps.</span>
+                <span class="wk-meta"><span class="chip">Research prototype</span> <span class="wk-credit">Team project, CS 8903, advisor Dr. Alexey Tumanov</span></span>
+            </span>
+            <span class="wk-go">Read the story <span aria-hidden="true">&rarr;</span></span>
+        </a></li>
+        <li><a class="wk-row reveal" data-hue="amber" href="https://vedaangchopra.live/projects/artemis.html">
+            <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M6 28h12M18 28l16-14M18 28h16M18 28l16 14"/>
+    <circle class="draw" pathLength="1" style="--i:1" cx="40" cy="12" r="3"/><circle class="draw" pathLength="1" style="--i:2" cx="41" cy="28" r="5"/><circle class="draw" pathLength="1" style="--i:3" cx="42" cy="44" r="7"/>
+</svg>
+
+            <span class="wk-body">
+                <span class="wk-name">Routing each request to the right model (ARTEMIS)</span>
+                <span class="wk-line">Sending each request to the cheapest AI model that can answer it.</span>
+                <span class="wk-meta"><span class="chip">Ongoing</span> <span class="wk-credit">Owner, research project</span></span>
+            </span>
+            <span class="wk-go">Read the story <span aria-hidden="true">&rarr;</span></span>
+        </a></li>
+        <li><a class="wk-row reveal" data-hue="violet" href="https://vedaangchopra.live/projects/cerberus.html">
+            <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M8 10h40v36H8zM21 10v36M35 10v36M8 22h40M8 34h40"/>
+    <path class="draw" pathLength="1" style="--i:2" d="M22 23h13v11H22z"/>
+</svg>
+
+            <span class="wk-body">
+                <span class="wk-name">Teaching a vision model to look at less (CERBERUS)</span>
+                <span class="wk-line">Teaching a vision-language model to read only the parts of an image that a question needs.</span>
+                <span class="wk-meta"><span class="chip">Ongoing</span> <span class="wk-credit">Owner, research project</span></span>
+            </span>
+            <span class="wk-go">Read the story <span aria-hidden="true">&rarr;</span></span>
+        </a></li>
+        <li><a class="wk-row reveal" data-hue="rose" href="https://vedaangchopra.live/projects/athena.html">
+            <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M4 18h14v20H4zM21 18h14v20H21zM38 18h14v20H38z"/><path class="draw" pathLength="1" style="--i:1" d="M18 28h3M35 28h3"/>
+</svg>
+
+            <span class="wk-body">
+                <span class="wk-name">ATHENA, from idea to storyboard</span>
+                <span class="wk-line">From a rough idea to an editable storyboard.</span>
+                <span class="wk-meta"><span class="chip">Built, being hardened</span> <span class="wk-credit">Team project, Georgia Tech</span></span>
+            </span>
+            <span class="wk-go">Read the story <span aria-hidden="true">&rarr;</span></span>
+        </a></li>
+    </ol>
+</section>
+
+<section class="wk-sec" aria-labelledby="w-more">
+    <h2 id="w-more">Other projects</h2>
+    <ul class="wk-list">
+        <li data-hue="green">
+            <a class="wk-item" href="https://vedaangchopra.live/projects/ar.html">
+                <strong>Sign reading for AR glasses</strong>
+                <span class="wk-line">Glasses that read signs aloud.</span>
+                <span class="wk-credit">Prototype. Team of two</span>
+            </a>
+        </li>
+        <li data-hue="amber">
+            <a class="wk-item" href="https://vedaangchopra.live/projects/finance.html">
+                <strong>Mutual-fund consensus platform</strong>
+                <span class="wk-line">Do mutual funds agree on what to buy?</span>
+                <span class="wk-credit">In progress. Independent</span>
+            </a>
+        </li>
+        <li data-hue="slate">
+            <a class="wk-item" href="https://vedaangchopra.live/projects/malware.html">
+                <strong>Malware detection from memory forensics</strong>
+                <span class="wk-line">Can a computer's memory reveal malware?</span>
+                <span class="wk-credit">Finished. Paper with a co-author, B.Tech. Dataset and code are public.</span>
+            </a>
+        </li>
+        <li data-hue="violet">
+            <a class="wk-item" href="https://vedaangchopra.live/projects/nms.html">
+                <strong>Neural-Malware-Shield</strong>
+                <span class="wk-line">Graph networks that spot malware.</span>
+                <span class="wk-credit">Finished. Team of 4, the graph-network work is mine</span>
+            </a>
+        </li>
+        <li data-hue="green">
+            <a class="wk-item" href="https://vedaangchopra.live/projects/soccer.html">
+                <strong>RL Soccer</strong>
+                <span class="wk-line">A reinforcement-learning soccer team.</span>
+                <span class="wk-credit">Finished. Team project</span>
+            </a>
+        </li>
+    </ul>
+</section>
+
+<section class="wk-sec" aria-labelledby="w-train">
+    <h2 id="w-train">Model training</h2>
+    <p class="sec-note">Small runs, each labelled at its true scale. No pre-training at scale and no multi-GPU claim. <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Code on GitHub</a>.</p>
+    <ul class="wk-train">
+        <li class="wk-tr">
+            <h3>Supervised fine-tuning of a 3.09B Qwen model</h3>
+            <p>Instruction tuning of a Qwen model, bf16, one process.</p>
+            <p><span class="k">Scale</span> 115 steps, single process</p>
+            <p><span class="k">Result</span> loss 3.906 to 0.39</p>
+            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
+        </li>
+        <li class="wk-tr">
+            <h3>LoRA distillation into Qwen3.5-2B</h3>
+            <p>A small student learns from a larger teacher through LoRA adapters.</p>
+            <p><span class="k">Scale</span> 300 samples, 417,792 trainable of 1.88B parameters</p>
+            <p><span class="k">Result</span> loss 0.41 to 0.163, no eval yet</p>
+            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
+        </li>
+        <li class="wk-tr">
+            <h3>Direct preference optimization, implemented from scratch</h3>
+            <p>The preference loss written by hand, adapted from the LLMs-from-scratch notebook.</p>
+            <p><span class="k">Scale</span> tutorial scale, about 115 steps</p>
+            <p><span class="k">Result</span> val loss 0.693 to about 0.61, reward margin 0 to about 1.9</p>
+            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
+        </li>
+        <li class="wk-tr">
+            <h3>Group-relative policy optimization loss from scratch</h3>
+            <p>The loss written by hand. A math smoke run computes group rewards, advantages and the policy loss.</p>
+            <p><span class="k">Scale</span> code and a smoke run</p>
+            <p><span class="k">Result</span> Code only, no result claimed.</p>
+            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
+        </li>
+        <li class="wk-tr">
+            <h3>DeepSeek-V3-style mixture-of-experts layer</h3>
+            <p>Shared and routed experts, group-limited top-k routing, aux-loss-free balancing.</p>
+            <p><span class="k">Scale</span> code; training run not saved</p>
+            <p><span class="k">Result</span> Code only, no result claimed.</p>
+            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
+        </li>
+        <li class="wk-tr">
+            <h3>Transformer language model from scratch</h3>
+            <p>I wrote the model, tokenizer, training loop and optimizer on a provided scaffold. Byte-level BPE, RoPE, RMSNorm and grouped-query attention, trained and decoded with a KV cache.</p>
+            <p><span class="k">Scale</span> 29.4M parameters, 3000 steps</p>
+            <p><span class="k">Result</span> eval perplexity 5.397, KV-cached decoding 1.669x faster at batch 32</p>
+            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
+        </li>
+        <li class="wk-tr">
+            <h3>Trainer and attention variants</h3>
+            <p>Accelerate, bf16/fp16, gradient accumulation, cosine LR; MHA, GQA, MQA, MLA and sliding-window attention.</p>
+            <p><span class="k">Scale</span> framework code</p>
+            <p><span class="k">Result</span> Code only, no result claimed.</p>
+            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
+        </li>
+        <li class="wk-tr is-neg">
+            <h3>Refusal LoRA and a jailbreak test</h3>
+            <p>LoRA SFT of TinyLlama-1.1B-Chat to refuse hazardous-biology questions (WMDP-Bio), then attacked with jailbreaks.</p>
+            <p><span class="k">Scale</span> 863 SFT examples, 96 held out</p>
+            <p><span class="k">Result</span> Negative result: jailbreak non-refusal was 44.8% after training vs 45.8% before, so the refusal training barely moved it.</p>
+<p class="note">Jailbreak success under stronger attacks: counter-prompt 97.9%, many-shot 100% (with 35.4% utility left).</p>            <a href="https://github.com/Vedaang-Chopra/AI-Security">Repo</a>
+        </li>
+    </ul>
+</section>
+
+<section class="wk-sec" aria-labelledby="w-tools">
+    <h2 id="w-tools">Tools I built along the way</h2>
+    <ul class="wk-tools">
+        <li>
+            <strong>ATHENA research server</strong>
+            <span class="chip">Built</span>
+            <span class="wk-line">An MCP server with five research tools (web, page, image, YouTube search and transcripts) usable by any MCP agent.</span>
+        </li>
+        <li>
+            <strong>SHASTRA label registry and replay</strong>
+            <span class="chip">Built, team project</span>
+            <span class="wk-line">An append-only vocabulary of agent capabilities, and a compiler that turns a task graph into a runnable LangGraph.</span>
+        </li>
+        <li>
+            <strong>Job-tracking agent</strong>
+            <span class="chip">Built</span>
+            <span class="wk-line">A LangGraph app that reads job email, classifies it, detects referrals, de-duplicates, and writes a spreadsheet and a daily digest.</span>
+        </li>
+        <li>
+            <strong><a href="https://github.com/Vedaang-Chopra/jobhunt-engine">jobhunt-engine</a></strong>
+            <span class="chip">Built</span>
+            <span class="wk-line">A human-in-the-loop job search system: discovery, scoring, drafting and tracking, with a dashboard.</span>
+        </li>
+        <li>
+            <strong><a href="https://github.com/Vedaang-Chopra/AI-Coding-System">AI-Coding-System</a></strong>
+            <span class="chip">Open source</span>
+            <span class="wk-line">Shared rules, skills and checkpoints so the same coding standards apply across Claude Code, Codex, Hermes and Pi.</span>
+        </li>
+        <li>
+            <strong>Personal knowledge compiler</strong>
+            <span class="chip">Partial</span>
+            <span class="wk-line">A local-first knowledge graph builder over notes and wikis. Only the deterministic first milestone is built.</span>
+        </li>
+    </ul>
+</section>
 </div>
-        </main>
+    </main>
 
-        <footer>
-            <div class="footer-content">
-                <div class="footer-icons">
-                    <a href="https://github.com/Vedaang-Chopra" target="_blank" class="footer-icon-btn" aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    </a>
-                    <a href="https://linkedin.com/in/vedaang-chopra/" target="_blank" class="footer-icon-btn" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    </a>
-                    <a href="mailto:vedaangchopra@gatech.edu" class="footer-icon-btn" aria-label="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    </a>
-                </div>
-                <div class="footer-links">
-                    <p>&copy; 2026 Vedaang Chopra</p>
-                </div>
-            </div>
-        </footer>
-    </div>
+    <footer class="site-footer">
+        <div class="container">
+            <ul>
+                <li><a href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a></li>
+                <li><a href="https://github.com/Vedaang-Chopra" rel="me">GitHub</a></li>
+                <li><a href="https://linkedin.com/in/vedaang-chopra" rel="me">LinkedIn</a></li>
+<li><a href="https://vedaangchopra.live/feeds/all.atom.xml">RSS</a></li>            </ul>
+            <p>Atlanta, GA &middot; &copy; 2026 Vedaang Chopra</p>
+        </div>
+    </footer>
 
-    <script>
-        const toggleBtn = document.getElementById('theme-toggle');
-        const body = document.body;
-        const icon = toggleBtn.querySelector('.icon');
-
-        // Theme Definitions
-        const themes = ['', 'mint-theme', 'dark-theme', 'sepia-theme'];
-        const icons = ['☀', '🌿', '🌙', '☕'];
-
-        // Load saved theme
-        let currentThemeIndex = 0;
-        const savedTheme = localStorage.getItem('theme');
-        
-        if (savedTheme) {
-            const savedIndex = themes.indexOf(savedTheme);
-            if (savedIndex !== -1) {
-                currentThemeIndex = savedIndex;
-                if (themes[currentThemeIndex]) {
-                    body.classList.add(themes[currentThemeIndex]);
-                }
-                icon.textContent = icons[currentThemeIndex];
-            }
-        }
-
-        toggleBtn.addEventListener('click', () => {
-            // Remove current theme class if it exists
-            if (themes[currentThemeIndex]) {
-                body.classList.remove(themes[currentThemeIndex]);
-            }
-
-            // Cycle to next theme
-            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-
-            // Add new theme class if it exists (not empty string)
-            if (themes[currentThemeIndex]) {
-                body.classList.add(themes[currentThemeIndex]);
-                localStorage.setItem('theme', themes[currentThemeIndex]);
-            } else {
-                localStorage.removeItem('theme');
-            }
-
-            // Update icon
-            icon.textContent = icons[currentThemeIndex];
-        });
-    </script>
-<script type="module">
-        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-        mermaid.initialize({ startOnLoad: false });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            // Mermaid diagram keywords to detect
-            const mermaidKeywords = ['flowchart ', 'graph ', 'sequenceDiagram', 'classDiagram', 'stateDiagram', 'erDiagram', 'gantt', 'pie ', 'journey', 'gitGraph'];
-            
-            // Find all code blocks and check content for mermaid syntax
-            const codeBlocks = document.querySelectorAll('code');
-            const mermaidBlocks = Array.from(codeBlocks).filter(block => {
-                const text = block.textContent.trim();
-                return mermaidKeywords.some(keyword => text.startsWith(keyword));
-            });
-            
-            mermaidBlocks.forEach(block => {
-                const div = document.createElement('div');
-                div.className = 'mermaid';
-                div.textContent = block.textContent;
-                
-                // Handle different nesting: code > pre > .highlight
-                let target = block;
-                if (block.parentElement && block.parentElement.tagName === 'PRE') {
-                    target = block.parentElement;
-                    if (target.parentElement && (target.parentElement.classList.contains('highlight') || target.parentElement.classList.contains('codehilite'))) {
-                        target = target.parentElement;
-                    }
-                }
-                target.replaceWith(div);
-            });
-
-            if (mermaidBlocks.length > 0) {
-                mermaid.run({
-                    nodes: document.querySelectorAll('.mermaid')
-                });
-            }
-        });
-    </script></body>
+    <script src="https://vedaangchopra.live/theme/js/site.js" defer></script>
+</body>
 </html>

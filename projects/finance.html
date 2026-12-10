@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        (function () {
+            var d = document.documentElement;
+            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            d.classList.add('js');
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+        })();
+    </script>
+    <title>Mutual-fund consensus platform - Vedaang Chopra</title>
+    <meta name="description" content="Do mutual funds agree on what to buy?" />
+    <meta property="og:title" content="Vedaang Chopra" />
+    <meta property="og:description" content="Do mutual funds agree on what to buy?" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vedaangchopra.live/projects/finance.html" />
+    <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
+<link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css" />
+<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/project.css" />
+<script src="https://vedaangchopra.live/theme/js/vis/card.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/mount.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/vis/finance.js" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/finance.js" defer></script></head>
+<body data-hue="amber" data-page="project">
+    <a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>    <header class="site-header">
+        <div class="container">
+            <a href="https://vedaangchopra.live/" class="site-brand">
+                <img src="https://vedaangchopra.live/images/profile.png" alt="" width="28" height="28">
+                <span>Vedaang Chopra</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="https://vedaangchopra.live/projects.html" aria-current="page">Work</a>
+                <a href="https://vedaangchopra.live/writing.html">Writing</a>
+                <a href="https://vedaangchopra.live/resume.html">Resume</a>
+                <a href="https://vedaangchopra.live/#about">About</a>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: auto. Switch to light">
+                    <span class="sr-only">Theme</span>
+                    <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                    <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+<article class="pj pj--stepper">
+    <header class="pj-head">
+        <p class="eyebrow"><a href="https://vedaangchopra.live/projects.html">Work</a> &middot; Project 7 of 10</p>
+        <h1>Mutual-fund consensus platform</h1>
+        <p class="lede">Do mutual funds agree on what to buy?</p>
+        <ul class="pj-meta">
+            <li><span class="status" data-status="running">In progress</span></li>
+            <li><span class="pj-k">Credit</span> Independent</li>
+<li><span class="pj-k">Dates</span> Oct 2025 to present</li>            <li><span class="pj-k">Code</span> private repository, not linked</li>
+        </ul>
+    </header>
+
+    <aside class="tldr" aria-label="Summary">
+        <p><b>Problem.</b> Funds publish what they hold every month.</p>
+        <p><b>Idea.</b> Count how many fund houses hold each stock, see when funds came into a stock against its price.</p>
+        <p><b>Result, with its caveat.</b> About half of the stocks I looked at are held by a single fund house. This is an early analysis from my own database, not an audited result.</p>
+    </aside>
+
+    <div class="pj-flow">
+<figure class="figure pj-fig pj-fin" data-hero="finance">
+    <p class="pj-tag fi-tag">Early analysis from my own database, not an audited result.</p>
+    <svg viewBox="0 0 640 250" role="img" aria-labelledby="fi-t fi-d" class="pj-svg">
+        <title id="fi-t">How many fund houses hold each stock</title>
+        <desc id="fi-d">A histogram. 299 stocks are held by one fund house, 134 by two, falling to 2 stocks held by ten fund houses.</desc>
+        <line x1="30" y1="200" x2="620" y2="200" stroke="var(--ink-3)"/>
+        <g class="fi-bar on" data-i="0">
+            <rect x="40" y="40.0" width="42" height="160.0"/>
+            <text x="61" y="34.0" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600">299</text>
+            <text x="61" y="218" text-anchor="middle" font-family="var(--font-ui)" font-size="12">1</text>
+        </g>
+        <g class="fi-bar" data-i="1">
+            <rect x="98" y="128.3" width="42" height="71.7"/>
+            <text x="119" y="122.3" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600">134</text>
+            <text x="119" y="218" text-anchor="middle" font-family="var(--font-ui)" font-size="12">2</text>
+        </g>
+        <g class="fi-bar" data-i="2">
+            <rect x="156" y="164.1" width="42" height="35.9"/>
+            <text x="177" y="158.1" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600">67</text>
+            <text x="177" y="218" text-anchor="middle" font-family="var(--font-ui)" font-size="12">3</text>
+        </g>
+        <g class="fi-bar" data-i="3">
+            <rect x="214" y="183.9" width="42" height="16.1"/>
+            <text x="235" y="177.9" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600">30</text>
+            <text x="235" y="218" text-anchor="middle" font-family="var(--font-ui)" font-size="12">4</text>
+        </g>
+        <g class="fi-bar" data-i="4">
+            <rect x="272" y="189.3" width="42" height="10.7"/>
+            <text x="293" y="183.3" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600">20</text>
+            <text x="293" y="218" text-anchor="middle" font-family="var(--font-ui)" font-size="12">5</text>
+        </g>
+        <g class="fi-bar" data-i="5">
+            <rect x="330" y="194.1" width="42" height="5.9"/>
+            <text x="351" y="188.1" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600">11</text>
+            <text x="351" y="218" text-anchor="middle" font-family="var(--font-ui)" font-size="12">6</text>
+        </g>
+        <g class="fi-bar" data-i="6">
+            <rect x="388" y="195.7" width="42" height="4.3"/>
+            <text x="409" y="189.7" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600">8</text>
+            <text x="409" y="218" text-anchor="middle" font-family="var(--font-ui)" font-size="12">7</text>
+        </g>
+        <g class="fi-bar" data-i="7">
+            <rect x="446" y="196.3" width="42" height="3.7"/>
+            <text x="467" y="190.3" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600">7</text>
+            <text x="467" y="218" text-anchor="middle" font-family="var(--font-ui)" font-size="12">8</text>
+        </g>
+        <g class="fi-bar" data-i="8">
+            <rect x="504" y="198.4" width="42" height="1.6"/>
+            <text x="525" y="192.4" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600">3</text>
+            <text x="525" y="218" text-anchor="middle" font-family="var(--font-ui)" font-size="12">9</text>
+        </g>
+        <g class="fi-bar" data-i="9">
+            <rect x="562" y="198.9" width="42" height="1.1"/>
+            <text x="583" y="192.9" text-anchor="middle" font-family="var(--font-ui)" font-size="12" font-weight="600">2</text>
+            <text x="583" y="218" text-anchor="middle" font-family="var(--font-ui)" font-size="12">10</text>
+        </g>
+        <text x="330" y="240" text-anchor="middle" font-family="var(--font-ui)" font-size="11" fill="var(--ink-3)">fund houses holding the stock</text>
+        <text x="36" y="12" font-family="var(--font-ui)" font-size="11" fill="var(--ink-3)">number of stocks</text>
+    </svg>
+    <ol class="fi-slides">
+        <li class="fi-slide on" data-bars="0">
+            <p class="fi-n">Slide 1 of 4</p>
+            <h2>Do fund managers agree on what to buy? Mostly not.</h2>
+            <p>299 of 581 stocks are held by one fund house only. That is about half of the list, from 16 small-cap funds at 13 fund houses.</p>
+        </li>
+        <li class="fi-slide" data-bars="1,2,3">
+            <p class="fi-n">Slide 2 of 4</p>
+            <h2>Each extra fund house thins the list.</h2>
+            <p>134 stocks are held by two fund houses, 67 by three and 30 by four.</p>
+        </li>
+        <li class="fi-slide" data-bars="8,9">
+            <p class="fi-n">Slide 3 of 4</p>
+            <h2>Even the favourites miss a few houses.</h2>
+            <p>The most widely held stocks reach 10 of 13 fund houses: Karur Vysya Bank Limited and Multi Commodity Exchange of India Limited.</p>
+        </li>
+        <li class="fi-slide" data-bars="">
+            <p class="fi-n">Slide 4 of 4</p>
+            <h2>What I take from it, and what I do not.</h2>
+            <p>Funds mostly do not agree. I do not claim that agreement predicts returns. No backtest result is reported; an early backtest is biased and not used.</p>
+        </li>
+    </ol>
+    <p class="pj-ctl fi-ctl"><button type="button" class="btn-ghost fi-prev">Back</button> <button type="button" class="btn-ghost fi-next">Next</button> <span class="sr-only fi-live" aria-live="polite"></span></p>
+    <figcaption>Count of stocks by the number of fund houses that hold them. Early analysis from my own database, not an audited result.</figcaption>
+</figure>
+
+        <div class="pj-body">
+            <section class="pj-sec" aria-labelledby="h-problem">
+                <h2 id="h-problem">The problem</h2>
+                <p>Funds publish what they hold every month. I put the holdings in one place to ask a plain question. When many fund managers pick the same stock, does that tell us anything? So far they mostly do not agree.</p>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-idea">
+                <h2 id="h-idea">The idea</h2>
+                <p>Count how many fund houses hold each stock, see when funds came into a stock against its price. A test of whether fund picks predict later returns is not reported.</p>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-mech">
+                <h2 id="h-mech">How it works</h2>
+                <ol class="pj-steps">
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Gather every fund's monthly holdings in one place</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Count how many fund houses hold each stock</span></li>
+                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">See when funds came into a stock, against its price</span></li>
+                    <li><span class="pj-chip" data-st="pending"><span class="pj-glyph" aria-hidden="true"></span></span> <span class="pj-step">Test whether fund picks predict later returns <small>No backtest result is reported. An early backtest is biased and not used.</small></span></li>
+                </ol>
+            </section>
+
+            <section class="pj-sec" aria-labelledby="h-walk">
+                <h2 id="h-walk">Walkthrough</h2>
+                <figure class="figure pj-walk">
+                    <div class="rs-vis" data-vis="finance" role="group" aria-label="Interactive walkthrough: Mutual-fund consensus platform">
+                        <script type="application/json" class="rs-vis-data">{"ather": {"events": [{"amcs": ["Aditya Birla Sun Life", "Helios", "SBI"], "d": "2025-04-30"}, {"amcs": ["Groww", "ITI"], "d": "2025-05-31"}, {"amcs": ["ICICI Prudential"], "d": "2025-06-30"}, {"amcs": ["Axis"], "d": "2025-07-31"}, {"amcs": ["PGIM India"], "d": "2025-08-31"}, {"amcs": ["Angel One", "HDFC", "Motilal Oswal", "Nippon India"], "d": "2025-09-30"}, {"amcs": ["Bajaj Finserv"], "d": "2025-10-31"}, {"amcs": ["HSBC"], "d": "2025-11-30"}, {"amcs": ["DSP", "Tata"], "d": "2025-12-31"}, {"amcs": ["WhiteOak Capital"], "d": "2026-02-28"}, {"amcs": ["Samco", "The Wealth Company"], "d": "2026-05-31"}, {"amcs": ["LIC", "NJ", "PPFAS"], "d": "2026-06-30"}, {"amcs": ["Mahindra Manulife"], "d": "2026-07-31"}, {"amcs": ["UTI"], "d": "2026-08-31"}], "label": "Ather Energy", "prices": [["2025-05-09", 300.2], ["2025-05-16", 315.1], ["2025-05-23", 318.85], ["2025-05-30", 313.0], ["2025-06-06", 309.0], ["2025-06-13", 314.0], ["2025-06-20", 320.65], ["2025-06-27", 332.6], ["2025-07-04", 328.25], ["2025-07-11", 332.4], ["2025-07-18", 341.3], ["2025-07-25", 334.3], ["2025-08-01", 347.3], ["2025-08-08", 426.35], ["2025-08-14", 416.45], ["2025-08-22", 417.25], ["2025-08-29", 450.15], ["2025-09-05", 499.35], ["2025-09-12", 542.55], ["2025-09-19", 584.5], ["2025-09-26", 539.9], ["2025-10-03", 593.0], ["2025-10-10", 594.85], ["2025-10-17", 693.3], ["2025-10-24", 706.3], ["2025-10-31", 691.95], ["2025-11-07", 654.65], ["2025-11-14", 649.6], ["2025-11-21", 695.9], ["2025-11-28", 717.95], ["2025-12-05", 675.2], ["2025-12-12", 645.1], ["2025-12-19", 701.95], ["2025-12-26", 709.95], ["2026-01-02", 741.65], ["2026-01-09", 633.3], ["2026-01-16", 618.75], ["2026-01-23", 621.2], ["2026-01-30", 621.25], ["2026-02-06", 706.1], ["2026-02-13", 708.25], ["2026-02-20", 708.8], ["2026-02-27", 710.9], ["2026-03-06", 674.05], ["2026-03-13", 705.0], ["2026-03-20", 780.6], ["2026-03-27", 796.35], ["2026-04-02", 762.15], ["2026-04-10", 863.05], ["2026-04-17", 850.95], ["2026-04-24", 883.0], ["2026-05-01", 934.85], ["2026-05-08", 915.05], ["2026-05-15", 937.4], ["2026-05-22", 883.8], ["2026-05-29", 964.1], ["2026-06-05", 1033.6], ["2026-06-12", 1028.7], ["2026-06-19", 971.7], ["2026-06-26", 998.75], ["2026-07-03", 1130.0], ["2026-07-10", 1225.8], ["2026-07-17", 1282.2], ["2026-07-24", 1208.7], ["2026-07-31", 1260.3], ["2026-08-07", 1481.5], ["2026-08-14", 1511.5], ["2026-08-21", 1462.0]]}, "funds": [{"c": 15.7, "label": "Nippon India", "m": 36.9, "u": 45.3}, {"c": 23.9, "label": "Groww", "m": 29.0, "u": 34.6}, {"c": 16.9, "label": "ICICI Prudential", "m": 48.5, "u": 31.9}, {"c": 34.5, "label": "Helios", "m": 44.6, "u": 20.0}, {"c": 35.0, "label": "Groww", "m": 48.6, "u": 19.9}, {"c": 25.7, "label": "Motilal Oswal", "m": 56.4, "u": 14.4}, {"c": 25.4, "label": "Motilal Oswal", "m": 57.7, "u": 14.1}, {"c": 42.4, "label": "Mirae Asset", "m": 44.3, "u": 12.8}], "hist": [[1, 299], [2, 134], [3, 67], [4, 30], [5, 20], [6, 11], [7, 8], [8, 7], [9, 3], [10, 2]], "most_held": [{"amcs": 10, "name": "Karur Vysya Bank Limited"}, {"amcs": 10, "name": "Multi Commodity Exchange of India Limited"}, {"amcs": 9, "name": "Navin Fluorine International Limited"}, {"amcs": 9, "name": "Apar Industries Limited"}, {"amcs": 9, "name": "City Union Bank Limited"}], "namcs": 13, "nfunds": 16, "nstocks": 581, "tag": "Early analysis from my own database, not an audited result."}</script>
+                    </div>
+                    <figcaption>Interactive walkthrough of Mutual-fund consensus platform. Each part is marked built, partial, proposed or tried and did not work.</figcaption>
+                </figure>
+            </section>
+
+
+
+
+            <section class="pj-sec" aria-labelledby="h-limits">
+                <h2 id="h-limits">Limits and confidence</h2>
+                <ul><li>Not audited. The numbers come from my own database of fund holdings.</li><li>The sample is one slice of the market, small-cap funds only.</li><li>Funds report monthly, so when a fund first bought a stock is only as exact as that.</li><li>No backtest result is reported; an early backtest is biased and not used.</li></ul>
+                <p class="pj-conf"><b>Confidence.</b> Medium on the overlap counts, since they come straight from the holdings I gathered. None on whether fund picks predict returns, since no backtest is reported.</p>
+            </section>
+
+
+            <section class="pj-sec" aria-labelledby="h-skills">
+                <h2 id="h-skills">Skills used</h2>
+                <ul class="pj-chips"><li class="chip">Python</li><li class="chip">SQL and PostgreSQL</li></ul>
+            </section>
+        </div>
+    </div>
+
+    <nav class="pj-nav" aria-label="Other projects">
+        <a href="https://vedaangchopra.live/projects/ar.html" rel="prev"><small>Previous</small>Sign reading for AR glasses</a>
+        <a href="https://vedaangchopra.live/projects/malware.html" rel="next"><small>Next</small>Malware detection from memory forensics</a>
+    </nav>
+</article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <ul>
+                <li><a href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a></li>
+                <li><a href="https://github.com/Vedaang-Chopra" rel="me">GitHub</a></li>
+                <li><a href="https://linkedin.com/in/vedaang-chopra" rel="me">LinkedIn</a></li>
+<li><a href="https://vedaangchopra.live/feeds/all.atom.xml">RSS</a></li>            </ul>
+            <p>Atlanta, GA &middot; &copy; 2026 Vedaang Chopra</p>
+        </div>
+    </footer>
+
+    <script src="https://vedaangchopra.live/theme/js/site.js" defer></script>
+</body>
+</html>
