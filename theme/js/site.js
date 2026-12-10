@@ -7,22 +7,18 @@
     var nativeScroll = window.CSS && CSS.supports('animation-timeline: scroll()');
     var motionOk = function () { return !reduce.matches; };
 
-    // Theme toggle: auto -> light -> dark -> auto.
+    // Theme toggle: each click flips light and dark. Until the first click, the site follows the system.
     var btn = document.getElementById('theme-toggle');
-    var order = ['auto', 'light', 'dark'];
-    function current() { var t = root.dataset.theme; return t === 'light' || t === 'dark' ? t : 'auto'; }
-    function label() {
-        var next = order[(order.indexOf(current()) + 1) % 3];
-        if (btn) btn.setAttribute('aria-label', 'Theme: ' + current() + '. Switch to ' + next);
-    }
+    var systemDark = matchMedia('(prefers-color-scheme: dark)');
+    function isDark() { var t = root.dataset.theme; return t ? t === 'dark' : systemDark.matches; }
+    function label() { btn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme'); }
     if (btn) {
         label();
+        if (systemDark.addEventListener) systemDark.addEventListener('change', label);
         btn.addEventListener('click', function () {
-            var next = order[(order.indexOf(current()) + 1) % 3];
-            try {
-                if (next === 'auto') { localStorage.removeItem('theme'); } else { localStorage.setItem('theme', next); }
-            } catch (e) { /* storage blocked: the choice lasts for this page only */ }
-            if (next === 'auto') { delete root.dataset.theme; } else { root.dataset.theme = next; }
+            var next = isDark() ? 'light' : 'dark';
+            try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: the choice lasts for this page only */ }
+            root.dataset.theme = next;
             label();
         });
     }
