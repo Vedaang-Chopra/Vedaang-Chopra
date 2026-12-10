@@ -167,9 +167,10 @@ hr { border: 0; border-top: var(--rule-w) solid var(--rule); margin: var(--s-6) 
 }
 .theme-toggle:hover { color: var(--ink); border-color: var(--ink-3); }
 .theme-toggle svg { width: 16px; height: 16px; display: none; }
-html:not([data-theme]) .theme-toggle .i-auto,
 html[data-theme="light"] .theme-toggle .i-light,
 html[data-theme="dark"] .theme-toggle .i-dark { display: block; }
+@media (prefers-color-scheme: light) { html:not([data-theme]) .theme-toggle .i-light { display: block; } }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) .theme-toggle .i-dark { display: block; } }
 main { padding-block: var(--s-6) var(--s-7); min-height: 60vh; }
 .site-footer { border-top: var(--rule-w) solid var(--rule); padding-block: var(--s-5); font: var(--step--1)/1.6 var(--font-ui); color: var(--ink-3); }
 .site-footer .container { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); justify-content: space-between; }
