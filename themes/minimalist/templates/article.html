@@ -8,8 +8,8 @@
 {% block nav_active %}writing{% endblock %}
 {% block progress %}<div class="progress" aria-hidden="true"></div>{% endblock %}
 {% block head_extra %}
-<link rel="stylesheet" href="{{ SITEURL }}/theme/css/writing.css" />
-<script src="{{ SITEURL }}/theme/js/writing.js" defer></script>
+<link rel="stylesheet" href="{{ SITEURL }}/theme/css/writing.css?v={{ ASSET_VERSION }}" />
+<script src="{{ SITEURL }}/theme/js/writing.js?v={{ ASSET_VERSION }}" defer></script>
 {% endblock %}
 
 {% block content %}

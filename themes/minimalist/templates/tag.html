@@ -5,7 +5,7 @@
 {% block description %}Writing tagged {{ tag }}.{% endblock %}
 {% block og_title %}Tag: {{ tag }} - Writing{% endblock %}
 {% block nav_active %}writing{% endblock %}
-{% block head_extra %}<link rel="stylesheet" href="{{ SITEURL }}/theme/css/writing.css" />{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ SITEURL }}/theme/css/writing.css?v={{ ASSET_VERSION }}" />{% endblock %}
 
 {% block content %}
 <header class="w-header">

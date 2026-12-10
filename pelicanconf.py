@@ -92,6 +92,15 @@ try:
 except Exception as e:
     print(f"Error loading resume visuals: {e}")
 
+# Added to every stylesheet and script URL: without it, browsers pair new pages with cached old files for 4 hours.
+import hashlib
+from pathlib import Path
+_digest = hashlib.sha256()
+for _file in sorted((Path(__file__).parent / THEME / 'static').rglob('*')):
+    if _file.suffix in ('.css', '.js'):
+        _digest.update(_file.read_bytes())
+ASSET_VERSION = _digest.hexdigest()[:10]
+
 # Social
 SOCIAL = (('GitHub', 'https://github.com/Vedaang-Chopra'),
           ('LinkedIn', 'https://linkedin.com/in/vedaang-chopra'),)

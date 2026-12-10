@@ -20,13 +20,13 @@
 {% block vendor_scripts %}{% endblock %}
 
 {% block head_extra %}
-<link rel="stylesheet" href="{{ SITEURL }}/theme/css/project.css" />
+<link rel="stylesheet" href="{{ SITEURL }}/theme/css/project.css?v={{ ASSET_VERSION }}" />
 {% if P.visual and RESUME_VISUALS.get(P.visual) %}
-<script src="{{ SITEURL }}/theme/js/vis/card.js" defer></script>
-<script src="{{ SITEURL }}/theme/js/hero/mount.js" defer></script>
-<script src="{{ SITEURL }}/theme/js/vis/{{ P.visual }}.js" defer></script>
+<script src="{{ SITEURL }}/theme/js/vis/card.js?v={{ ASSET_VERSION }}" defer></script>
+<script src="{{ SITEURL }}/theme/js/hero/mount.js?v={{ ASSET_VERSION }}" defer></script>
+<script src="{{ SITEURL }}/theme/js/vis/{{ P.visual }}.js?v={{ ASSET_VERSION }}" defer></script>
 {% endif %}
-{% block hero_script %}<script src="{{ SITEURL }}/theme/js/hero/{{ project_id }}.js" defer></script>{% endblock %}
+{% block hero_script %}<script src="{{ SITEURL }}/theme/js/hero/{{ project_id }}.js?v={{ ASSET_VERSION }}" defer></script>{% endblock %}
 {% endblock %}
 
 {% block content %}
