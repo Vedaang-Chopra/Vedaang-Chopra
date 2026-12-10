@@ -6,7 +6,19 @@
     <script>
         (function () {
             var d = document.documentElement;
-            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            // Colour scheme: a chosen one, or "time" (hour of the day), or "system". First visit: dark systems stay dark.
+            var dark = matchMedia('(prefers-color-scheme: dark)');
+            window.siteScheme = {
+                byHour: function () { var h = new Date().getHours(); return h >= 5 && h < 11 ? 'mint' : h >= 11 && h < 17 ? 'white' : h >= 17 && h < 21 ? 'sepia' : 'night'; },
+                mode: function () { var m; try { m = localStorage.getItem('scheme'); } catch (e) {} return m || (dark.matches ? 'system' : 'time'); },
+                apply: function () {
+                    var m = this.mode();
+                    var t = m === 'time' ? this.byHour() : m === 'system' ? (dark.matches ? 'night' : 'white') : m;
+                    if (d.dataset.theme !== t) d.dataset.theme = t;
+                }
+            };
+            window.siteScheme.apply();
+            dark.addEventListener('change', function () { window.siteScheme.apply(); });
             d.classList.add('js');
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
         })();
@@ -20,10 +32,10 @@
     <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
 <link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css?v=2bea836d95" />
-<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/home.css?v=2bea836d95" />
-<script src="https://vedaangchopra.live/theme/js/home.js?v=2bea836d95" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css?v=e8dac6c373" />
+<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/home.css?v=e8dac6c373" />
+<script src="https://vedaangchopra.live/theme/js/home.js?v=e8dac6c373" defer></script>
 </head>
 <body >
     <a class="skip-link" href="#main">Skip to content</a>
@@ -38,11 +50,24 @@
                 <a href="https://vedaangchopra.live/writing.html">Writing</a>
                 <a href="https://vedaangchopra.live/resume.html">Resume</a>
                 <a href="https://vedaangchopra.live/#about">About</a>
-                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">
-                    <span class="sr-only">Theme</span>
-                    <svg class="i-light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-                    <svg class="i-dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-                </button>
+                <details class="scheme" id="scheme">
+                    <summary aria-label="Change colours" title="Change colours">
+                        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 20h21"/><path d="M4.5 20a8.5 8.5 0 0 1 17 0" stroke-dasharray=".1 2.6"/><circle class="scheme-sun" cx="13" cy="11.5" r="3.6"/></svg>
+                    </summary>
+                    <div class="scheme-panel">
+                        <div class="scheme-arc">
+                            <svg viewBox="0 0 264 148" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M30 92C70 2 194 2 234 92"/></svg>
+                            <button type="button" data-scheme="mint" style="left:12%;top:72px;--sw:#e8f5e9;--sw-dot:#1b5e20;--sw-ring:#1b5e20"><i></i>Mint</button>
+                            <button type="button" data-scheme="white" style="left:36%;top:8px;--sw:#fff;--sw-dot:#1a1a1a;--sw-ring:#8a8a8a"><i></i>White</button>
+                            <button type="button" data-scheme="sepia" style="left:64%;top:8px;--sw:#fdf6e3;--sw-dot:#944d1d;--sw-ring:#944d1d"><i></i>Sepia</button>
+                            <button type="button" data-scheme="night" style="left:88%;top:72px;--sw:#0f172a;--sw-dot:#38bdf8;--sw-ring:#64748b"><i></i>Night</button>
+                        </div>
+                        <div class="scheme-auto">
+                            <button type="button" data-scheme="time">Follow the time of day</button>
+                            <button type="button" data-scheme="system">Match my system</button>
+                        </div>
+                    </div>
+                </details>
             </nav>
         </div>
     </header>
@@ -52,268 +77,115 @@
 
 <section class="hero" aria-labelledby="home-h1">
     <canvas id="hero-trace" aria-hidden="true"></canvas>
-    <p class="eyebrow">Vedaang Chopra &middot; Applied AI / ML research engineer &middot; Atlanta, GA</p>
     <h1 id="home-h1">I build ways to check whether AI systems are right, and train them to be better.</h1>
-    <p class="lede">5+ years shipping production ML, including at Fortinet. Now finishing a Georgia Tech M.S. in machine learning (Dec 2026) and researching how to verify an agent step by step in the CORE Robotics Lab.</p>
-    <p class="cluster hero-actions">
-        <a class="btn" href="#work">See the work</a>
-        <a class="btn-ghost" href="https://vedaangchopra.live/resume/Vedaang_Chopra_Resume.pdf">Resume PDF</a>
-        <a class="btn-ghost" href="mailto:vedaangchopra@gatech.edu">Email</a>
+    <p class="lede">I spent 5+ years shipping production ML, including at Fortinet. Now I&rsquo;m finishing a master&rsquo;s in machine learning at Georgia Tech and researching how to check an AI agent step by step.</p>
+    <p class="hero-links">
+        <a class="btn" href="https://vedaangchopra.live/resume/Vedaang_Chopra_Resume.pdf">Resume PDF</a>
+        <a href="mailto:vedaangchopra@gatech.edu">Email</a>
+        <a href="https://github.com/Vedaang-Chopra">GitHub</a>
+        <a href="https://linkedin.com/in/vedaang-chopra">LinkedIn</a>
     </p>
-</section>
-
-<ul class="proof" aria-label="At a glance">
-    <li class="kpi"><span class="num"><span data-tick>5+</span></span><span class="label">years of production ML</span></li>
-    <li class="kpi"><span class="num">Accepted</span><span class="label">Paper, IEEE ICAIA 2026</span></li>
-    <li class="kpi"><span class="num">Filed</span><span class="label">Patent, anomaly detection</span></li>
-    <li class="kpi"><span class="num">3.8/4.0</span><span class="label">GPA, M.S. CS (ML), Georgia Tech</span></li>
-</ul>
-<p class="home-status"><span class="dot" aria-hidden="true"></span>Atlanta. F-1, OPT eligible Dec 2026. Open to full-time roles from January 2027.</p>
-
-<section class="h-sec" id="now" aria-labelledby="h-now">
-    <header><h2 id="h-now">What I work on</h2></header>
-    <ul class="threads">
-        <li><a class="card reveal" data-hue="blue" href="https://vedaangchopra.live/projects/cad.html">
-            <span class="eyebrow">Verifying agents</span>
-            <span class="thread-text">CAD: check each step an agent takes, not only the final answer.</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-        </a></li>
-        <li><a class="card reveal" data-hue="teal" href="https://vedaangchopra.live/projects/shastra.html">
-            <span class="eyebrow">Reusing agent work</span>
-            <span class="thread-text">SHASTRA: can traces from past agent runs become reusable workflows? A question under test.</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-        </a></li>
-        <li><a class="card reveal" data-hue="amber" href="https://vedaangchopra.live/projects/artemis.html">
-            <span class="eyebrow">Routing vision-language models</span>
-            <span class="thread-text">ARTEMIS: send each request to the cheapest model that can answer it.</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-        </a></li>
-        <li><a class="card reveal" data-hue="violet" href="https://vedaangchopra.live/projects/cerberus.html">
-            <span class="eyebrow">Training vision-language models</span>
-            <span class="thread-text">CERBERUS: teach a vision model to read only the parts of an image it needs.</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-        </a></li>
-    </ul>
+    <p class="home-status">Atlanta. F-1, OPT eligible Dec 2026. Open to full-time roles from January 2027.</p>
 </section>
 
 <section class="h-sec" id="work" aria-labelledby="h-work">
-    <header><h2 id="h-work">Selected work</h2><a href="https://vedaangchopra.live/projects.html">All work &rarr;</a></header>
-    <p class="sec-note">Each project says what is built and what is not. Open one for the mechanism, the numbers and what did not work.</p>
-    <ol class="works">
-        <li><a class="work-row reveal" data-hue="blue" href="https://vedaangchopra.live/projects/cad.html">
-            <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path class="draw" pathLength="1" d="M44 20A18 18 0 1 0 46 30"/><path class="draw" pathLength="1" style="--i:1" d="M45 12v9h-9"/>
-    <path class="draw" pathLength="1" style="--i:2" d="M21 21h14v14H21z"/>
+    <h2 id="h-work">What I&rsquo;m working on</h2>
+    <ul class="plates">
+        <li class="plate" data-hue="blue">
+            <a href="https://vedaangchopra.live/projects/cad.html">
+                <span class="plate-art"><svg class="art art-cad" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g class=""><path class="face" d="M26 92l22 -11.0 22 11.0 -22 11.0z"/><path class="face side" d="M26 92v22l22 11.0v-22z"/><path class="face shade" d="M70 92v22l-22 11.0v-22z"/></g>
+    <path class="thin" d="M80 98h18"/>
+    <g class=""><path class="face" d="M134 81l22 -11.0 22 11.0 -22 11.0z"/><path class="face side" d="M134 81v22l22 11.0v-22z"/><path class="face shade" d="M178 81v22l-22 11.0v-22z"/></g><g class=""><path class="face" d="M112 92l22 -11.0 22 11.0 -22 11.0z"/><path class="face side" d="M112 92v22l22 11.0v-22z"/><path class="face shade" d="M156 92v22l-22 11.0v-22z"/></g>
+    <path class="thin" d="M188 98h16"/>
+    <g class=""><path class="face" d="M240 81l22 -11.0 22 11.0 -22 11.0z"/><path class="face side" d="M240 81v22l22 11.0v-22z"/><path class="face shade" d="M284 81v22l-22 11.0v-22z"/></g><g class=""><path class="face" d="M218 92l22 -11.0 22 11.0 -22 11.0z"/><path class="face side" d="M218 92v22l22 11.0v-22z"/><path class="face shade" d="M262 92v22l-22 11.0v-22z"/></g><g class="wrong"><path class="face" d="M262 48l22 -11.0 22 11.0 -22 11.0z"/><path class="face side" d="M262 48v22l22 11.0v-22z"/><path class="face shade" d="M306 48v22l-22 11.0v-22z"/></g>
+    <path class="dash" d="M262 138C252 170 166 172 154 140"/><path d="M150 148l4-9 7 7"/>
 </svg>
-
-            <span class="work-body">
-                <span class="tag">CAD</span>
-                <strong class="work-name">Verifying an agent step by step (CAD)</strong>
-                <span class="work-line">A model that writes CAD code, and gets told exactly which step went wrong.</span>
-                <span class="work-credit">Owner, CORE Robotics Lab</span>
-            </span>
-            <span class="chip work-state">Ongoing</span>
-        </a></li>
-        <li><a class="work-row reveal" data-hue="teal" href="https://vedaangchopra.live/projects/shastra.html">
-            <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path class="draw" pathLength="1" d="M6 28h14"/><path class="draw" pathLength="1" style="--i:1" d="M20 28l10-12h18M20 28l10 12h18"/>
-    <circle class="draw" pathLength="1" style="--i:2" cx="48" cy="16" r="3"/><circle class="draw" pathLength="1" style="--i:2" cx="48" cy="40" r="3"/>
+</span>
+                <span class="plate-name">Verifying an agent step by step (CAD)</span>
+                <span class="plate-line">A model that writes CAD code, and gets told exactly which step went wrong.</span>
+                <span class="plate-meta">Ongoing</span>
+            </a>
+        </li>
+        <li class="plate" data-hue="teal">
+            <a href="https://vedaangchopra.live/projects/shastra.html">
+                <span class="plate-art"><svg class="art art-shastra" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="thin" d="M16 28c20-14 24 18 46 4s22 10 40 6"/><path class="thin" d="M14 56c26 10 30-18 52-4s18-6 34 8"/><path class="thin" d="M18 84c18-12 30 14 48 0s22 8 34 4"/><path class="thin" d="M14 112c24 12 28-12 50-2s20 8 36-6"/><path class="thin" d="M18 146c16-16 34 10 48-4s20 4 34-10"/><path class="dash" d="M106 38C136 38 130 90 152 90"/><path class="dash" d="M106 60C136 60 130 90 152 90"/><path class="dash" d="M106 88C136 88 130 90 152 90"/><path class="dash" d="M106 104C136 104 130 90 152 90"/><path class="dash" d="M106 132C136 132 130 90 152 90"/>    <path d="M160 90l46-34h44l46 34M160 90l46 34h44l46-34M206 56l44 68"/>
+<circle class="solid" cx="160" cy="90" r="8"/><circle class="solid" cx="206" cy="56" r="8"/><circle class="solid" cx="250" cy="56" r="8"/><circle class="solid" cx="206" cy="124" r="8"/><circle class="solid" cx="250" cy="124" r="8"/><circle class="solid" cx="296" cy="90" r="8"/></svg>
+</span>
+                <span class="plate-name">Reusing agent work (SHASTRA)</span>
+                <span class="plate-line">Turning what AI agents did into maps of their steps.</span>
+                <span class="plate-meta">Research prototype, team project</span>
+            </a>
+        </li>
+        <li class="plate" data-hue="amber">
+            <a href="https://vedaangchopra.live/projects/artemis.html">
+                <span class="plate-art"><svg class="art art-artemis" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="thin" d="M44 36C86 36 84 90 118 90"/><circle class="solid" cx="34" cy="36" r="6"/><path class="thin" d="M44 63C86 63 84 90 118 90"/><circle class="solid" cx="34" cy="63" r="6"/><path class="thin" d="M44 90C86 90 84 90 118 90"/><circle class="solid" cx="34" cy="90" r="6"/><path class="thin" d="M44 117C86 117 84 90 118 90"/><circle class="solid" cx="34" cy="117" r="6"/><path class="thin" d="M44 144C86 144 84 90 118 90"/><circle class="solid" cx="34" cy="144" r="6"/>    <path class="face" d="M118 90l16-16 16 16-16 16z"/>
+    <path stroke-width="4" d="M150 90C188 90 190 34 226 34"/><path class="thin" d="M150 90h66"/><path class="thin" d="M150 90C188 90 180 140 208 140"/>
+    <circle class="solid" cx="238" cy="34" r="12"/><circle class="face" cx="238" cy="82" r="21"/><circle class="face" cx="242" cy="140" r="33"/>
 </svg>
-
-            <span class="work-body">
-                <span class="tag">SHASTRA</span>
-                <strong class="work-name">Reusing agent work (SHASTRA)</strong>
-                <span class="work-line">Turning what AI agents did into maps of their steps.</span>
-                <span class="work-credit">Team project, CS 8903, advisor Dr. Alexey Tumanov</span>
-            </span>
-            <span class="chip work-state">Research prototype</span>
-        </a></li>
-        <li><a class="work-row reveal" data-hue="amber" href="https://vedaangchopra.live/projects/artemis.html">
-            <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path class="draw" pathLength="1" d="M6 28h12M18 28l16-14M18 28h16M18 28l16 14"/>
-    <circle class="draw" pathLength="1" style="--i:1" cx="40" cy="12" r="3"/><circle class="draw" pathLength="1" style="--i:2" cx="41" cy="28" r="5"/><circle class="draw" pathLength="1" style="--i:3" cx="42" cy="44" r="7"/>
+</span>
+                <span class="plate-name">Routing each request to the right model (ARTEMIS)</span>
+                <span class="plate-line">Sending each request to the cheapest AI model that can answer it.</span>
+                <span class="plate-meta">Ongoing</span>
+            </a>
+        </li>
+        <li class="plate" data-hue="violet">
+            <a href="https://vedaangchopra.live/projects/cerberus.html">
+                <span class="plate-art"><svg class="art art-cerberus" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="cell" d="M18 24h20v20h-20z"/><path class="cell" d="M40 24h20v20h-20z"/><path class="cell" d="M62 24h20v20h-20z"/><path class="cell" d="M84 24h20v20h-20z"/><path class="cell" d="M106 24h20v20h-20z"/><path class="cell" d="M128 24h20v20h-20z"/><path class="cell" d="M150 24h20v20h-20z"/><path class="cell" d="M172 24h20v20h-20z"/><path class="cell" d="M194 24h20v20h-20z"/><path class="cell" d="M18 46h20v20h-20z"/><path class="cell" d="M40 46h20v20h-20z"/><path class="cell" d="M62 46h20v20h-20z"/><path class="cell" d="M84 46h20v20h-20z"/><path class="cell" d="M106 46h20v20h-20z"/><path class="cell" d="M128 46h20v20h-20z"/><path class="on" d="M150 46h20v20h-20z"/><path class="on" d="M172 46h20v20h-20z"/><path class="cell" d="M194 46h20v20h-20z"/><path class="cell" d="M18 68h20v20h-20z"/><path class="cell" d="M40 68h20v20h-20z"/><path class="cell" d="M62 68h20v20h-20z"/><path class="cell" d="M84 68h20v20h-20z"/><path class="cell" d="M106 68h20v20h-20z"/><path class="cell" d="M128 68h20v20h-20z"/><path class="on" d="M150 68h20v20h-20z"/><path class="on" d="M172 68h20v20h-20z"/><path class="cell" d="M194 68h20v20h-20z"/><path class="cell" d="M18 90h20v20h-20z"/><path class="cell" d="M40 90h20v20h-20z"/><path class="cell" d="M62 90h20v20h-20z"/><path class="cell" d="M84 90h20v20h-20z"/><path class="cell" d="M106 90h20v20h-20z"/><path class="cell" d="M128 90h20v20h-20z"/><path class="cell" d="M150 90h20v20h-20z"/><path class="cell" d="M172 90h20v20h-20z"/><path class="cell" d="M194 90h20v20h-20z"/><path class="cell" d="M18 112h20v20h-20z"/><path class="cell" d="M40 112h20v20h-20z"/><path class="cell" d="M62 112h20v20h-20z"/><path class="cell" d="M84 112h20v20h-20z"/><path class="cell" d="M106 112h20v20h-20z"/><path class="cell" d="M128 112h20v20h-20z"/><path class="cell" d="M150 112h20v20h-20z"/><path class="cell" d="M172 112h20v20h-20z"/><path class="cell" d="M194 112h20v20h-20z"/><path class="cell" d="M18 134h20v20h-20z"/><path class="cell" d="M40 134h20v20h-20z"/><path class="cell" d="M62 134h20v20h-20z"/><path class="cell" d="M84 134h20v20h-20z"/><path class="cell" d="M106 134h20v20h-20z"/><path class="cell" d="M128 134h20v20h-20z"/><path class="cell" d="M150 134h20v20h-20z"/><path class="cell" d="M172 134h20v20h-20z"/><path class="cell" d="M194 134h20v20h-20z"/>    <path d="M18 138l44-52 34 34 26-22 48 58"/><circle cx="172" cy="68" r="16"/>
+    <path class="dash" d="M194 68h52"/>
+<path class="solid" d="M256 34h14v14h-14z"/><path class="thin" d="M280 41h24"/><path class="solid" d="M256 54h14v14h-14z"/><path class="thin" d="M280 61h24"/><path class="solid" d="M256 74h14v14h-14z"/><path class="thin" d="M280 81h24"/><path class="solid" d="M256 94h14v14h-14z"/><path class="thin" d="M280 101h24"/></svg>
+</span>
+                <span class="plate-name">Teaching a vision model to look at less (CERBERUS)</span>
+                <span class="plate-line">Teaching a vision-language model to read only the parts of an image that a question needs.</span>
+                <span class="plate-meta">Ongoing</span>
+            </a>
+        </li>
+        <li class="plate" data-hue="rose">
+            <a href="https://vedaangchopra.live/projects/athena.html">
+                <span class="plate-art"><svg class="art art-athena" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M18 96c14-40 30 34 40-2s-26-26-14 6 40-32 36 2-20 24-28 8"/>
+    <path class="dash" d="M92 92h20"/>
+<rect class="face" x="122" y="52" width="56" height="80" rx="3"/><rect class="face" x="188" y="52" width="56" height="80" rx="3"/><rect class="face" x="254" y="52" width="56" height="80" rx="3"/>    <path d="M122 112l18-24 14 16 10-10 14 18"/><circle class="solid" cx="162" cy="70" r="6"/>
+    <circle class="solid" cx="216" cy="82" r="9"/><path d="M200 132c0-34 32-34 32 0"/>
+    <path d="M254 106h56M270 106V84h24v22M266 84l16-14 16 14"/>
 </svg>
-
-            <span class="work-body">
-                <span class="tag">ARTEMIS</span>
-                <strong class="work-name">Routing each request to the right model (ARTEMIS)</strong>
-                <span class="work-line">Sending each request to the cheapest AI model that can answer it.</span>
-                <span class="work-credit">Owner, research project</span>
-            </span>
-            <span class="chip work-state">Ongoing</span>
-        </a></li>
-        <li><a class="work-row reveal" data-hue="violet" href="https://vedaangchopra.live/projects/cerberus.html">
-            <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path class="draw" pathLength="1" d="M8 10h40v36H8zM21 10v36M35 10v36M8 22h40M8 34h40"/>
-    <path class="draw" pathLength="1" style="--i:2" d="M22 23h13v11H22z"/>
-</svg>
-
-            <span class="work-body">
-                <span class="tag">CERBERUS</span>
-                <strong class="work-name">Teaching a vision model to look at less (CERBERUS)</strong>
-                <span class="work-line">Teaching a vision-language model to read only the parts of an image that a question needs.</span>
-                <span class="work-credit">Owner, research project</span>
-            </span>
-            <span class="chip work-state">Ongoing</span>
-        </a></li>
-        <li><a class="work-row reveal" data-hue="rose" href="https://vedaangchopra.live/projects/athena.html">
-            <svg class="glyph" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path class="draw" pathLength="1" d="M4 18h14v20H4zM21 18h14v20H21zM38 18h14v20H38z"/><path class="draw" pathLength="1" style="--i:1" d="M18 28h3M35 28h3"/>
-</svg>
-
-            <span class="work-body">
-                <span class="tag">ATHENA</span>
-                <strong class="work-name">ATHENA, from idea to storyboard</strong>
-                <span class="work-line">From a rough idea to an editable storyboard.</span>
-                <span class="work-credit">Team project, Georgia Tech</span>
-            </span>
-            <span class="chip work-state">Built, being hardened</span>
-        </a></li>
-    </ol>
-</section>
-
-<section class="h-sec" id="train" aria-labelledby="h-train">
-    <header><h2 id="h-train">I also train and fine-tune models</h2><a href="https://github.com/Vedaang-Chopra/Deep-Learning">Code on GitHub &rarr;</a></header>
-    <p class="sec-note">I build my own trainer and re-implement the methods I read about. Each run is labelled at its true scale.</p>
-    <ul class="train">
-        <li class="train-item reveal">
-            <h3>Supervised fine-tuning of a 3.09B Qwen model</h3>
-            <p>Instruction tuning of a Qwen model, bf16, one process.</p>
-            <p class="scale"><span class="k">Scale</span> 115 steps, single process</p>
-            <p class="result"><span class="k">Result</span> loss 3.906 to 0.39</p>
-            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
-        </li>
-        <li class="train-item reveal">
-            <h3>LoRA distillation into Qwen3.5-2B</h3>
-            <p>A small student learns from a larger teacher through LoRA adapters.</p>
-            <p class="scale"><span class="k">Scale</span> 300 samples, 417,792 trainable of 1.88B parameters</p>
-            <p class="result"><span class="k">Result</span> loss 0.41 to 0.163, no eval yet</p>
-            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
-        </li>
-        <li class="train-item reveal">
-            <h3>Direct preference optimization, implemented from scratch</h3>
-            <p>The preference loss written by hand, adapted from the LLMs-from-scratch notebook.</p>
-            <p class="scale"><span class="k">Scale</span> tutorial scale, about 115 steps</p>
-            <p class="result"><span class="k">Result</span> val loss 0.693 to about 0.61, reward margin 0 to about 1.9</p>
-            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
-        </li>
-        <li class="train-item reveal">
-            <h3>Group-relative policy optimization loss from scratch</h3>
-            <p>The loss written by hand. A math smoke run computes group rewards, advantages and the policy loss.</p>
-            <p class="scale"><span class="k">Scale</span> code and a smoke run</p>
-            <p class="result"><span class="k">Result</span> Code only, no result claimed.</p>
-            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
-        </li>
-        <li class="train-item reveal">
-            <h3>DeepSeek-V3-style mixture-of-experts layer</h3>
-            <p>Shared and routed experts, group-limited top-k routing, aux-loss-free balancing.</p>
-            <p class="scale"><span class="k">Scale</span> code; training run not saved</p>
-            <p class="result"><span class="k">Result</span> Code only, no result claimed.</p>
-            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
-        </li>
-        <li class="train-item reveal">
-            <h3>Transformer language model from scratch</h3>
-            <p>I wrote the model, tokenizer, training loop and optimizer on a provided scaffold. Byte-level BPE, RoPE, RMSNorm and grouped-query attention, trained and decoded with a KV cache.</p>
-            <p class="scale"><span class="k">Scale</span> 29.4M parameters, 3000 steps</p>
-            <p class="result"><span class="k">Result</span> eval perplexity 5.397, KV-cached decoding 1.669x faster at batch 32</p>
-            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
-        </li>
-        <li class="train-item reveal">
-            <h3>Trainer and attention variants</h3>
-            <p>Accelerate, bf16/fp16, gradient accumulation, cosine LR; MHA, GQA, MQA, MLA and sliding-window attention.</p>
-            <p class="scale"><span class="k">Scale</span> framework code</p>
-            <p class="result"><span class="k">Result</span> Code only, no result claimed.</p>
-            <a href="https://github.com/Vedaang-Chopra/Deep-Learning">Repo</a>
-        </li>
-        <li class="train-item reveal is-neg">
-            <h3>Refusal LoRA and a jailbreak test</h3>
-            <p>LoRA SFT of TinyLlama-1.1B-Chat to refuse hazardous-biology questions (WMDP-Bio), then attacked with jailbreaks.</p>
-            <p class="scale"><span class="k">Scale</span> 863 SFT examples, 96 held out</p>
-            <p class="result"><span class="k">Result</span> Negative result: jailbreak non-refusal was 44.8% after training vs 45.8% before, so the refusal training barely moved it.</p>
-<p class="note">Jailbreak success under stronger attacks: counter-prompt 97.9%, many-shot 100% (with 35.4% utility left).</p>            <a href="https://github.com/Vedaang-Chopra/AI-Security">Repo</a>
+</span>
+                <span class="plate-name">ATHENA, from idea to storyboard</span>
+                <span class="plate-line">From a rough idea to an editable storyboard.</span>
+                <span class="plate-meta">Built, being hardened, team project</span>
+            </a>
         </li>
     </ul>
+    <p class="h-more"><a href="https://vedaangchopra.live/projects.html">All projects and training runs</a></p>
 </section>
 
-<section class="h-sec" id="experience" aria-labelledby="h-exp">
-    <header><h2 id="h-exp">Experience</h2><a href="https://vedaangchopra.live/resume.html#experience">Full resume page &rarr;</a></header>
-    <ol class="timeline">
-        <li class="reveal">
-            <span class="when">Jan 2026 to present</span>
-            <h3>Georgia Tech, CORE Robotics Lab</h3>
-            <p class="role">Graduate Research Assistant</p>
-            <p>A closed-loop CAD agent that writes, runs, checks and repairs code on a frozen model, with a geometry-grounded process verifier. Ongoing.</p>
-        </li>
-        <li class="reveal">
-            <span class="when">Aug 2024 to Dec 2026</span>
-            <h3>Georgia Institute of Technology</h3>
-            <p class="role">M.S. Computer Science, Machine Learning. GPA 3.8/4.0.</p>
-        </li>
-        <li class="reveal">
-            <span class="when">Feb 2021 to Jul 2025</span>
-            <h3>Fortinet, AIOps R&D</h3>
-            <p class="role">Software Development Engineer I, then II (ML/AI track), AIOps R&D</p>
-            <ul>
-<li>Redesigned OpenSearch log ingestion with async I/O and Go, from under 50 to 2,000+ events per second (self-reported).</li><li>Agentic RAG diagnostics: LLM tool-calling over telemetry for root-cause analysis. 2023 hackathon top-5 finalist, then shipped in the FortiAIOps product to customers' network admins, built on Azure AI Foundry (Azure OpenAI models). About 70% faster resolution from before/after ticket times (self-reported).</li><li>Edge inference with ONNX Runtime and quantization, CPU-only, on access points and switches. About 40% lower latency (self-reported).</li>            </ul>
-            <p class="note">All Fortinet figures are self-reported. No repo artifacts back them.</p>
-        </li>
-        <li class="reveal">
-            <span class="when">2020</span>
-            <h3>Earlier</h3>
-            <p>Internships in security research at NCIIPC, data science at Mu Sigma, and security architecture at Cyber Boxer. B.Tech. in Information Technology, 2016 to 2020.</p>
-        </li>
-    </ol>
+<section class="h-sec h-split" id="about" aria-labelledby="h-exp">
+    <h2 id="h-exp">Where I&rsquo;ve been</h2>
+    <div>
+        <dl class="been">
+            <div><dt>Georgia Tech, CORE Robotics Lab</dt><dd>Graduate Research Assistant</dd><dd class="when">Jan 2026 to present</dd></div>
+            <div><dt>Georgia Institute of Technology</dt><dd>M.S. Computer Science, Machine Learning. GPA 3.8/4.0.</dd><dd class="when">Aug 2024 to Dec 2026</dd></div>
+            <div><dt>Fortinet, AIOps R&D</dt><dd>Software Development Engineer I, then II (ML/AI track), AIOps R&D</dd><dd class="when">Feb 2021 to Jul 2025</dd></div>
+            <div><dt>Paper and patent</dt><dd>One paper accepted at IEEE ICAIA 2026, one patent filed on anomaly detection</dd></div>
+        </dl>
+        <p class="h-more"><a href="https://vedaangchopra.live/resume.html">Full resume</a></p>
+    </div>
 </section>
 
-<section class="h-sec" id="writing" aria-labelledby="h-writing">
-    <header><h2 id="h-writing">Latest writing</h2><a href="https://vedaangchopra.live/writing.html">All writing &rarr;</a></header>
-    <ul class="posts">
-        <li class="reveal">
-            <time class="mono" datetime="2026-08-20T00:00:00-04:00">Aug 2026</time>
-            <a href="https://vedaangchopra.live/writing/malware-analysis-dataset.html">Releasing a Memory Forensics Dataset for Ransomware Detection</a>
-            <span class="tag">Security and Safety</span>
-        </li>
-        <li class="reveal">
-            <time class="mono" datetime="2026-03-11T00:00:00-04:00">Mar 2026</time>
-            <a href="https://vedaangchopra.live/writing/curie-automated-scientific-experimentation.html">Curie: Toward Rigorous and Automated Scientific Experimentation with AI Agents</a>
-            <span class="tag">Paper Reviews</span>
-        </li>
-        <li class="reveal">
-            <time class="mono" datetime="2026-03-11T00:00:00-04:00">Mar 2026</time>
-            <a href="https://vedaangchopra.live/writing/deepseek-r1-reasoning-rl.html">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL</a>
-            <span class="tag">Paper Reviews</span>
-        </li>
-        <li class="reveal">
-            <time class="mono" datetime="2026-03-11T00:00:00-04:00">Mar 2026</time>
-            <a href="https://vedaangchopra.live/writing/distserve.html">DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized LLM Serving</a>
-            <span class="tag">Paper Reviews</span>
-        </li>
-        <li class="reveal">
-            <time class="mono" datetime="2026-03-11T00:00:00-04:00">Mar 2026</time>
-            <a href="https://vedaangchopra.live/writing/hybridflow.html">HybridFlow: A Flexible and Efficient RLHF Framework for Scalable Training</a>
-            <span class="tag">Paper Reviews</span>
-        </li>
-    </ul>
-</section>
-
-<section class="h-sec" id="about" aria-labelledby="h-about">
-    <header><h2 id="h-about">How I work</h2></header>
-    <ol class="commit">
-        <li><h3>Show the mechanism</h3><p>I draw how a system works before I say it works. Each project page starts from its mechanism, then the claim.</p></li>
-        <li><h3>Report what did not work</h3><p>Ties, failed gates and negative results sit next to the wins: a CAD feedback ablation that tied, and a refusal LoRA that barely moved a jailbreak test.</p></li>
-        <li><h3>State confidence</h3><p>A number comes with its baseline, sample size and caveat. Fortinet figures are marked self-reported because no repo artifact backs them.</p></li>
-    </ol>
-</section>
-
-<section class="h-sec contact" id="contact" aria-labelledby="h-contact">
-    <header><h2 id="h-contact">Contact</h2></header>
-    <p class="lede">Open to full-time roles from January 2027. The fastest way is email.</p>
-    <p class="cluster">
-        <a class="btn" href="mailto:vedaangchopra@gatech.edu">vedaangchopra@gatech.edu</a>
-        <a class="btn-ghost" href="https://github.com/Vedaang-Chopra">GitHub</a>
-        <a class="btn-ghost" href="https://linkedin.com/in/vedaang-chopra">LinkedIn</a>
-        <a class="btn-ghost" href="https://vedaangchopra.live/resume/Vedaang_Chopra_Resume.pdf">Resume PDF</a>
-    </p>
+<section class="h-sec h-split" id="writing" aria-labelledby="h-writing">
+    <h2 id="h-writing">Latest writing</h2>
+    <div>
+        <ul class="posts">
+            <li><a href="https://vedaangchopra.live/writing/malware-analysis-dataset.html"><span class="t-name">Releasing a Memory Forensics Dataset for Ransomware Detection</span></a></li>
+            <li><a href="https://vedaangchopra.live/writing/curie-automated-scientific-experimentation.html"><span class="t-name">Curie</span><span class="sr-only">: </span><span class="t-rest">Toward Rigorous and Automated Scientific Experimentation with AI Agents</span></a></li>
+            <li><a href="https://vedaangchopra.live/writing/deepseek-r1-reasoning-rl.html"><span class="t-name">DeepSeek-R1</span><span class="sr-only">: </span><span class="t-rest">Incentivizing Reasoning Capability in LLMs via RL</span></a></li>
+            <li><a href="https://vedaangchopra.live/writing/distserve.html"><span class="t-name">DistServe</span><span class="sr-only">: </span><span class="t-rest">Disaggregating Prefill and Decoding for Goodput-Optimized LLM Serving</span></a></li>
+        </ul>
+        <p class="h-more"><a href="https://vedaangchopra.live/writing.html">All writing</a></p>
+    </div>
 </section>
 
 </div>
@@ -330,6 +202,6 @@
         </div>
     </footer>
 
-    <script src="https://vedaangchopra.live/theme/js/site.js?v=2bea836d95" defer></script>
+    <script src="https://vedaangchopra.live/theme/js/site.js?v=e8dac6c373" defer></script>
 </body>
 </html>

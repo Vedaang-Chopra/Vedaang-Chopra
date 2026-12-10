@@ -6,7 +6,19 @@
     <script>
         (function () {
             var d = document.documentElement;
-            try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+            // Colour scheme: a chosen one, or "time" (hour of the day), or "system". First visit: dark systems stay dark.
+            var dark = matchMedia('(prefers-color-scheme: dark)');
+            window.siteScheme = {
+                byHour: function () { var h = new Date().getHours(); return h >= 5 && h < 11 ? 'mint' : h >= 11 && h < 17 ? 'white' : h >= 17 && h < 21 ? 'sepia' : 'night'; },
+                mode: function () { var m; try { m = localStorage.getItem('scheme'); } catch (e) {} return m || (dark.matches ? 'system' : 'time'); },
+                apply: function () {
+                    var m = this.mode();
+                    var t = m === 'time' ? this.byHour() : m === 'system' ? (dark.matches ? 'night' : 'white') : m;
+                    if (d.dataset.theme !== t) d.dataset.theme = t;
+                }
+            };
+            window.siteScheme.apply();
+            dark.addEventListener('change', function () { window.siteScheme.apply(); });
             d.classList.add('js');
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
         })();
@@ -20,13 +32,13 @@
     <meta property="og:image" content="https://vedaangchopra.live/images/profile.png" />
 <link rel="alternate" type="application/atom+xml" href="https://vedaangchopra.live/feeds/all.atom.xml" title="Vedaang Chopra" />    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css?v=2bea836d95" />
-<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/project.css?v=2bea836d95" />
-<script src="https://vedaangchopra.live/theme/js/vis/card.js?v=2bea836d95" defer></script>
-<script src="https://vedaangchopra.live/theme/js/hero/mount.js?v=2bea836d95" defer></script>
-<script src="https://vedaangchopra.live/theme/js/vis/athena.js?v=2bea836d95" defer></script>
-<script src="https://vedaangchopra.live/theme/js/hero/athena.js?v=2bea836d95" defer></script></head>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://vedaangchopra.live/theme/css/style.css?v=e8dac6c373" />
+<link rel="stylesheet" href="https://vedaangchopra.live/theme/css/project.css?v=e8dac6c373" />
+<script src="https://vedaangchopra.live/theme/js/vis/card.js?v=e8dac6c373" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/mount.js?v=e8dac6c373" defer></script>
+<script src="https://vedaangchopra.live/theme/js/vis/athena.js?v=e8dac6c373" defer></script>
+<script src="https://vedaangchopra.live/theme/js/hero/athena.js?v=e8dac6c373" defer></script></head>
 <body data-hue="rose" data-page="project">
     <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>    <header class="site-header">
@@ -40,35 +52,39 @@
                 <a href="https://vedaangchopra.live/writing.html">Writing</a>
                 <a href="https://vedaangchopra.live/resume.html">Resume</a>
                 <a href="https://vedaangchopra.live/#about">About</a>
-                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme">
-                    <span class="sr-only">Theme</span>
-                    <svg class="i-light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-                    <svg class="i-dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-                </button>
+                <details class="scheme" id="scheme">
+                    <summary aria-label="Change colours" title="Change colours">
+                        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 20h21"/><path d="M4.5 20a8.5 8.5 0 0 1 17 0" stroke-dasharray=".1 2.6"/><circle class="scheme-sun" cx="13" cy="11.5" r="3.6"/></svg>
+                    </summary>
+                    <div class="scheme-panel">
+                        <div class="scheme-arc">
+                            <svg viewBox="0 0 264 148" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M30 92C70 2 194 2 234 92"/></svg>
+                            <button type="button" data-scheme="mint" style="left:12%;top:72px;--sw:#e8f5e9;--sw-dot:#1b5e20;--sw-ring:#1b5e20"><i></i>Mint</button>
+                            <button type="button" data-scheme="white" style="left:36%;top:8px;--sw:#fff;--sw-dot:#1a1a1a;--sw-ring:#8a8a8a"><i></i>White</button>
+                            <button type="button" data-scheme="sepia" style="left:64%;top:8px;--sw:#fdf6e3;--sw-dot:#944d1d;--sw-ring:#944d1d"><i></i>Sepia</button>
+                            <button type="button" data-scheme="night" style="left:88%;top:72px;--sw:#0f172a;--sw-dot:#38bdf8;--sw-ring:#64748b"><i></i>Night</button>
+                        </div>
+                        <div class="scheme-auto">
+                            <button type="button" data-scheme="time">Follow the time of day</button>
+                            <button type="button" data-scheme="system">Match my system</button>
+                        </div>
+                    </div>
+                </details>
             </nav>
         </div>
     </header>
 
     <main id="main" class="container">
-<article class="pj pj--diagram">
+<article class="pj">
     <header class="pj-head">
-        <p class="eyebrow"><a href="https://vedaangchopra.live/projects.html">Work</a> &middot; Project 5 of 10</p>
         <h1>ATHENA, from idea to storyboard</h1>
         <p class="lede">From a rough idea to an editable storyboard.</p>
-        <ul class="pj-meta">
-            <li><span class="status" data-status="running">Built, being hardened</span></li>
-            <li><span class="pj-k">Credit</span> Team project, Georgia Tech</li>
-            <li><span class="pj-k">Code</span> private repository, not linked</li>
-        </ul>
+        <p class="pj-meta">
+            <span>Built, being hardened</span>
+            <span>Team project, Georgia Tech</span>
+<span>Private code</span>        </p>
     </header>
 
-    <aside class="tldr" aria-label="Summary">
-        <p><b>Problem.</b> Turning a rough idea into a storyboard takes many tools, and one change forces you to redo everything.</p>
-        <p><b>Idea.</b> One graph of eight steps that remembers what it already made, so a change redoes only what it affects.</p>
-        <p><b>Result, with its caveat.</b> I report no metrics. The eight steps, five research tools and resume are built. Image generation and the text-only scene evaluator are partial, and some runs end with placeholders for failed images.</p>
-    </aside>
-
-    <div class="pj-flow">
 <figure class="figure pj-fig pj-ath" data-hero="athena">
     <svg viewBox="0 0 760 450" role="group" aria-labelledby="at-t at-d" class="pj-svg">
         <title id="at-t">From an idea to a storyboard</title>
@@ -138,67 +154,61 @@
     </svg>
     <p class="pj-read" aria-live="polite" data-default="Select a step to see what it does and makes."></p>
     <p class="pj-ctl"><button type="button" class="btn-ghost at-replay">Replay</button></p>
-    <figcaption>One graph of eight steps turns an idea into a storyboard. The seventh step loops over scenes, and the dashed stops are partial. A change redoes only the steps it affects. No metrics are reported for this project.</figcaption>
+    <figcaption>One graph of eight steps turns an idea into a storyboard. Dashed stops are partial, and no metrics are reported for this project.</figcaption>
 </figure>
 
-        <div class="pj-body">
-            <section class="pj-sec" aria-labelledby="h-problem">
-                <h2 id="h-problem">The problem</h2>
-                <p>Turning a rough idea into a storyboard takes many tools, and one change forces you to redo everything.</p>
-            </section>
+    <section class="pj-short" aria-labelledby="h-short">
+        <h2 id="h-short" class="sr-only">In short</h2>
+        <div><h3>Problem</h3><p>Turning a rough idea into a storyboard takes many tools, and one change forces you to redo everything.</p></div>
+        <div><h3>Idea</h3><p>One graph of eight steps that remembers what it already made, so a change redoes only what it affects.</p></div>
+        <div><h3>So far</h3><p>I report no metrics. The eight steps, five research tools and resume are built. Image generation and the text-only scene evaluator are partial, and some runs end with placeholders for failed images.</p></div>
+    </section>
 
-            <section class="pj-sec" aria-labelledby="h-idea">
-                <h2 id="h-idea">The idea</h2>
-                <p>One graph of eight steps that remembers what it already made, so a change redoes only what it affects. One language model reads the brief once and writes a plan. Ordinary code then follows the plan, so no model steers the run. A failure in one scene does not stop the others.</p>
-            </section>
-
-            <section class="pj-sec" aria-labelledby="h-mech">
-                <h2 id="h-mech">How it works</h2>
-                <ol class="pj-steps">
-                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Eight LangGraph nodes from intent to project assembly</span></li>
-                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Per-scene research, script, visual direction and shots run in a loop with failure isolation</span></li>
-                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Five research tools exposed as an MCP server: web, page, image, YouTube search and transcripts</span></li>
-                    <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Resume and selective regeneration from the first invalid artifact</span></li>
-                    <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Image generation with a fallback model <small>A fix for silent empty images is not yet re-verified end to end.</small></span></li>
-                    <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Scene evaluator <small>Text only.</small></span></li>
-                    <li><span class="pj-chip" data-st="proposed"><span class="pj-glyph" aria-hidden="true"></span>Proposed</span> <span class="pj-step">Video generation from the storyboard</span></li>
-                </ol>
-            </section>
-
-            <section class="pj-sec" aria-labelledby="h-walk">
-                <h2 id="h-walk">Walkthrough</h2>
-                <figure class="figure pj-walk">
-                    <div class="rs-vis" data-vis="athena" role="group" aria-label="Interactive walkthrough: ATHENA, from idea to storyboard">
-                        <script type="application/json" class="rs-vis-data">{"entries": [{"id": "full", "inner_skip": [], "label": "Full idea", "skip": []}, {"id": "script", "inner_skip": [], "label": "With a script", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}, {"id": "scenes", "inner_skip": [], "label": "With scenes", "note": "Routes the same way as a script in the code.", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}, {"id": "visual", "inner_skip": ["Research the scene", "Write the script"], "label": "Visuals only", "note": "Whether the look step runs well without a script was not checked.", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}], "inner": [{"label": "Research the scene", "per": "per scene", "status": "Built", "tools": [{"label": "Web search", "what": "Keyless web search with backup engines."}, {"label": "Page fetch", "what": "Reads a page as plain text. Offered by the MCP server only."}, {"label": "Image search", "what": "Finds reference images and their licence."}, {"label": "YouTube search", "what": "Finds videos. Needs an API key."}, {"label": "YouTube transcript", "what": "Gets the words spoken in one video. Needs an API key."}], "what": "Looks things up for the scene. Skipped if research is off or already done. A failed lookup does not stop the run."}, {"label": "Write the script", "per": "per scene", "status": "Built", "what": "Drafts narration, stage directions and dialogue."}, {"label": "Set the look", "per": "per scene", "status": "Built", "what": "Chooses lighting, colour, mood and style."}, {"label": "Plan the shots", "per": "per scene", "status": "Built", "what": "Splits the scene into ordered shots with camera angle and framing."}, {"label": "Write the image prompt", "per": "per shot", "status": "Built", "what": "Describes one shot to the image model, keeping characters consistent."}, {"label": "Generate the image", "note": "An image fix is not yet re-verified end to end.", "per": "per shot", "status": "Partial", "tools": [{"label": "Image model", "what": "A FLUX model through NVIDIA NIM."}, {"label": "Fallback model", "what": "A different FLUX model, tried if the first one errors."}], "what": "Checks the prompt, then asks the image model. If it errors, a backup model is tried. If all fail, a marked placeholder is kept."}, {"label": "Check the scene", "note": "The evaluator reads text only.", "per": "per scene", "status": "Partial", "what": "Reports what a viewer might understand or miss. It is a signal only, with no repair loop."}], "nodes": [{"id": "understand", "label": "Understand the idea", "makes": "The intent and the plan, or a question for you.", "status": "Built", "what": "Reads your brief and writes the plan."}, {"id": "brainstorm", "label": "Brainstorm", "makes": "One chosen concept with its reason.", "status": "Built", "what": "Comes up with ideas and picks one, keeping the others."}, {"id": "characters", "label": "Design characters", "makes": "A list of characters.", "status": "Built", "what": "Designs who is in the story, unless the plan says no characters are needed."}, {"id": "world", "label": "Build the world", "makes": "The world.", "status": "Built", "what": "Sets the place, the time period and the mood, unless the plan says it is not needed."}, {"id": "story", "label": "Write the story", "makes": "The story.", "status": "Built", "what": "Combines the concept, characters and world into a story told in beats."}, {"id": "scenes", "label": "Split into scenes", "makes": "Empty scene shells, ready to fill.", "status": "Built", "what": "Cuts the story into ordered scenes."}, {"id": "each", "label": "Work on each scene", "makes": "Scripts, looks, shots and images for each scene.", "status": "Built", "what": "Runs the scene and shot steps in order, one scene at a time."}, {"id": "assemble", "label": "Assemble the storyboard", "makes": "The storyboard as a data file and a web page.", "status": "Built", "what": "Collects everything into one project and writes the editable storyboard files."}], "source_note": "Drawn from the project code (the LangGraph wiring and node modules). Entry routing is from reading the code, not from a live run. Team project.", "steps": [{"body": "You write a short brief. One language model reads it once and decides the whole plan: which steps to run, which to skip, and whether to research. Plain code then follows that plan, so no model is steering the run.", "plan_label": "The plan (ExecutionPlan)", "plan_note": "Decided once, then followed by ordinary code. It can pause to ask you a clarifying question.", "title": "You give it a rough idea"}, {"body": "Each step reads what the earlier ones wrote and adds its own piece. Click a step to see what it does.", "hint": "Click a step.", "title": "A graph of eight steps does the work"}, {"body": "This one step loops over every scene. A failure in one scene does not stop the others.", "details_label": "Show the steps inside", "image_label": "Image models", "research_label": "Research tools (an MCP server, a standard way to offer tools to a model)", "title": "Inside \u0027work on each scene\u0027"}, {"caption": "Steps whose output already exists are skipped, which is how runs resume and how an edit redoes only what it affects.", "pick": "Where the run starts", "title": "Nothing is redone twice"}, {"body": "Some parts work, some are half done, and one is only an idea.", "title": "Where it is today"}], "title": "How ATHENA turns a rough idea into a storyboard", "today": [{"label": "Routing, resume and tools", "status": "Built", "what": "Skipping steps, resuming a run and the research tools work."}, {"label": "Image generation and scene evaluator", "status": "Partial", "what": "An image fix is not yet re-verified end to end. The evaluator reads text only."}, {"label": "Video generation from the storyboard", "status": "Proposed", "what": "A possible next step. It is not built and is not part of the graph."}]}</script>
-                    </div>
-                    <figcaption>Interactive walkthrough of ATHENA, from idea to storyboard. Each part is marked built, partial, proposed or tried and did not work.</figcaption>
-                </figure>
-            </section>
-
-
-
-
-            <section class="pj-sec" aria-labelledby="h-limits">
-                <h2 id="h-limits">Limits and confidence</h2>
-                <ul><li>The image step is not re-verified end to end.</li><li>The scene evaluator reads text only and has no repair loop.</li><li>Some runs finish with marked placeholders where an image call failed.</li><li>Video generation from the storyboard is only an idea.</li><li>A manuscript is in preparation.</li></ul>
-                <p class="pj-conf"><b>Confidence.</b> Medium. The graph, routing and resume are read from the code; routing has not been checked in a live run.</p>
-            </section>
-
-            <section class="pj-sec" aria-labelledby="h-figs">
-                <h2 id="h-figs">Figures from my notebooks</h2>
-                <figure class="figure pj-nbfig">
-                    <div class="pj-pair">
-                        <img src="https://vedaangchopra.live/images/resume/athena_generated_shot.webp" alt="AI-generated storyboard frame of a woman sipping iced coffee in a cafe." loading="lazy" decoding="async">
-                    </div>
-                    <figcaption>One generated shot from a live ATHENA run of a coffee ad; some image calls in other runs fail and leave placeholders, and the evaluator is text-only. Illustration, not a measurement.</figcaption>
-                </figure>
-            </section>
-
-            <section class="pj-sec" aria-labelledby="h-skills">
-                <h2 id="h-skills">Skills used</h2>
-                <ul class="pj-chips"><li class="chip">LangGraph</li><li class="chip">Pydantic structured generation</li><li class="chip">Multi-agent orchestration</li><li class="chip">Tool and function calling</li></ul>
-            </section>
+    <section class="pj-sec" aria-labelledby="h-walk">
+        <h2 id="h-walk">Walkthrough</h2>
+        <div class="rs-vis pj-walk" data-vis="athena" role="group" aria-label="Interactive walkthrough: ATHENA, from idea to storyboard">
+            <script type="application/json" class="rs-vis-data">{"entries": [{"id": "full", "inner_skip": [], "label": "Full idea", "skip": []}, {"id": "script", "inner_skip": [], "label": "With a script", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}, {"id": "scenes", "inner_skip": [], "label": "With scenes", "note": "Routes the same way as a script in the code.", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}, {"id": "visual", "inner_skip": ["Research the scene", "Write the script"], "label": "Visuals only", "note": "Whether the look step runs well without a script was not checked.", "skip": ["brainstorm", "characters", "world", "story", "scenes"]}], "inner": [{"label": "Research the scene", "per": "per scene", "status": "Built", "tools": [{"label": "Web search", "what": "Keyless web search with backup engines."}, {"label": "Page fetch", "what": "Reads a page as plain text. Offered by the MCP server only."}, {"label": "Image search", "what": "Finds reference images and their licence."}, {"label": "YouTube search", "what": "Finds videos. Needs an API key."}, {"label": "YouTube transcript", "what": "Gets the words spoken in one video. Needs an API key."}], "what": "Looks things up for the scene. Skipped if research is off or already done. A failed lookup does not stop the run."}, {"label": "Write the script", "per": "per scene", "status": "Built", "what": "Drafts narration, stage directions and dialogue."}, {"label": "Set the look", "per": "per scene", "status": "Built", "what": "Chooses lighting, colour, mood and style."}, {"label": "Plan the shots", "per": "per scene", "status": "Built", "what": "Splits the scene into ordered shots with camera angle and framing."}, {"label": "Write the image prompt", "per": "per shot", "status": "Built", "what": "Describes one shot to the image model, keeping characters consistent."}, {"label": "Generate the image", "note": "An image fix is not yet re-verified end to end.", "per": "per shot", "status": "Partial", "tools": [{"label": "Image model", "what": "A FLUX model through NVIDIA NIM."}, {"label": "Fallback model", "what": "A different FLUX model, tried if the first one errors."}], "what": "Checks the prompt, then asks the image model. If it errors, a backup model is tried. If all fail, a marked placeholder is kept."}, {"label": "Check the scene", "note": "The evaluator reads text only.", "per": "per scene", "status": "Partial", "what": "Reports what a viewer might understand or miss. It is a signal only, with no repair loop."}], "nodes": [{"id": "understand", "label": "Understand the idea", "makes": "The intent and the plan, or a question for you.", "status": "Built", "what": "Reads your brief and writes the plan."}, {"id": "brainstorm", "label": "Brainstorm", "makes": "One chosen concept with its reason.", "status": "Built", "what": "Comes up with ideas and picks one, keeping the others."}, {"id": "characters", "label": "Design characters", "makes": "A list of characters.", "status": "Built", "what": "Designs who is in the story, unless the plan says no characters are needed."}, {"id": "world", "label": "Build the world", "makes": "The world.", "status": "Built", "what": "Sets the place, the time period and the mood, unless the plan says it is not needed."}, {"id": "story", "label": "Write the story", "makes": "The story.", "status": "Built", "what": "Combines the concept, characters and world into a story told in beats."}, {"id": "scenes", "label": "Split into scenes", "makes": "Empty scene shells, ready to fill.", "status": "Built", "what": "Cuts the story into ordered scenes."}, {"id": "each", "label": "Work on each scene", "makes": "Scripts, looks, shots and images for each scene.", "status": "Built", "what": "Runs the scene and shot steps in order, one scene at a time."}, {"id": "assemble", "label": "Assemble the storyboard", "makes": "The storyboard as a data file and a web page.", "status": "Built", "what": "Collects everything into one project and writes the editable storyboard files."}], "source_note": "Drawn from the project code (the LangGraph wiring and node modules). Entry routing is from reading the code, not from a live run. Team project.", "steps": [{"body": "You write a short brief. One language model reads it once and decides the whole plan: which steps to run, which to skip, and whether to research. Plain code then follows that plan, so no model is steering the run.", "plan_label": "The plan (ExecutionPlan)", "plan_note": "Decided once, then followed by ordinary code. It can pause to ask you a clarifying question.", "title": "You give it a rough idea"}, {"body": "Each step reads what the earlier ones wrote and adds its own piece. Click a step to see what it does.", "hint": "Click a step.", "title": "A graph of eight steps does the work"}, {"body": "This one step loops over every scene. A failure in one scene does not stop the others.", "details_label": "Show the steps inside", "image_label": "Image models", "research_label": "Research tools (an MCP server, a standard way to offer tools to a model)", "title": "Inside \u0027work on each scene\u0027"}, {"caption": "Steps whose output already exists are skipped, which is how runs resume and how an edit redoes only what it affects.", "pick": "Where the run starts", "title": "Nothing is redone twice"}, {"body": "Some parts work, some are half done, and one is only an idea.", "title": "Where it is today"}], "title": "How ATHENA turns a rough idea into a storyboard", "today": [{"label": "Routing, resume and tools", "status": "Built", "what": "Skipping steps, resuming a run and the research tools work."}, {"label": "Image generation and scene evaluator", "status": "Partial", "what": "An image fix is not yet re-verified end to end. The evaluator reads text only."}, {"label": "Video generation from the storyboard", "status": "Proposed", "what": "A possible next step. It is not built and is not part of the graph."}]}</script>
         </div>
+    </section>
+
+
+    <div class="pj-more">
+    <details class="more">
+        <summary>How it works</summary>
+<p> One language model reads the brief once and writes a plan. Ordinary code then follows the plan, so no model steers the run. A failure in one scene does not stop the others.</p>        <ol class="pj-steps">
+            <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Eight LangGraph nodes from intent to project assembly</span></li>
+            <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Per-scene research, script, visual direction and shots run in a loop with failure isolation</span></li>
+            <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Five research tools exposed as an MCP server: web, page, image, YouTube search and transcripts</span></li>
+            <li><span class="pj-chip" data-st="built"><span class="pj-glyph" aria-hidden="true"></span>Built</span> <span class="pj-step">Resume and selective regeneration from the first invalid artifact</span></li>
+            <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Image generation with a fallback model <small>A fix for silent empty images is not yet re-verified end to end.</small></span></li>
+            <li><span class="pj-chip" data-st="partial"><span class="pj-glyph" aria-hidden="true"></span>Partial</span> <span class="pj-step">Scene evaluator <small>Text only.</small></span></li>
+            <li><span class="pj-chip" data-st="proposed"><span class="pj-glyph" aria-hidden="true"></span>Proposed</span> <span class="pj-step">Video generation from the storyboard</span></li>
+        </ol>
+    </details>
+
+
+
+
+    <details class="more">
+        <summary>Limits and how sure I am</summary>
+        <ul><li>The image step is not re-verified end to end.</li><li>The scene evaluator reads text only and has no repair loop.</li><li>Some runs finish with marked placeholders where an image call failed.</li><li>Video generation from the storyboard is only an idea.</li><li>A manuscript is in preparation.</li></ul>
+        <p class="pj-conf">Medium. The graph, routing and resume are read from the code; routing has not been checked in a live run.</p>
+    </details>
+
+    <details class="more">
+        <summary>Figures from my notebooks</summary>
+        <figure class="figure pj-nbfig">
+            <div class="pj-pair">
+                <img src="https://vedaangchopra.live/images/resume/athena_generated_shot.webp" alt="AI-generated storyboard frame of a woman sipping iced coffee in a cafe." loading="lazy" decoding="async">
+            </div>
+            <figcaption>One generated shot from a live ATHENA run of a coffee ad; some image calls in other runs fail and leave placeholders, and the evaluator is text-only. Illustration, not a measurement.</figcaption>
+        </figure>
+    </details>
+
+    <details class="more">
+        <summary>Skills used</summary>
+        <ul class="pj-chips"><li class="chip">LangGraph</li><li class="chip">Pydantic structured generation</li><li class="chip">Multi-agent orchestration</li><li class="chip">Tool and function calling</li></ul>
+    </details>
     </div>
 
     <nav class="pj-nav" aria-label="Other projects">
@@ -219,6 +229,6 @@
         </div>
     </footer>
 
-    <script src="https://vedaangchopra.live/theme/js/site.js?v=2bea836d95" defer></script>
+    <script src="https://vedaangchopra.live/theme/js/site.js?v=e8dac6c373" defer></script>
 </body>
 </html>

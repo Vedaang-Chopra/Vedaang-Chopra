@@ -97,8 +97,7 @@
     addEventListener('resize', sync);
     document.addEventListener('visibilitychange', sync);
     [rm, narrow].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', sync); });
-    var tg = document.getElementById('theme-toggle');
-    if (tg) tg.addEventListener('click', function () { setTimeout(function () { colors(); if (!raf) draw(); }, 30); });
+    new MutationObserver(function () { colors(); if (!raf) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (e) { inView = e[0].isIntersecting; sync(); }).observe(cv);
     }

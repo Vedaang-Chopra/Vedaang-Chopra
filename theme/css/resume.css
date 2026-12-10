@@ -50,9 +50,6 @@
 .cv-proj p { max-width: var(--prose); line-height: 1.55; }
 .cv .cv-proj p + p { margin-top: var(--s-2); }
 .cv-proj .cv-credit { font: var(--step--1)/1.5 var(--font-ui); color: var(--ink-3); }
-.cv-proj .cv-tag { font: 500 var(--step-0)/1.5 var(--font-ui); }
-.cv-proj .cv-sofar { color: var(--ink-2); }
-.cv-sofar b { font: 600 var(--step--1)/1 var(--font-ui); color: var(--p); margin-right: .35em; }
 .cv .cv-sub { margin: var(--s-6) 0 var(--s-3); font-size: var(--step-0); }
 .cv-small { list-style: none; margin: 0; padding: 0; border-top: var(--rule-w) solid var(--rule); }
 .cv-small li { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: var(--s-1) var(--s-5); padding-block: var(--s-3); border-bottom: var(--rule-w) solid var(--rule); line-height: 1.45; }
@@ -82,10 +79,18 @@
 .cv [data-skills] { transition: opacity 180ms ease-out; scroll-margin-top: var(--s-6); }
 .cv.is-picked [data-skills]:not(.hit) { opacity: .38; }
 
-/* Education, paper, tools */
-.cv-line + .cv-line { margin-top: var(--s-4); }
-.cv .cv-line h3 { font-size: var(--step-0); max-width: 34em; }
-.cv-line > p { max-width: var(--prose); color: var(--ink-2); line-height: 1.5; }
+/* Education, paper, tools, and the details that hold the long parts */
+.cv .cv-line { max-width: 52rem; line-height: 1.5; color: var(--ink-2); }
+.cv .cv-line + .cv-line { margin-top: var(--s-3); }
+.cv-line b { color: var(--ink); font-weight: 600; }
+.cv-line .cv-dates { white-space: nowrap; }
+.cv .more { margin-top: var(--s-4); }
+.more > summary { cursor: pointer; font: 500 var(--step--1)/1.5 var(--font-ui); color: var(--accent); }
+.more[open] > summary { margin-bottom: var(--s-3); }
+.cv-job .more ul { margin-top: 0; }
+.cv-tool + .cv-tool { margin-top: var(--s-4); }
+.cv .cv-tool h3 { font-size: var(--step-0); }
+.cv-tool > p { max-width: var(--prose); color: var(--ink-2); line-height: 1.5; }
 
 @media (max-width: 640px) {
     .cv-proj { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
@@ -104,5 +109,6 @@
     body { background: #fff; color: #000; font-size: 9.5pt; line-height: 1.35; }
     .cv, .cv-proj { display: block; }
     .cv-main > section + section { margin-top: 12pt; }
-    .cv-job, .cv-proj, .cv-line, .cv-train tr { break-inside: avoid; }
+    .more > summary { display: none; }
+    .cv-job, .cv-proj, .cv-line, .cv-tool, .cv-train tr { break-inside: avoid; }
 }

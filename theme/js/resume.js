@@ -16,6 +16,8 @@
         var places = new Map();
         root.querySelectorAll('[data-skills~="' + btn.dataset.skill + '"]').forEach(function (el) {
             el.classList.add('hit');
+            var d = el.closest('details.more');
+            if (d) d.open = true;
             var owner = el.closest('[data-name]');
             places.set(owner.id, owner.dataset.name);
         });
@@ -28,6 +30,16 @@
         });
     }
     buttons.forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
+
+    // Print shows everything: open every details, then put them back.
+    var wasOpen = [];
+    window.addEventListener('beforeprint', function () {
+        root.querySelectorAll('details').forEach(function (d) { wasOpen.push([d, d.open]); d.open = true; });
+    });
+    window.addEventListener('afterprint', function () {
+        wasOpen.forEach(function (x) { x[0].open = x[1]; });
+        wasOpen = [];
+    });
 
     var links = {};
     root.querySelectorAll('.cv-rail nav a').forEach(function (a) { links[a.hash.slice(1)] = a; });

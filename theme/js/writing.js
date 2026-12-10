@@ -68,9 +68,10 @@
     // Series panel: hovering or focusing a part lights the stage it explains.
     var fig = document.querySelector('.w-lead-fig');
     document.querySelectorAll('.w-lead a[data-stage]').forEach(function (a) {
+        var row = a.closest('li');
         var on = function () { fig.dataset.on = a.dataset.stage; };
         var off = function () { delete fig.dataset.on; };
-        a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
-        a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
+        row.addEventListener('mouseenter', on); row.addEventListener('mouseleave', off);
+        a.addEventListener('focus', on); a.addEventListener('blur', off);
     });
 })();
