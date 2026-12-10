@@ -21,17 +21,19 @@
 <p class="pj-unit">Unit: {{ c.chart.unit }}.</p>
 {% endmacro %}
 
-{% macro card(c) %}
-<article class="pj-card{% if c.kind == 'negative' %} is-neg{% endif %} reveal" id="card-{{ c.id }}">
+{% macro card(c, fold=false) %}
+<article class="pj-card reveal" id="card-{{ c.id }}">
     <h3>{{ c.title }}</h3>
     <p class="pj-headline"><b class="mono">{{ c.headline }}</b> <span>{{ c.headline_note }}</span></p>
     {{ bars(c) }}
+    <p class="pj-caveat"><b>Caveat.</b> {{ c.caveat }}</p>
+    {% if fold %}<details class="more"><summary>Baseline, sample size and setting</summary>{% endif %}
     <dl class="pj-facts">
         <div><dt>Baseline</dt><dd>{{ c.baseline }}</dd></div>
         <div><dt>Sample size</dt><dd>{{ c.n }}</dd></div>
         <div><dt>Setting</dt><dd>{{ c.setting }}</dd></div>
     </dl>
-    <p class="pj-caveat"><b>Caveat.</b> {{ c.caveat }}</p>
+    {% if fold %}</details>{% endif %}
 </article>
 {% endmacro %}
 

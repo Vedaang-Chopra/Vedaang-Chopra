@@ -1,6 +1,5 @@
 {% extends "project_base.html" %}
 {% set project_id = 'athena' %}
-{% block layout_class %}pj--diagram{% endblock %}
 
 {% block figure %}
 {% set nodes = RESUME_VISUALS.athena.nodes %}
@@ -44,6 +43,6 @@
     </svg>
     <p class="pj-read" aria-live="polite" data-default="Select a step to see what it does and makes."></p>
     <p class="pj-ctl"><button type="button" class="btn-ghost at-replay">Replay</button></p>
-    <figcaption>One graph of eight steps turns an idea into a storyboard. The seventh step loops over scenes, and the dashed stops are partial. A change redoes only the steps it affects. No metrics are reported for this project.</figcaption>
+    <figcaption>One graph of eight steps turns an idea into a storyboard. Dashed stops are partial, and no metrics are reported for this project.</figcaption>
 </figure>
 {% endblock %}

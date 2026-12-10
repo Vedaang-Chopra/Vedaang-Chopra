@@ -1,6 +1,5 @@
 {% extends "project_base.html" %}
 {% set project_id = 'artemis' %}
-{% block layout_class %}pj--margin{% endblock %}
 
 {% block figure %}
 {% set ladder = RESUME_VISUALS.artemis.ladder %}
@@ -8,7 +7,6 @@
 {% set base_y = 290 %}
 {% set best_y = base_y - ladder[0].v * 100 * 3.57 %}
 {% set orc_y = base_y - ladder[3].v * 100 * 3.57 %}
-<div class="pj-fig-wrap">
 <figure class="figure pj-fig pj-art" data-hero="artemis">
     <svg viewBox="0 0 700 340" role="group" aria-labelledby="ar-t ar-d" class="pj-svg">
         <title id="ar-t">Accuracy ladder for routing</title>
@@ -41,13 +39,6 @@
         <text x="576" y="{{ ((orc_y + best_y) / 2 + 13)|round(1) }}" font-family="var(--font-ui)" font-size="11" fill="currentColor">headroom</text>
     </svg>
     <p class="pj-read" aria-live="polite" data-default="Focus or hover a column for what it means."></p>
-    <figcaption>A perfect router would reach {{ (ladder[3].v * 100)|round(1) }}%, which is {{ ((ladder[3].v - ladder[0].v) * 100)|round(2) }} points above the best single model. A per-task lookup gets {{ (ladder[1].v * 100)|round(1) }}%. My learned router gets {{ (ladder[2].v * 100)|round(1) }}% and loses to the lookup. Test split, {{ RESUME_VISUALS.artemis.counts.test_questions }} questions, five-model pool, offline.</figcaption>
+    <figcaption>A perfect router, which uses the answers and so is only a ceiling, would reach {{ (ladder[3].v * 100)|round(1) }}%, {{ ((ladder[3].v - ladder[0].v) * 100)|round(2) }} points above the best single model, while my learned router gets {{ (ladder[2].v * 100)|round(1) }}% and loses to the per-task lookup at {{ (ladder[1].v * 100)|round(1) }}% (test split, {{ RESUME_VISUALS.artemis.counts.test_questions }} questions, five-model pool, offline).</figcaption>
 </figure>
-<div class="pj-notes">
-{% for l in PG.leaks %}
-    <aside class="sidenote pj-leak"><span class="pj-tag">{{ l.label }}</span> {{ l.text }}</aside>
-{% endfor %}
-    <aside class="sidenote">The oracle picks the best model per question after seeing the answers. Read it as a ceiling, not as something I built.</aside>
-</div>
-</div>
 {% endblock %}

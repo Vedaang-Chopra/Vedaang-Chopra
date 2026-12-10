@@ -1,4 +1,4 @@
-{# One page per project. A child sets project_id, then overrides `figure` and optionally `layout_class`, `body`, `sec_*`. #}
+{# One page per project. A child sets project_id, then overrides `figure` and optionally `sec_*` or `mech_list`. #}
 {% extends "base.html" %}
 {% from "project_macros.html" import chip, card %}
 {% set P = RESUME_PROJECTS[project_id] %}
@@ -11,6 +11,12 @@
 {% for t in RESUME.skills %}{% for s in t['items'] %}{% set _ = SKL.update({s.id: s.label}) %}{% endfor %}{% endfor %}
 {% set results = [] %}{% set negatives = [] %}
 {% for cid in P.cards %}{% set c = RESUME_CARDS[cid] %}{% if c.kind == 'negative' %}{% set _ = negatives.append(c) %}{% else %}{% set _ = results.append(c) %}{% endif %}{% endfor %}
+{% set p_first = PG.problem.split('. ')[0]|trim('.') %}
+{% set i_first = PG.idea.split('. ')[0]|trim('.') %}
+{% set p_rest = PG.problem.split('. ')[1:]|join('. ') %}
+{% set i_rest = PG.idea.split('. ')[1:]|join('. ') %}
+{% set mech_neg = P.mechanism|selectattr('status', 'equalto', 'negative')|list %}
+{% set neg_count = negatives|length + mech_neg|length + (PG.negatives|length if PG.negatives else 0) %}
 
 {% block title %}{{ P.name }} - {{ SITENAME }}{% endblock %}
 {% block description %}{{ P.summary }}{% endblock %}
@@ -31,141 +37,126 @@
 
 {% block content %}
 {% set idx = ORDER.index(project_id) %}
-<article class="pj {% block layout_class %}{% endblock %}">
+<article class="pj">
     <header class="pj-head">
-        <p class="eyebrow"><a href="{{ SITEURL }}/projects.html">Work</a> &middot; Project {{ (FEATURED + OTHERS).index(project_id) + 1 }} of 10</p>
         <h1>{{ P.name }}</h1>
         <p class="lede">{{ P.summary }}</p>
-        <ul class="pj-meta">
-            <li><span class="status" data-status="running">{{ P.state }}</span></li>
-            <li><span class="pj-k">Credit</span> {{ P.credit }}</li>
-            {% if PG.dates %}<li><span class="pj-k">Dates</span> {{ PG.dates }}</li>{% endif %}
-            {% if P.links %}
-            <li>{% for l in P.links %}<a class="btn-ghost" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</li>
-            {% else %}
-            <li><span class="pj-k">Code</span> private repository, not linked</li>
-            {% endif %}
-        </ul>
+        <p class="pj-meta">
+            <span>{{ P.state }}</span>
+            <span>{{ P.credit }}</span>
+            {% if PG.dates %}<span>{{ PG.dates }}</span>{% endif %}
+            {% if P.links %}{% for l in P.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}{% else %}<span>Private code</span>{% endif %}
+        </p>
     </header>
 
-    <aside class="tldr" aria-label="Summary">
-        <p><b>Problem.</b> {{ PG.problem.split('. ')[0]|trim('.') }}.</p>
-        <p><b>Idea.</b> {{ PG.idea.split('. ')[0]|trim('.') }}.</p>
-        <p><b>Result, with its caveat.</b> {{ PG.tldr_result }}</p>
-    </aside>
+    {% block figure %}{% endblock %}
 
-    <div class="pj-flow">
-        {% block figure %}{% endblock %}
+    <section class="pj-short" aria-labelledby="h-short">
+        <h2 id="h-short" class="sr-only">In short</h2>
+        <div><h3>Problem</h3><p>{{ p_first }}.</p></div>
+        <div><h3>Idea</h3><p>{{ i_first }}.</p></div>
+        <div><h3>So far</h3><p>{{ PG.tldr_result }}</p></div>
+    </section>
 
-        <div class="pj-body">
-        {% block body %}
-            {% block sec_problem %}
-            <section class="pj-sec" aria-labelledby="h-problem">
-                <h2 id="h-problem">The problem</h2>
-                <p>{{ PG.problem }}</p>
-            </section>
-            {% endblock %}
-
-            {% block sec_idea %}
-            <section class="pj-sec" aria-labelledby="h-idea">
-                <h2 id="h-idea">The idea</h2>
-                <p>{{ PG.idea }}</p>
-            </section>
-            {% endblock %}
-
-            {% block sec_mechanism %}
-            {% if P.mechanism %}
-            <section class="pj-sec" aria-labelledby="h-mech">
-                <h2 id="h-mech">How it works</h2>
-                <ol class="pj-steps">
-                {% for m in P.mechanism %}
-                    <li>{{ chip(m.status, SK[m.status]) }} <span class="pj-step">{{ m.label }}{% if m.note %} <small>{{ m.note }}</small>{% endif %}</span></li>
-                {% endfor %}
-                </ol>
-            </section>
-            {% endif %}
-            {% endblock %}
-
-            {% block sec_walkthrough %}
-            {% if P.visual and RESUME_VISUALS.get(P.visual) %}
-            <section class="pj-sec" aria-labelledby="h-walk">
-                <h2 id="h-walk">Walkthrough</h2>
-                <figure class="figure pj-walk">
-                    <div class="rs-vis" data-vis="{{ P.visual }}" role="group" aria-label="Interactive walkthrough: {{ P.name|e }}">
-                        <script type="application/json" class="rs-vis-data">{{ RESUME_VISUALS[P.visual]|tojson }}</script>
-                    </div>
-                    <figcaption>Interactive walkthrough of {{ P.name }}. Each part is marked built, partial, proposed or tried and did not work.</figcaption>
-                </figure>
-            </section>
-            {% endif %}
-            {% endblock %}
-
-            {% block sec_extra %}{% endblock %}
-
-            {% block sec_results %}
-            {% if results %}
-            <section class="pj-sec" aria-labelledby="h-results">
-                <h2 id="h-results">Results</h2>
-                {% for c in results %}{{ card(c) }}{% endfor %}
-            </section>
-            {% elif PG.results_note %}
-            <section class="pj-sec" aria-labelledby="h-results">
-                <h2 id="h-results">Results</h2>
-                <p>{{ PG.results_note }}</p>
-            </section>
-            {% endif %}
-            {% endblock %}
-
-            {% block sec_negative %}
-            {% set mech_neg = P.mechanism|selectattr('status', 'equalto', 'negative')|list %}
-            {% if negatives or mech_neg or PG.negatives %}
-            <section class="pj-sec" aria-labelledby="h-neg">
-                <h2 id="h-neg">What did not work</h2>
-                {% if mech_neg or PG.negatives %}
-                <ul class="pj-neg">
-                {% for m in mech_neg %}<li>{{ m.label }}.{% if m.note %} {{ m.note }}{% endif %}</li>{% endfor %}
-                {% for t in PG.negatives %}<li>{{ t }}</li>{% endfor %}
-                </ul>
-                {% endif %}
-                {% for c in negatives %}{{ card(c) }}{% endfor %}
-            </section>
-            {% endif %}
-            {% endblock %}
-
-            {% block sec_limits %}
-            <section class="pj-sec" aria-labelledby="h-limits">
-                <h2 id="h-limits">Limits and confidence</h2>
-                <ul>{% for l in PG.limits %}<li>{{ l }}</li>{% endfor %}</ul>
-                <p class="pj-conf"><b>Confidence.</b> {{ PG.confidence }}</p>
-            </section>
-            {% endblock %}
-
-            {% block sec_figures %}
-            {% if P.figures %}
-            <section class="pj-sec" aria-labelledby="h-figs">
-                <h2 id="h-figs">Figures from my notebooks</h2>
-                {% for f in P.figures %}
-                <figure class="figure pj-nbfig">
-                    <div class="pj-pair">
-                        <img src="{{ SITEURL }}/images/resume/{{ f.file }}" alt="{{ f.alt|e }}" loading="lazy" decoding="async">
-                        {% if f.compare_file %}<img src="{{ SITEURL }}/images/resume/{{ f.compare_file }}" alt="{{ f.compare_alt|e }}" loading="lazy" decoding="async">{% endif %}
-                    </div>
-                    <figcaption>{{ f.caption }}{% if f.tier == 'ILLUSTRATIVE' %} Illustration, not a measurement.{% endif %}</figcaption>
-                </figure>
-                {% endfor %}
-            </section>
-            {% endif %}
-            {% endblock %}
-
-            {% block sec_skills %}
-            <section class="pj-sec" aria-labelledby="h-skills">
-                <h2 id="h-skills">Skills used</h2>
-                <ul class="pj-chips">{% for s in P.skills %}<li class="chip">{{ SKL.get(s, s) }}</li>{% endfor %}</ul>
-            </section>
-            {% endblock %}
-        {% endblock %}
+    {% block body %}
+    {% block sec_walkthrough %}
+    {% if P.visual and RESUME_VISUALS.get(P.visual) %}
+    <section class="pj-sec" aria-labelledby="h-walk">
+        <h2 id="h-walk">Walkthrough</h2>
+        <div class="rs-vis pj-walk" data-vis="{{ P.visual }}" role="group" aria-label="Interactive walkthrough: {{ P.name|e }}">
+            <script type="application/json" class="rs-vis-data">{{ RESUME_VISUALS[P.visual]|tojson }}</script>
         </div>
+    </section>
+    {% endif %}
+    {% endblock %}
+
+    {% block sec_results %}
+    {% if results %}
+    <section class="pj-sec" aria-labelledby="h-results">
+        <h2 id="h-results">Results</h2>
+        {{ card(results[0], true) }}
+    </section>
+    {% endif %}
+    {% endblock %}
+
+    <div class="pj-more">
+    {% block sec_mechanism %}
+    {% if p_rest or i_rest or P.mechanism %}
+    <details class="more">
+        <summary>How it works</summary>
+        {% if p_rest or i_rest %}<p>{{ p_rest }} {{ i_rest }}</p>{% endif %}
+        {% block mech_list %}
+        {% if P.mechanism %}
+        <ol class="pj-steps">
+        {% for m in P.mechanism %}
+            <li>{{ chip(m.status, SK[m.status]) }} <span class="pj-step">{{ m.label }}{% if m.note %} <small>{{ m.note }}</small>{% endif %}</span></li>
+        {% endfor %}
+        </ol>
+        {% endif %}
+        {% endblock %}
+    </details>
+    {% endif %}
+    {% endblock %}
+
+    {% block sec_extra %}{% endblock %}
+
+    {% block sec_more_results %}
+    {% if results|length > 1 %}
+    <details class="more">
+        <summary>More results</summary>
+        {% for c in results[1:] %}{{ card(c) }}{% endfor %}
+    </details>
+    {% endif %}
+    {% endblock %}
+
+    {% block sec_negative %}
+    {% if neg_count %}
+    <details class="more">
+        <summary>What did not work ({{ neg_count }})</summary>
+        {% if mech_neg or PG.negatives %}
+        <ul class="pj-neg">
+        {% for m in mech_neg %}<li>{{ m.label }}.{% if m.note %} {{ m.note }}{% endif %}</li>{% endfor %}
+        {% for t in PG.negatives %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% for c in negatives %}{{ card(c) }}{% endfor %}
+    </details>
+    {% endif %}
+    {% endblock %}
+
+    {% block sec_limits %}
+    <details class="more">
+        <summary>Limits and how sure I am</summary>
+        <ul>{% for l in PG.limits %}<li>{{ l }}</li>{% endfor %}{% for l in PG.leaks %}<li>{{ l.label }}. {{ l.text }}</li>{% endfor %}</ul>
+        <p class="pj-conf">{{ PG.confidence }}</p>
+    </details>
+    {% endblock %}
+
+    {% block sec_figures %}
+    {% if P.figures %}
+    <details class="more">
+        <summary>Figures from my notebooks</summary>
+        {% for f in P.figures %}
+        <figure class="figure pj-nbfig">
+            <div class="pj-pair">
+                <img src="{{ SITEURL }}/images/resume/{{ f.file }}" alt="{{ f.alt|e }}" loading="lazy" decoding="async">
+                {% if f.compare_file %}<img src="{{ SITEURL }}/images/resume/{{ f.compare_file }}" alt="{{ f.compare_alt|e }}" loading="lazy" decoding="async">{% endif %}
+            </div>
+            <figcaption>{{ f.caption }}{% if f.tier == 'ILLUSTRATIVE' %} Illustration, not a measurement.{% endif %}</figcaption>
+        </figure>
+        {% endfor %}
+    </details>
+    {% endif %}
+    {% endblock %}
+
+    {% block sec_skills %}
+    <details class="more">
+        <summary>Skills used</summary>
+        <ul class="pj-chips">{% for s in P.skills %}<li class="chip">{{ SKL.get(s, s) }}</li>{% endfor %}</ul>
+    </details>
+    {% endblock %}
     </div>
+    {% endblock %}
 
     <nav class="pj-nav" aria-label="Other projects">
         {% set prev = ORDER[(idx - 1) % ORDER|length] %}

@@ -46,10 +46,10 @@
 #writing-list { scroll-margin-top: 4rem; }
 .w-topic { display: grid; gap: var(--s-5); margin-top: var(--s-7); scroll-margin-top: 5rem; }
 .w-topic > header h2 { margin: 0 0 var(--s-2); font-size: var(--step-2); color: var(--p); }
-.w-topic > header p { margin: 0; color: var(--ink-2); line-height: 1.5; max-width: 30rem; }
 .w-topic[hidden], .w-lead[hidden] { display: none; }
 .w-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
-.w-entry { position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+.w-entry { position: relative; display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+.w-entry .wg { width: 6rem; height: 6rem; }
 .w-entry h3 { margin: 0 0 var(--s-2); }
 .w-entry h3 a { color: var(--ink); text-decoration: none; }
 .w-entry h3 a::after { content: ""; position: absolute; inset: 0; }
@@ -66,8 +66,8 @@
     .w-topic > header { position: sticky; top: 5rem; align-self: start; }
 }
 @media (max-width: 520px) {
-    .w-entry { grid-template-columns: 3.25rem minmax(0, 1fr); }
-    .w-entry .wg { width: 3.25rem; height: 3.25rem; }
+    .w-entry { grid-template-columns: 4rem minmax(0, 1fr); }
+    .w-entry .wg { width: 4rem; height: 4rem; }
 }
 
 .w-terms { list-style: none; margin: 0; padding: 0; max-width: var(--prose); font-family: var(--font-ui); }
@@ -107,6 +107,8 @@
 /* Long prose ------------------------------------------------------------ */
 .a-prose { line-height: 1.7; overflow-wrap: break-word; }
 .a-prose > * + * { margin-top: 1.1em; }
+.a-prose h2, .a-prose h3, .a-prose h4 { font-family: var(--font-ui); }
+.a-prose { font-family: var(--font-read); }
 .a-prose > h2 { margin-top: var(--s-7); padding-top: var(--s-3); border-top: var(--rule-w) solid var(--rule); }
 .a-prose > h3 { margin-top: var(--s-6); }
 .a-prose h2, .a-prose h3 { scroll-margin-top: var(--s-5); }

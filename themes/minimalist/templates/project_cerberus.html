@@ -1,6 +1,5 @@
 {% extends "project_base.html" %}
 {% set project_id = 'cerberus' %}
-{% block layout_class %}pj--sticky{% endblock %}
 
 {% block figure %}
 {% set grid = RESUME_VISUALS.cerberus.grid %}
@@ -37,6 +36,6 @@
         <li class="k-win"><span class="bl">Text to image</span><span class="track" aria-hidden="true"><span class="fill ce-t2i"></span></span><span class="bv mono ce-t2i-v"></span></li>
     </ul>
     <p class="pj-read" id="ce-r5" aria-live="polite"></p>
-    <figcaption>Patch lighting is an illustration of the idea. The question-aware patch step is not built. The recall bars are real: recall@5 on a paired PixMo validation set, vision-text only, sample size not recorded. The slider changes vector size, not the number of patches.</figcaption>
+    <figcaption>Patch lighting is an illustration; the question-aware patch step is not built. The bars are real recall@5 on a paired PixMo validation set.</figcaption>
 </figure>
 {% endblock %}

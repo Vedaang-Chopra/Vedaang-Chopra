@@ -23,7 +23,6 @@
     {{ post_glyph(a) }}
     <div>
         <h3><a href="{{ SITEURL }}/{{ a.url }}">{{ split_title(a.title) }}</a></h3>
-        {% if a.summary %}<p>{{ a.summary|striptags }}</p>{% endif %}
         <p class="w-meta">{{ minutes(a) }} min read{% if date %}, <time datetime="{{ a.date.isoformat() }}">{{ a.date|strftime('%B %Y') }}</time>{% endif %}</p>
     </div>
 </li>
@@ -39,7 +38,7 @@
 <section class="w-lead" data-hue="violet" data-topic="vision" aria-labelledby="lead-h">
     <div class="w-lead-text">
         <h2 id="lead-h">{{ SERIES_TITLES.molmo }}</h2>
-        <p>A four-part series. Follow one image through MOLMO, from pixels to an answer, and see where the reasoning happens.</p>
+        <p>Four parts on how MOLMO reads an image.</p>
         <ol>
             {% for p in parts %}
             <li><a href="{{ SITEURL }}/{{ p.url }}" data-stage="{{ STAGE.get(p.slug, '') }}">{{ p.title }}</a> <span>{{ minutes(p) }} min</span></li>

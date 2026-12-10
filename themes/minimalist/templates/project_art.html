@@ -1,0 +1,44 @@
+{# One picture per featured project, showing what the project does. 320 x 180. Used on the home and work pages. #}
+
+{# A cube drawn from its left corner. #}
+{% macro cube(x, y, s, cls='') %}<g class="{{ cls }}"><path class="face" d="M{{ x }} {{ y }}l{{ s }} {{ -s / 2 }} {{ s }} {{ s / 2 }} {{ -s }} {{ s / 2 }}z"/><path class="face side" d="M{{ x }} {{ y }}v{{ s }}l{{ s }} {{ s / 2 }}v{{ -s }}z"/><path class="face shade" d="M{{ x + 2 * s }} {{ y }}v{{ s }}l{{ -s }} {{ s / 2 }}v{{ -s }}z"/></g>{% endmacro %}
+
+{% macro art(id) %}
+<svg class="art art-{{ id }}" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if id == 'cad' %}
+    {# A part grows step by step; the third step puts a block in the wrong place and loops back. #}
+    {{ cube(26, 92, 22) }}
+    <path class="thin" d="M80 98h18"/>
+    {{ cube(134, 81, 22) }}{{ cube(112, 92, 22) }}
+    <path class="thin" d="M188 98h16"/>
+    {{ cube(240, 81, 22) }}{{ cube(218, 92, 22) }}{{ cube(262, 48, 22, 'wrong') }}
+    <path class="dash" d="M262 138C252 170 166 172 154 140"/><path d="M150 148l4-9 7 7"/>
+{% elif id == 'shastra' %}
+    {# Messy traces on the left become one clean map on the right. #}
+    {% for d in ['M16 28c20-14 24 18 46 4s22 10 40 6', 'M14 56c26 10 30-18 52-4s18-6 34 8', 'M18 84c18-12 30 14 48 0s22 8 34 4', 'M14 112c24 12 28-12 50-2s20 8 36-6', 'M18 146c16-16 34 10 48-4s20 4 34-10'] %}<path class="thin" d="{{ d }}"/>{% endfor %}
+    {% for y, e in [(38, 70), (60, 80), (88, 90), (104, 100), (132, 110)] %}<path class="dash" d="M106 {{ y }}C136 {{ y }} 130 90 152 90"/>{% endfor %}
+    <path d="M160 90l46-34h44l46 34M160 90l46 34h44l46-34M206 56l44 68"/>
+    {% for x, y in [(160, 90), (206, 56), (250, 56), (206, 124), (250, 124), (296, 90)] %}<circle class="solid" cx="{{ x }}" cy="{{ y }}" r="8"/>{% endfor %}
+{% elif id == 'artemis' %}
+    {# Many requests, one fork, three models. Most go to the small one. #}
+    {% for y in [36, 63, 90, 117, 144] %}<path class="thin" d="M44 {{ y }}C86 {{ y }} 84 90 118 90"/><circle class="solid" cx="34" cy="{{ y }}" r="6"/>{% endfor %}
+    <path class="face" d="M118 90l16-16 16 16-16 16z"/>
+    <path stroke-width="4" d="M150 90C188 90 190 34 226 34"/><path class="thin" d="M150 90h66"/><path class="thin" d="M150 90C188 90 180 140 208 140"/>
+    <circle class="solid" cx="238" cy="34" r="12"/><circle class="face" cx="238" cy="82" r="21"/><circle class="face" cx="242" cy="140" r="33"/>
+{% elif id == 'cerberus' %}
+    {# A picture cut into cells. Only the cells the question needs are read. #}
+    {% for r in range(6) %}{% for c in range(9) %}<path class="{{ 'on' if (r, c) in [(1, 6), (1, 7), (2, 6), (2, 7)] else 'cell' }}" d="M{{ 18 + c * 22 }} {{ 24 + r * 22 }}h20v20h-20z"/>{% endfor %}{% endfor %}
+    <path d="M18 138l44-52 34 34 26-22 48 58"/><circle cx="172" cy="68" r="16"/>
+    <path class="dash" d="M194 68h52"/>
+    {% for y in [46, 66, 86, 106] %}<path class="solid" d="M256 {{ y - 12 }}h14v14h-14z"/><path class="thin" d="M280 {{ y - 5 }}h24"/>{% endfor %}
+{% elif id == 'athena' %}
+    {# A scribble becomes three storyboard frames. #}
+    <path d="M18 96c14-40 30 34 40-2s-26-26-14 6 40-32 36 2-20 24-28 8"/>
+    <path class="dash" d="M92 92h20"/>
+    {% for x in [122, 188, 254] %}<rect class="face" x="{{ x }}" y="52" width="56" height="80" rx="3"/>{% endfor %}
+    <path d="M122 112l18-24 14 16 10-10 14 18"/><circle class="solid" cx="162" cy="70" r="6"/>
+    <circle class="solid" cx="216" cy="82" r="9"/><path d="M200 132c0-34 32-34 32 0"/>
+    <path d="M254 106h56M270 106V84h24v22M266 84l16-14 16 14"/>
+{% endif %}
+</svg>
+{% endmacro %}

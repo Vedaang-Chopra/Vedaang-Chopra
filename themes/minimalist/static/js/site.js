@@ -7,20 +7,31 @@
     var nativeScroll = window.CSS && CSS.supports('animation-timeline: scroll()');
     var motionOk = function () { return !reduce.matches; };
 
-    // Theme toggle: each click flips light and dark. Until the first click, the site follows the system.
-    var btn = document.getElementById('theme-toggle');
-    var systemDark = matchMedia('(prefers-color-scheme: dark)');
-    function isDark() { var t = root.dataset.theme; return t ? t === 'dark' : systemDark.matches; }
-    function label() { btn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme'); }
-    if (btn) {
-        label();
-        if (systemDark.addEventListener) systemDark.addEventListener('change', label);
-        btn.addEventListener('click', function () {
-            var next = isDark() ? 'light' : 'dark';
-            try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: the choice lasts for this page only */ }
-            root.dataset.theme = next;
-            label();
+    // Scheme picker. window.siteScheme is set in base.html before first paint.
+    var picker = document.getElementById('scheme');
+    if (picker && window.siteScheme) {
+        var sun = picker.querySelector('.scheme-sun');
+        var choices = picker.querySelectorAll('[data-scheme]');
+        var showScheme = function () {
+            window.siteScheme.apply();
+            var mode = window.siteScheme.mode(), shown = root.dataset.theme;
+            choices.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.scheme === mode || b.dataset.scheme === shown)); });
+            // The sun in the header icon sits where the scheme belongs in the day.
+            var at = { mint: [5, 14.5], white: [13, 9], sepia: [21, 14.5], night: [13, 9] }[shown] || [13, 9];
+            sun.setAttribute('cx', at[0]); sun.setAttribute('cy', at[1]);
+        };
+        choices.forEach(function (b) {
+            b.addEventListener('click', function () {
+                try { localStorage.setItem('scheme', b.dataset.scheme); }
+                catch (e) { /* storage blocked: the choice lasts for this page only */ window.siteScheme.mode = function () { return b.dataset.scheme; }; }
+                showScheme();
+            });
         });
+        document.addEventListener('click', function (e) { if (!picker.contains(e.target)) picker.open = false; });
+        picker.addEventListener('keydown', function (e) { if (e.key === 'Escape') { picker.open = false; picker.querySelector('summary').focus(); } });
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', showScheme);
+        setInterval(showScheme, 60000); // a page left open changes with the day
+        showScheme();
     }
 
     // Reduced-motion changes at runtime.

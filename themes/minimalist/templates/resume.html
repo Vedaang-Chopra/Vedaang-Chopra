@@ -1,4 +1,4 @@
-{# The resume as a readable page: nothing is hidden behind a click. Depth lives on the project pages. #}
+{# The resume as a short page. Extra bullets, training runs and tools sit in details that print and the skill picker open. #}
 {% extends "base.html" %}
 {% from "project_macros.html" import glyph %}
 
@@ -28,7 +28,7 @@
 <header class="cv-head">
     <h1>{{ M.name }}</h1>
     <p class="cv-headline">{{ M.headline }}</p>
-    <p class="cv-pos">{{ M.positioning }}</p>
+    <p class="cv-pos">5+ years shipping production ML. Georgia Tech M.S. in machine learning, finishing Dec 2026.</p>
     <p class="cv-status">{{ M.status }}</p>
     <div class="cv-actions">
         <a class="btn" href="{{ SITEURL }}/resume/{{ R.pdfs[0].file }}">Download PDF, {{ R.pdfs[0].pages }} page</a>
@@ -57,10 +57,18 @@
     <article class="cv-job" id="job-{{ e.id }}" data-name="{{ e.org|e }}">
         <header><h3>{{ e.org }}</h3><p class="cv-dates">{{ e.dates }}</p></header>
         <p class="cv-role">{{ e.role }}</p>
-        <p class="cv-sum">{{ e.summary }}</p>
+        {% if 'self-reported' in e.summary %}<p class="cv-note">Figures are self-reported.</p>{% endif %}
         <ul>
-        {% for b in e.bullets %}<li data-skills="{{ b.skills|join(' ') }}">{{ b.text }}</li>{% endfor %}
+        {% set shown = 4 if e.bullets|length <= 4 else 3 %}
+        {% for b in e.bullets[:shown] %}<li data-skills="{{ b.skills|join(' ') }}">{{ b.text }}</li>{% endfor %}
         </ul>
+        {% if e.bullets|length > shown %}
+        <details class="more"><summary>More from {{ e.org }}</summary>
+        <ul>
+        {% for b in e.bullets[shown:] %}<li data-skills="{{ b.skills|join(' ') }}">{{ b.text }}</li>{% endfor %}
+        </ul>
+        </details>
+        {% endif %}
     </article>
     {% endfor %}
     <p class="cv-note">Earlier, in 2020: internships in security research at NCIIPC, data science at Mu Sigma, and security architecture at Cyber Boxer.</p>
@@ -74,9 +82,7 @@
         <div>
             <h3><a href="{{ SITEURL }}/projects/{{ p.id }}.html">{{ p.name }}</a></h3>
             <p class="cv-credit">{{ p.credit }}. {{ p.state }}{% if p.page.dates %}, {{ p.page.dates }}{% endif %}.</p>
-            <p class="cv-tag">{{ p.tagline }}</p>
-            <p>{{ p.page.idea }}</p>
-            <p class="cv-sofar"><b>So far</b> {{ p.page.tldr_result }}</p>
+            <p>{{ p.tagline }}</p>
         </div>
     </article>
     {% endfor %}
@@ -91,7 +97,7 @@
 
 <section id="training" aria-labelledby="h-train">
     <h2 id="h-train">Model training</h2>
-    <p class="cv-sum">Runs and code from learning how models are trained, each shown at its true scale.</p>
+    <details class="more"><summary>{{ R.training|length }} runs, each at its true scale</summary>
     <div class="table-wrap">
     <table class="cv-train">
         <thead><tr><th scope="col">What</th><th scope="col">Scale</th><th scope="col">Result</th></tr></thead>
@@ -106,6 +112,7 @@
         </tbody>
     </table>
     </div>
+    </details>
 </section>
 
 <section id="skills" aria-labelledby="h-skills">
@@ -127,22 +134,24 @@
 <section id="education" aria-labelledby="h-edu">
     <h2 id="h-edu">Education</h2>
     {% for e in R.education %}
-    <article class="cv-line"><header><h3>{{ e.school }}</h3><p class="cv-dates">{{ e.dates }}</p></header><p>{{ e.detail }}</p></article>
+    <p class="cv-line"><b>{{ e.school }}</b>. {{ e.detail|trim('.') }}. <span class="cv-dates">{{ e.dates }}</span></p>
     {% endfor %}
 </section>
 
 <section id="paper" aria-labelledby="h-paper">
     <h2 id="h-paper">Paper and patent</h2>
     {% for p in R.publications %}
-    <article class="cv-line"><header><h3>{{ p.title }}</h3><p class="cv-dates">{{ p.status }}</p></header><p>{{ p.venue }}</p></article>
+    <p class="cv-line"><b>{{ p.title }}</b>. {{ p.venue|trim('.') }}. <span class="cv-dates">{{ p.status }}</span></p>
     {% endfor %}
 </section>
 
 <section id="tools" aria-labelledby="h-tools">
     <h2 id="h-tools">Tools I built along the way</h2>
+    <details class="more"><summary>{{ R.tools|length }} tools</summary>
     {% for t in R.tools %}
-    <article class="cv-line"><header><h3>{% if t.url %}<a href="{{ t.url }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</h3><p class="cv-dates">{{ t.state }}</p></header><p>{{ t.what }}</p></article>
+    <article class="cv-tool"><header><h3>{% if t.url %}<a href="{{ t.url }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</h3><p class="cv-dates">{{ t.state }}</p></header><p>{{ t.what }}</p></article>
     {% endfor %}
+    </details>
     <p class="cv-note">Numbers come from saved notebooks, logs or CSVs, except Fortinet figures, which are self-reported. Updated {{ BUILD_DATE }}.</p>
 </section>
 

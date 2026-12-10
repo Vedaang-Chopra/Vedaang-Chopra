@@ -1,6 +1,5 @@
 {% extends "project_base.html" %}
 {% set project_id = 'finance' %}
-{% block layout_class %}pj--stepper{% endblock %}
 
 {% block figure %}
 {% set V = RESUME_VISUALS.finance %}
@@ -11,12 +10,10 @@
      't': V.hist[0][1] ~ ' of ' ~ V.nstocks ~ ' stocks are held by one fund house only. That is about half of the list, from ' ~ V.nfunds ~ ' small-cap funds at ' ~ V.namcs ~ ' fund houses.'},
     {'bars': '1,2,3', 'h': 'Each extra fund house thins the list.',
      't': V.hist[1][1] ~ ' stocks are held by two fund houses, ' ~ V.hist[2][1] ~ ' by three and ' ~ V.hist[3][1] ~ ' by four.'},
-    {'bars': '8,9', 'h': 'Even the favourites miss a few houses.',
-     't': 'The most widely held stocks reach ' ~ top ~ ' of ' ~ V.namcs ~ ' fund houses: ' ~ V.most_held[0].name ~ ' and ' ~ V.most_held[1].name ~ '.'},
-    {'bars': '', 'h': 'What I take from it, and what I do not.',
-     't': 'Funds mostly do not agree. I do not claim that agreement predicts returns. No backtest result is reported; an early backtest is biased and not used.'}] %}
+    ] %}
+{% set favourites = 'The most widely held stocks reach ' ~ top ~ ' of ' ~ V.namcs ~ ' fund houses: ' ~ V.most_held[0].name ~ ' and ' ~ V.most_held[1].name ~ '.' %}
+{% set take = 'Funds mostly do not agree. I do not claim that agreement predicts returns. No backtest result is reported; an early backtest is biased and not used.' %}
 <figure class="figure pj-fig pj-fin" data-hero="finance">
-    <p class="pj-tag fi-tag">{{ V.tag }}</p>
     <svg viewBox="0 0 640 250" role="img" aria-labelledby="fi-t fi-d" class="pj-svg">
         <title id="fi-t">How many fund houses hold each stock</title>
         <desc id="fi-d">A histogram. {{ V.hist[0][1] }} stocks are held by one fund house, {{ V.hist[1][1] }} by two, falling to {{ V.hist[9][1] }} stocks held by ten fund houses.</desc>
@@ -36,13 +33,20 @@
     <ol class="fi-slides">
     {% for s in slides %}
         <li class="fi-slide{{ ' on' if loop.first }}" data-bars="{{ s.bars }}">
-            <p class="fi-n">Slide {{ loop.index }} of {{ slides|length }}</p>
             <h2>{{ s.h }}</h2>
             <p>{{ s.t }}</p>
         </li>
     {% endfor %}
     </ol>
     <p class="pj-ctl fi-ctl"><button type="button" class="btn-ghost fi-prev">Back</button> <button type="button" class="btn-ghost fi-next">Next</button> <span class="sr-only fi-live" aria-live="polite"></span></p>
-    <figcaption>Count of stocks by the number of fund houses that hold them. {{ V.tag }}</figcaption>
+    <div class="fi-take">
+        <h3>What I take from it, and what I do not</h3>
+        <p>{{ take }}</p>
+    </div>
+    <details class="more">
+        <summary>The most widely held stocks</summary>
+        <p>{{ favourites }}</p>
+    </details>
+    <figcaption>Count of stocks by the number of fund houses that hold them.</figcaption>
 </figure>
 {% endblock %}

@@ -1,28 +1,27 @@
 {% extends "project_base.html" %}
 {% from "project_macros.html" import chip %}
 {% set project_id = 'shastra' %}
-{% block layout_class %}pj--pipeline{% endblock %}
 
 {% block figure %}
 {% set n = PG.counts %}
 <figure class="figure pj-fig pj-sha" data-hero="shastra">
     <ol class="pj-pipe" aria-label="Trace to step map">
         <li class="sh-stage on">
-            <p class="eyebrow">1 Trace corpus</p>
+            <p class="sh-name">1 Trace corpus</p>
             <svg viewBox="0 0 160 40" aria-hidden="true" class="sh-mini"><g stroke="currentColor" stroke-width="2">{% for i in range(14) %}<line x1="{{ 8 + i * 11 }}" y1="{{ 10 + (i % 3) * 3 }}" x2="{{ 8 + i * 11 }}" y2="{{ 30 - (i % 4) * 2 }}"/>{% endfor %}</g></svg>
             <p class="kpi"><span class="num mono">{{ n.corpus_trajectories }}</span><span class="label">agent trajectories in PostgreSQL</span></p>
             <p>{{ n.corpus_events }} ordered events: prompts, messages, tool calls. The {{ n.trajectories }} GAIA runs go on to the next steps.</p>
             {{ chip('built', 'Built') }}
         </li>
         <li class="sh-stage">
-            <p class="eyebrow">2 Typed blocks</p>
+            <p class="sh-name">2 Typed blocks</p>
             <svg viewBox="0 0 160 40" aria-hidden="true" class="sh-mini"><rect x="6" y="8" width="38" height="24" rx="3" fill="var(--p)" fill-opacity=".85"/><rect x="50" y="8" width="62" height="24" rx="3" fill="var(--p)" fill-opacity=".5"/><rect x="118" y="8" width="36" height="24" rx="3" fill="var(--p)" fill-opacity=".25" stroke="var(--p)"/></svg>
             <p class="kpi"><span class="num mono">{{ n.blocks }}</span><span class="label">blocks from the GAIA runs</span></p>
             <p>A sample of 36 blocks has LLM-assigned capability labels. Labels are not validated.</p>
             {{ chip('built', 'Built') }}
         </li>
         <li class="sh-stage">
-            <p class="eyebrow">3 Step map</p>
+            <p class="sh-name">3 Step map</p>
             <svg viewBox="0 0 160 40" aria-hidden="true" class="sh-mini"><g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M20 20 H60 M60 20 L100 9 M60 20 L100 31 M100 9 L140 20 M100 31 L140 20"/></g><g fill="var(--p)"><circle cx="20" cy="20" r="5"/><circle cx="60" cy="20" r="5"/><circle cx="100" cy="9" r="5"/><circle cx="100" cy="31" r="5"/><circle cx="140" cy="20" r="5"/></g></svg>
             <p class="kpi"><span class="num mono">{{ n.graphs }}</span><span class="label">observed workflow graphs</span></p>
             <p>Blocks become steps with what each reads and writes, joined by dependency edges.</p>
@@ -30,17 +29,16 @@
         </li>
     </ol>
     <p class="pj-ctl"><button type="button" class="btn-ghost sh-replay">Replay</button></p>
-    <figcaption>Traces become blocks, and blocks become a step map. These are counts of what exists. No reuse across tasks has been measured.</figcaption>
+    <figcaption>Counts of what exists. No reuse across tasks has been measured.</figcaption>
 </figure>
 {% endblock %}
 
 {% block sec_extra %}
 {% set G = PG.gym %}
-<section class="pj-sec pj-gym" aria-labelledby="h-gym">
-    <p class="eyebrow">Chapter</p>
-    <h2 id="h-gym">{{ G.title }}</h2>
-    <p>{{ G.intro }}</p>
-    <figure class="figure">
+<details class="more">
+    <summary>Agent-gym tests</summary>
+    <p><b>{{ G.title }}.</b> {{ G.intro }}</p>
+    <figure class="figure pj-gym">
         <div class="pj-gymbars" role="group" aria-label="pass^1 on the test split, stock Hermes against Hermes with its own memory">
         {% for g in G.groups %}
             <div class="pj-group">
@@ -60,5 +58,5 @@
     </figure>
     <p><b>Caveat.</b> {{ G.caveat }}</p>
     <p>{{ G.memory_note }}</p>
-</section>
+</details>
 {% endblock %}

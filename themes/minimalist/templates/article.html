@@ -33,7 +33,6 @@
     <header class="article-header">
         {{ w.post_glyph(article) }}
         <h1>{{ w.split_title(article.title) }}</h1>
-        {% if article.summary %}<p class="lede">{{ article.summary|striptags }}</p>{% endif %}
         <div class="article-meta">
             <time datetime="{{ article.date.isoformat() }}">{{ article.date|strftime('%B %d, %Y') }}</time>
             <span>{{ w.minutes(article) }} min read</span>

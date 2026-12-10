@@ -13,7 +13,7 @@
 {% block content %}
 <header class="w-header">
     <h1>Writing</h1>
-    <p class="lede">Notes on papers I have read and work I have done. Most reviews go the same way: what was broken, what the paper changes, my take, and what is still open.</p>
+    <p class="lede">Notes on papers I have read and work I have done.</p>
 </header>
 
 {% set loose = articles|rejectattr('series')|list %}
@@ -32,7 +32,7 @@
 
 {% for id, name, hue, line in w.TOPICS %}
 <section class="w-topic" id="topic-{{ id }}" data-topic="{{ id }}" data-hue="{{ hue }}" aria-labelledby="h-{{ id }}">
-    <header><h2 id="h-{{ id }}">{{ name }}</h2><p>{{ line }}</p></header>
+    <header><h2 id="h-{{ id }}">{{ name }}</h2></header>
     {{ w.post_list(loose|selectattr('topic', 'equalto', id)) }}
 </section>
 {% endfor %}

@@ -1,6 +1,5 @@
 {% extends "project_base.html" %}
 {% set project_id = 'cad' %}
-{% block layout_class %}pj--acts{% endblock %}
 
 {% block figure %}
 {% set iou = RESUME_CARDS['cad-iou'].chart %}
@@ -34,24 +33,6 @@
         </div>
     </div>
     <p class="pj-ctl"><button type="button" class="btn-ghost cd-step">Step the loop</button> <span class="sr-only cd-live" aria-live="polite"></span></p>
-    <figcaption>The model writes CAD code, runs it, compares the part with the target and repairs it, for at most 3 turns. Repair lifts voxel IoU from {{ expert.bars[0].shown }} to {{ expert.bars[2].shown }} with the same frozen model, 200 prompts per group. The target shape guides repair, so this is not a result without it.</figcaption>
+    <figcaption>Voxel IoU says how much the built part overlaps the target: 1.0 is a perfect match. 200 prompts per group.</figcaption>
 </figure>
-{% endblock %}
-
-{% block body %}
-<div class="pj-act" id="act-1">
-    <p class="eyebrow">Act 1</p>
-    <p class="pj-actline">It runs, but it is wrong.</p>
-    {{ self.sec_problem() }}{{ self.sec_idea() }}
-</div>
-<div class="pj-act" id="act-2">
-    <p class="eyebrow">Act 2</p>
-    <p class="pj-actline">Find the first bad step.</p>
-    {{ self.sec_mechanism() }}{{ self.sec_walkthrough() }}{{ self.sec_results() }}
-</div>
-<div class="pj-act" id="act-3">
-    <p class="eyebrow">Act 3</p>
-    <p class="pj-actline">An honest scoreboard.</p>
-    {{ self.sec_negative() }}{{ self.sec_limits() }}{{ self.sec_figures() }}{{ self.sec_skills() }}
-</div>
 {% endblock %}

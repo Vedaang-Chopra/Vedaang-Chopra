@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "project_macros.html" import glyph %}
+{% from "project_art.html" import art %}
 
 {% block title %}Vedaang Chopra: applied AI / ML research engineer{% endblock %}
 {% block description %}{{ RESUME.meta.headline }} {{ RESUME.meta.pitch }}{% endblock %}
@@ -13,10 +13,9 @@
 {% set M = R.meta %}
 {% set HUE = {'cad': 'blue', 'shastra': 'teal', 'artemis': 'amber', 'cerberus': 'violet', 'athena': 'rose', 'ar': 'green', 'finance': 'amber', 'malware': 'slate', 'nms': 'violet', 'soccer': 'green'} %}
 
-{# One small line drawing per project. Paths use pathLength=1 so the shared .draw rule animates them. #}
-
 
 {% block content %}
+{% import "writing_macros.html" as w with context %}
 {% set gt = (R.experience|selectattr('id', 'equalto', 'gt-core')|list)[0] %}
 {% set ft = (R.experience|selectattr('id', 'equalto', 'fortinet')|list)[0] %}
 {% set edu = R.education[0] %}
@@ -24,135 +23,57 @@
 
 <section class="hero" aria-labelledby="home-h1">
     <canvas id="hero-trace" aria-hidden="true"></canvas>
-    <p class="eyebrow">{{ M.name }} &middot; {{ M.role }} &middot; Atlanta, GA</p>
     <h1 id="home-h1">I build ways to check whether AI systems are right, and train them to be better.</h1>
-    <p class="lede">{{ M.pitch }}</p>
-    <p class="cluster hero-actions">
-        <a class="btn" href="#work">See the work</a>
-        <a class="btn-ghost" href="{{ SITEURL }}/resume/{{ R.pdfs[0].file }}">Resume PDF</a>
-        <a class="btn-ghost" href="mailto:{{ M.email }}">Email</a>
+    <p class="lede">I spent 5+ years shipping production ML, including at Fortinet. Now I&rsquo;m finishing a master&rsquo;s in machine learning at Georgia Tech and researching how to check an AI agent step by step.</p>
+    <p class="hero-links">
+        <a class="btn" href="{{ SITEURL }}/resume/{{ R.pdfs[0].file }}">Resume PDF</a>
+        <a href="mailto:{{ M.email }}">Email</a>
+        <a href="{{ M.github }}">GitHub</a>
+        <a href="{{ M.linkedin }}">LinkedIn</a>
     </p>
-</section>
-
-<ul class="proof" aria-label="At a glance">
-    <li class="kpi"><span class="num"><span data-tick>5+</span></span><span class="label">years of production ML</span></li>
-    <li class="kpi"><span class="num">Accepted</span><span class="label">Paper, IEEE ICAIA 2026</span></li>
-    <li class="kpi"><span class="num">Filed</span><span class="label">Patent, anomaly detection</span></li>
-    <li class="kpi"><span class="num">3.8/4.0</span><span class="label">GPA, M.S. CS (ML), Georgia Tech</span></li>
-</ul>
-<p class="home-status"><span class="dot" aria-hidden="true"></span>{{ M.status }}</p>
-
-<section class="h-sec" id="now" aria-labelledby="h-now">
-    <header><h2 id="h-now">What I work on</h2></header>
-    <ul class="threads">
-    {% for t in M.threads %}
-        <li><a class="card reveal" data-hue="{{ HUE[t.project] }}" href="{{ SITEURL }}/projects/{{ t.project }}.html">
-            <span class="eyebrow">{{ t.title }}</span>
-            <span class="thread-text">{{ t.text }}</span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-        </a></li>
-    {% endfor %}
-    </ul>
+    <p class="home-status">{{ M.status }}</p>
 </section>
 
 <section class="h-sec" id="work" aria-labelledby="h-work">
-    <header><h2 id="h-work">Selected work</h2><a href="{{ SITEURL }}/projects.html">All work &rarr;</a></header>
-    <p class="sec-note">Each project says what is built and what is not. Open one for the mechanism, the numbers and what did not work.</p>
-    <ol class="works">
+    <h2 id="h-work">What I&rsquo;m working on</h2>
+    <ul class="plates">
     {% for p in R.projects|selectattr('featured')|sort(attribute='feature_order') %}
-        <li><a class="work-row reveal" data-hue="{{ HUE[p.id] }}" href="{{ SITEURL }}/projects/{{ p.id }}.html">
-            {{ glyph(p.id) }}
-            <span class="work-body">
-                <span class="tag">{{ p.id|upper }}</span>
-                <strong class="work-name">{{ p.name }}</strong>
-                <span class="work-line">{{ p.tagline }}</span>
-                <span class="work-credit">{{ p.credit }}</span>
-            </span>
-            <span class="chip work-state">{{ p.state }}</span>
-        </a></li>
-    {% endfor %}
-    </ol>
-</section>
-
-<section class="h-sec" id="train" aria-labelledby="h-train">
-    <header><h2 id="h-train">I also train and fine-tune models</h2><a href="https://github.com/Vedaang-Chopra/Deep-Learning">Code on GitHub &rarr;</a></header>
-    <p class="sec-note">I build my own trainer and re-implement the methods I read about. Each run is labelled at its true scale.</p>
-    <ul class="train">
-    {% for t in R.training %}
-        <li class="train-item reveal{{ ' is-neg' if t.negative }}">
-            <h3>{{ t.title }}</h3>
-            <p>{{ t.what }}</p>
-            <p class="scale"><span class="k">Scale</span> {{ t.scale }}</p>
-            <p class="result"><span class="k">Result</span> {{ 'Code only, no result claimed.' if t.result == 'code' else t.result }}</p>
-            {% if t.note %}<p class="note">{{ t.note }}</p>{% endif %}
-            <a href="{{ t.repo }}">Repo</a>
+        <li class="plate" data-hue="{{ HUE[p.id] }}">
+            <a href="{{ SITEURL }}/projects/{{ p.id }}.html">
+                <span class="plate-art">{{ art(p.id) }}</span>
+                <span class="plate-name">{{ p.name }}</span>
+                <span class="plate-line">{{ p.tagline }}</span>
+                <span class="plate-meta">{{ p.state }}{% if 'Team' in p.credit %}, team project{% endif %}</span>
+            </a>
         </li>
     {% endfor %}
     </ul>
+    <p class="h-more"><a href="{{ SITEURL }}/projects.html">All projects and training runs</a></p>
 </section>
 
-<section class="h-sec" id="experience" aria-labelledby="h-exp">
-    <header><h2 id="h-exp">Experience</h2><a href="{{ SITEURL }}/resume.html#experience">Full resume page &rarr;</a></header>
-    <ol class="timeline">
-        <li class="reveal">
-            <span class="when">{{ gt.dates }}</span>
-            <h3>{{ gt.org }}</h3>
-            <p class="role">{{ gt.role }}</p>
-            <p>{{ gt.summary }}</p>
-        </li>
-        <li class="reveal">
-            <span class="when">{{ edu.dates }}</span>
-            <h3>{{ edu.school }}</h3>
-            <p class="role">{{ edu.detail }}</p>
-        </li>
-        <li class="reveal">
-            <span class="when">{{ ft.dates }}</span>
-            <h3>{{ ft.org }}</h3>
-            <p class="role">{{ ft.role }}</p>
-            <ul>
-            {% for b in ft.bullets[:3] %}<li>{{ b.text }}</li>{% endfor %}
-            </ul>
-            <p class="note">{{ ft.note }}</p>
-        </li>
-        <li class="reveal">
-            <span class="when">2020</span>
-            <h3>Earlier</h3>
-            <p>Internships in security research at NCIIPC, data science at Mu Sigma, and security architecture at Cyber Boxer. B.Tech. in Information Technology, 2016 to 2020.</p>
-        </li>
-    </ol>
+<section class="h-sec h-split" id="about" aria-labelledby="h-exp">
+    <h2 id="h-exp">Where I&rsquo;ve been</h2>
+    <div>
+        <dl class="been">
+            <div><dt>{{ gt.org }}</dt><dd>{{ gt.role }}</dd><dd class="when">{{ gt.dates }}</dd></div>
+            <div><dt>{{ edu.school }}</dt><dd>{{ edu.detail }}</dd><dd class="when">{{ edu.dates }}</dd></div>
+            <div><dt>{{ ft.org }}</dt><dd>{{ ft.role }}</dd><dd class="when">{{ ft.dates }}</dd></div>
+            <div><dt>Paper and patent</dt><dd>One paper accepted at IEEE ICAIA 2026, one patent filed on anomaly detection</dd></div>
+        </dl>
+        <p class="h-more"><a href="{{ SITEURL }}/resume.html">Full resume</a></p>
+    </div>
 </section>
 
-<section class="h-sec" id="writing" aria-labelledby="h-writing">
-    <header><h2 id="h-writing">Latest writing</h2><a href="{{ SITEURL }}/writing.html">All writing &rarr;</a></header>
-    <ul class="posts">
-    {% for a in (articles|selectattr('status', 'equalto', 'published')|list)[:5] %}
-        <li class="reveal">
-            <time class="mono" datetime="{{ a.date.isoformat() }}">{{ a.date|strftime('%b %Y') }}</time>
-            <a href="{{ SITEURL }}/{{ a.url }}">{{ a.title }}</a>
-            <span class="tag">{{ a.category }}</span>
-        </li>
-    {% endfor %}
-    </ul>
-</section>
-
-<section class="h-sec" id="about" aria-labelledby="h-about">
-    <header><h2 id="h-about">How I work</h2></header>
-    <ol class="commit">
-        <li><h3>Show the mechanism</h3><p>I draw how a system works before I say it works. Each project page starts from its mechanism, then the claim.</p></li>
-        <li><h3>Report what did not work</h3><p>Ties, failed gates and negative results sit next to the wins: a CAD feedback ablation that tied, and a refusal LoRA that barely moved a jailbreak test.</p></li>
-        <li><h3>State confidence</h3><p>A number comes with its baseline, sample size and caveat. Fortinet figures are marked self-reported because no repo artifact backs them.</p></li>
-    </ol>
-</section>
-
-<section class="h-sec contact" id="contact" aria-labelledby="h-contact">
-    <header><h2 id="h-contact">Contact</h2></header>
-    <p class="lede">Open to full-time roles from January 2027. The fastest way is email.</p>
-    <p class="cluster">
-        <a class="btn" href="mailto:{{ M.email }}">{{ M.email }}</a>
-        <a class="btn-ghost" href="{{ M.github }}">GitHub</a>
-        <a class="btn-ghost" href="{{ M.linkedin }}">LinkedIn</a>
-        <a class="btn-ghost" href="{{ SITEURL }}/resume/{{ R.pdfs[0].file }}">Resume PDF</a>
-    </p>
+<section class="h-sec h-split" id="writing" aria-labelledby="h-writing">
+    <h2 id="h-writing">Latest writing</h2>
+    <div>
+        <ul class="posts">
+        {% for a in (articles|selectattr('status', 'equalto', 'published')|list)[:4] %}
+            <li><a href="{{ SITEURL }}/{{ a.url }}">{{ w.split_title(a.title) }}</a></li>
+        {% endfor %}
+        </ul>
+        <p class="h-more"><a href="{{ SITEURL }}/writing.html">All writing</a></p>
+    </div>
 </section>
 
 </div>

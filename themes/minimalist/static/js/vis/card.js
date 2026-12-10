@@ -1,5 +1,5 @@
 /* Shared project-card renderer. A project module calls RSCard.mount(el, data, {tabs}).
-   data.card = { problem:{strip:[{text,tone}], line}, flow:{nodes:[{label,sub,isNew}], loop, note},
+   data.card = { flow:{nodes:[{label,sub,isNew}], loop, note},
                  early:{title, unit, bars:[{label,value,shown,kind}], max, caveat, notShown} }
    tabs = [{id, label, render(panel, data)}]; a tab renders once, the first time it is opened. */
 window.RSVis = window.RSVis || {mods:{}};
@@ -8,8 +8,8 @@ var NS='http://www.w3.org/2000/svg';
 var CSS=
 '.rc{font-family:var(--font-sans);color:var(--text-color);font-size:15px;line-height:1.5}'+
 '.rc *{box-sizing:border-box}'+
-'.rc-sec{border-top:1px solid var(--border-color);margin-top:16px;padding-top:12px}'+
-'.rc-lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px;font-weight:600}'+
+'.rc-sec{padding-bottom:12px}'+
+'.rc-badge{margin:0 0 6px;font-weight:600;color:var(--warn)}'+
 '.rc-line{margin:6px 0 0;color:var(--mut);font-size:14px}'+
 '.rc svg{display:block;width:100%;height:auto}'+
 '.rc svg text{fill:var(--text-color);font-family:var(--font-sans);font-size:12px}'+
@@ -32,21 +32,10 @@ var CSS=
 
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
 function svg(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
-function section(root,label){var s=el('section','rc-sec');s.appendChild(el('h4','rc-lab',label));root.appendChild(s);return s;}
+function section(root){var s=el('section','rc-sec');root.appendChild(s);return s;}
 function injectCss(){if(document.getElementById('rc-css'))return;var s=el('style');s.id='rc-css';s.textContent=CSS;document.head.appendChild(s);}
 
-function problem(root,p,badge){
-  var s=section(root,'1 · Problem');if(badge)s.firstChild.appendChild(el('span','rc-flag',badge));var n=p.strip.length,w=700,gap=36,bw=(w-gap*(n-1))/n;
-  var v=svg('svg',{viewBox:'0 0 '+w+' 80',role:'img','aria-label':p.strip.map(function(x){return x.text;}).join(', then ')});
-  p.strip.forEach(function(it,i){
-    var x=i*(bw+gap);
-    var stroke=it.tone==='bad'?'var(--bad,#b3261e)':it.tone==='ok'?'var(--ok)':'var(--border-color)';
-    v.appendChild(svg('rect',{x:x,y:8,width:bw,height:60,rx:6,fill:'var(--surface)',stroke:stroke,'stroke-width':it.tone?2:1}));
-    wrap(v,it.text,x+bw/2,32,bw-12,16);
-    if(i<n-1)v.appendChild(svg('text',{x:x+bw+gap/2,y:42,'text-anchor':'middle','font-size':18,class:'m'},'→'));
-  });
-  s.appendChild(v);s.appendChild(el('p','rc-line',p.line));
-}
+function more(root,label){var d=el('details','more');d.appendChild(el('summary','',label));root.appendChild(d);return d;}
 function wrap(parent,text,cx,y,maxw,lh){
   var words=String(text).split(' '),lines=[],cur='',cpl=Math.max(8,Math.floor(maxw/6.6));
   words.forEach(function(w){if((cur+' '+w).trim().length>cpl&&cur){lines.push(cur);cur=w;}else cur=(cur+' '+w).trim();});
@@ -55,7 +44,7 @@ function wrap(parent,text,cx,y,maxw,lh){
   lines.forEach(function(l,i){parent.appendChild(svg('text',{x:cx,y:y0+i*lh,'text-anchor':'middle'},l));});
 }
 function flow(root,f){
-  var s=section(root,'2 · What I built'),n=f.nodes.length,w=700,gap=18,bw=(w-gap*(n-1))/n;
+  var s=root,n=f.nodes.length,w=700,gap=18,bw=(w-gap*(n-1))/n;
   var v=svg('svg',{viewBox:'0 0 '+w+' '+(f.loop?136:84),role:'img','aria-label':f.nodes.map(function(x){return x.label;}).join(', then ')});
   f.nodes.forEach(function(it,i){
     var x=i*(bw+gap);
@@ -71,7 +60,7 @@ function flow(root,f){
   s.appendChild(v);if(f.note)s.appendChild(el('p','rc-line',f.note));
 }
 function tabs(root,list,data){
-  var s=section(root,'3 · See it'),bar=el('div','rc-tabs'),panels=[],tabEls=[];bar.setAttribute('role','tablist');
+  var s=section(root),bar=el('div','rc-tabs'),panels=[],tabEls=[];bar.setAttribute('role','tablist');
   var uid='rc'+Math.random().toString(36).slice(2,7);
   function show(i){tabEls.forEach(function(t,j){t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;panels[j].hidden=i!==j;});
     var p=panels[i];if(!p.getAttribute('data-done')){p.setAttribute('data-done','1');list[i].render(p,data);}}
@@ -85,8 +74,7 @@ function tabs(root,list,data){
   s.appendChild(bar);panels.forEach(function(p){s.appendChild(p);});show(0);
 }
 function early(root,e){
-  var s=section(root,'4 · Early numbers');
-  var flag=el('span','rc-flag','early, not final');s.firstChild.appendChild(flag);
+  var s=root;
   if(e.title)s.appendChild(el('p','',e.title));
   var bars=e.bars||[],ul=el('ul','rc-bars'),max=e.max||Math.max.apply(null,bars.map(function(b){return b.value;}));
   bars.forEach(function(b){
@@ -107,7 +95,8 @@ window.RSCard={
     b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');onPick(o.id);});bs.push(b);d.appendChild(b);});return d;},
   mount:function(host,data,cfg){
     injectCss();var c=data.card,root=el('div','rc');host.appendChild(root);
-    problem(root,c.problem,c.badge);flow(root,c.flow);tabs(root,cfg.tabs,data);early(root,c.early);
+    if(c.badge)root.appendChild(el('p','rc-badge',c.badge));
+    tabs(root,cfg.tabs,data);flow(more(root,'How it is put together'),c.flow);early(more(root,'Early numbers, not final'),c.early);
   }
 };
 })();

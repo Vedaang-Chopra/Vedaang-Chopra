@@ -1,6 +1,5 @@
 {% extends "project_base.html" %}
 {% set project_id = 'soccer' %}
-{% block layout_class %}pj--score{% endblock %}
 {% block hero_script %}{% endblock %}
 
 {% block figure %}
@@ -24,6 +23,5 @@
 </figure>
 {% endblock %}
 
-{% block body %}
-{{ self.sec_problem() }}{{ self.sec_idea() }}{{ self.sec_limits() }}{{ self.sec_skills() }}
-{% endblock %}
+{% block sec_results %}{% endblock %}
+{% block sec_figures %}{% endblock %}

@@ -1,6 +1,5 @@
 {% extends "project_base.html" %}
 {% set project_id = 'ar' %}
-{% block layout_class %}pj--side{% endblock %}
 
 {% block figure %}
 {% set V = RESUME_VISUALS.ar %}
@@ -18,7 +17,6 @@
                 </ol>
             </div>
         {% endfor %}
-            <p class="ar-intent">The shorter lane is the design intent. I have not measured whether it helps.</p>
         </div>
         <div class="ar-phone" role="group" aria-label="{{ V.phoneLabel|e }}">
             <div class="ar-screen">
@@ -35,6 +33,6 @@
         </div>
     </div>
     <p class="pj-ctl"><button type="button" class="btn-ghost ar-next">Next frame</button> <span class="ar-count" data-n="{{ V.frames|length }}">Frame 1 of {{ V.frames|length }}</span></p>
-    <figcaption>Top lane, the earlier pipeline. Bottom lane, the current one, with the text-reading step gone. {{ V.partial }}</figcaption>
+    <figcaption>Top lane, the earlier pipeline; bottom lane, the current one with the text-reading step gone. {{ V.partial.split('. ')[-1] }}</figcaption>
 </figure>
 {% endblock %}

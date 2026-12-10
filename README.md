@@ -48,3 +48,9 @@ Design tokens, layout and motion live in `themes/minimalist/static/css/style.css
 To add a project page: add a `page:` block (hue, problem, idea, tldr_result, limits, confidence) to the project in `scripts/resume_curation.yml`, add `project_<id>.html` with its own hero figure (inline SVG, optional script in `static/js/hero/<id>.js`), and register `project_<id>` in `DIRECT_TEMPLATES` with `PROJECT_<ID>_SAVE_AS` in `pelicanconf.py`. Any new number goes in `facts_check` so the sync proves it exists in the fact bank.
 
 The walkthrough on each project page is the older module in `themes/minimalist/static/js/vis/<id>.js`, which reads `content/data/visuals/<id>.json` and registers with `RSVis.mods['<id>'] = function (el, data, ctx)`; `static/js/hero/mount.js` mounts it.
+
+## Colour schemes
+
+`style.css` defines four: `white`, `mint`, `sepia` and `night` (`html[data-theme]`). The script at the top of `base.html` picks one before the first paint:
+the reader's choice from the header menu, or the hour (mint 5 to 11, white 11 to 17, sepia 17 to 21, night after), or the system.
+On a first visit, a dark system gets `night` and any other gets the hour. Use colour tokens only, so every page works in all four.
